@@ -16,6 +16,10 @@
     // 'casete' = toate băuturile apar în căsuțe, ca la început (fără poză → logo-ul BLACK).
     var BAUTURI_AFISARE = 'scris';
 
+    // Etichetele 🌶 Picant / 🌱 Vegetarian / Vegan pe produse.
+    // false = nu apar deloc (nici în textul descrierii); true = apar din nou.
+    var ARATA_ETICHETE = false;
+
     // Băuturile sunt scrise mai scurt: [id, nume, cantitate, preț în lei, descriere].
     // Euro se calculează singur la cursul de mai jos. Poza: img/menu/bauturi/<id>.jpg
     var CURS_EUR = 5.25;
@@ -796,6 +800,18 @@
 
     // pe paginile în engleză, textele produselor se înlocuiesc cu cele din js/meniu-en.js (prețurile rămân aceleași)
     if (EN && window.MENIU_EN) traduce(window.MENIU_EN);
+
+    // etichete oprite: le scoatem și din începutul textului („Picant · carne…” → „Carne…”)
+    if (!ARATA_ETICHETE) Object.keys(CATEGORII).forEach(function (k) {
+        CATEGORII[k].produse.forEach(function (p) {
+            p.etichete = [];
+            ['descriere', 'ingrediente'].forEach(function (c) {
+                if (!p[c]) return;
+                var t = p[c].replace(/^(?:(?:Picant|Spicy|Vegetarian|Vegan) · )+/, '');
+                if (t !== p[c]) p[c] = t.charAt(0).toUpperCase() + t.slice(1);
+            });
+        });
+    });
     function traduce(M) {
         Object.keys(CATEGORII).forEach(function (k) {
             var c = CATEGORII[k];
