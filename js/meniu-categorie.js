@@ -1,5 +1,5 @@
 /*
- * Paginile de categorie din meniu (mic-dejun.html, desert.html, burgeri.html, bauturi-fara-alcool.html, bauturi-alcool.html, mancare.html)
+ * Paginile de categorie din meniu (mic-dejun.html, desert.html, burgeri.html, bauturi-<meniu>.html, mancare-<meniu>.html)
  * și variantele lor în engleză (…-en.html, care încarcă în plus js/meniu-en.js cu traducerile)
  * - desenează casetele categoriei din data-categorie="..." de pe #md-grid
  * - „Lista mea” comună pentru toate categoriile, salvată pe telefon câteva ore
@@ -23,8 +23,8 @@
     // În pagină, fiecare grupă își păstrează titlul mic (ex. „Vin” → Vinuri albe, Vinuri roze…).
     // Grupele se scriu mai jos în aceeași ordine.
     var SECTIUNI_BAUTURI = {
-        'Cafea & Ceai': ['Cafea & Ceai', 'Specialități cu cafea'],
-        'Răcoritoare':  ['Răcoritoare', 'Fresh & Limonade'],
+        'Cafea & Ceai': ['Clasice', 'Specialități cu cafea'],
+        'Răcoritoare':  ['Sucuri & ape', 'Fresh & Limonade'],
         'Mocktails & Milkshake': ['Cocktailuri fără alcool', 'Milkshake'],
         'Bere':         ['Bere'],
         'Vin':          ['Vinuri albe', 'Vinuri roze', 'Vinuri roșii', 'Spumante'],
@@ -222,7 +222,7 @@
             faraNutri: true,
             afisare: BAUTURI_AFISARE,
             produse: grupuri(SECTIUNI_BAUTURI, [
-                ['Cafea & Ceai', [
+                ['Clasice', [
                     ['espresso', 'Espresso', '30 ml', 13],
                     ['espresso-lungo', 'Espresso Lungo', '60 ml', 14],
                     ['espresso-doppio', 'Espresso Doppio', '60 ml', 16],
@@ -239,7 +239,7 @@
                     ['french-delight', 'French Delight (cald)', '200 ml', 26, 'Cointreau, espresso, ciocolată neagră'],
                     ['coffee-frappe', 'Coffee Frappe (rece)', '200 ml', 26, 'Espresso, înghețată de vanilie, lapte, gheață, frișcă']
                 ]],
-                ['Răcoritoare', [
+                ['Sucuri & ape', [
                     ['pepsi', 'Pepsi', '250 ml', 14],
                     ['pepsi-max', 'Pepsi Max', '250 ml', 14],
                     ['pepsi-vintage', 'Pepsi Cola Vintage', '250 ml', 15],
@@ -717,29 +717,49 @@
     // ---- Băuturile se împart în două meniuri (două pagini) ----
     // Toate băuturile sunt scrise mai sus, la 'bauturi'; aici se despart după secțiune.
     // Codurile băuturilor rămân aceleași, deci „Lista mea” salvată pe telefon merge în continuare.
+    // Fiecare meniu = o pagină (bauturi-<cod>.html) + căsuța ei pe bauturi.html (img/menu/categories/bauturi-<cod>.jpg).
+    // Butoanele de sus din fiecare pagină sunt tipurile din secțiunea respectivă (la Vin: albe, roze, roșii, spumante).
     var MENIURI_BAUTURI = {
-        'bauturi-fara-alcool': { nume: 'Băuturi fără alcool', pagina: 'bauturi-fara-alcool.html',
-                                 sectiuni: ['Cafea & Ceai', 'Răcoritoare', 'Mocktails & Milkshake'] },
-        'bauturi-alcool':      { nume: 'Băuturi alcoolice', pagina: 'bauturi-alcool.html',
-                                 sectiuni: ['Bere', 'Vin', 'Cocktailuri', 'Spirtoase'] }
+        'bauturi-cafea':       { nume: 'Cafea & Ceai',          pagina: 'bauturi-cafea.html',       sectiuni: ['Cafea & Ceai'] },
+        'bauturi-racoritoare': { nume: 'Răcoritoare',           pagina: 'bauturi-racoritoare.html', sectiuni: ['Răcoritoare'] },
+        'bauturi-mocktails':   { nume: 'Mocktails & Milkshake', pagina: 'bauturi-mocktails.html',   sectiuni: ['Mocktails & Milkshake'] },
+        'bauturi-bere':        { nume: 'Bere',                  pagina: 'bauturi-bere.html',        sectiuni: ['Bere'] },
+        'bauturi-vin':         { nume: 'Vin',                   pagina: 'bauturi-vin.html',         sectiuni: ['Vin'] },
+        'bauturi-cocktailuri': { nume: 'Cocktailuri',           pagina: 'bauturi-cocktailuri.html', sectiuni: ['Cocktailuri'] },
+        'bauturi-spirtoase':   { nume: 'Spirtoase',             pagina: 'bauturi-spirtoase.html',   sectiuni: ['Spirtoase'] }
     };
-    (function () {
-        var toate = CATEGORII['bauturi'], noi = {};
+    // ---- Mâncarea se împarte la fel: un meniu (o pagină mancare-<cod>.html) pe secțiune ----
+    // Poza căsuței de pe mancare.html: img/menu/categories/mancare-<cod>.jpg
+    var MENIURI_MANCARE = {
+        'mancare-antreuri':    { nume: 'Antreuri',              pagina: 'mancare-antreuri.html',    sectiuni: ['Antreuri'] },
+        'mancare-supe-salate': { nume: 'Supe & Salate',         pagina: 'mancare-supe-salate.html', sectiuni: ['Supe & Salate'] },
+        'mancare-carne':       { nume: 'Carne',                 pagina: 'mancare-carne.html',       sectiuni: ['Carne'] },
+        'mancare-peste':       { nume: 'Pește',                 pagina: 'mancare-peste.html',       sectiuni: ['Pește'] },
+        'mancare-paste-wok':   { nume: 'Paste & Wok',           pagina: 'mancare-paste-wok.html',   sectiuni: ['Paste & Wok'] },
+        'mancare-garnituri':   { nume: 'Garnituri',             pagina: 'mancare-garnituri.html',   sectiuni: ['Garnituri'] },
+        'mancare-platouri':    { nume: 'Platouri (4 persoane)', pagina: 'mancare-platouri.html',    sectiuni: ['Platouri (4 persoane)'] }
+    };
+
+    // Înlocuiește categoria `cheie` cu meniurile din `meniuri`, pe aceeași poziție (ordinea din „Lista mea”).
+    function imparte(cheie, meniuri) {
+        var toate = CATEGORII[cheie], noi = {};
         Object.keys(CATEGORII).forEach(function (k) {
-            if (k !== 'bauturi') { noi[k] = CATEGORII[k]; return; }
-            // în locul lui 'bauturi' (aceeași poziție în „Lista mea”) vin cele două meniuri
-            Object.keys(MENIURI_BAUTURI).forEach(function (m) {
-                var def = MENIURI_BAUTURI[m], c = {};
+            if (k !== cheie) { noi[k] = CATEGORII[k]; return; }
+            Object.keys(meniuri).forEach(function (m) {
+                var def = meniuri[m], c = {};
                 Object.keys(toate).forEach(function (x) { c[x] = toate[x]; });
                 c.nume = def.nume;
                 c.pagina = def.pagina;
-                c.produse = toate.produse.filter(function (p) { return def.sectiuni.indexOf(p.sectiune) !== -1; });
+                c.butoaneDupaTip = true;
+                c.produse = toate.produse.filter(function (p) { return def.sectiuni.indexOf(p.sectiune || p.grup) !== -1; });
                 noi[m] = c;
             });
         });
         Object.keys(CATEGORII).forEach(function (k) { delete CATEGORII[k]; });
         Object.keys(noi).forEach(function (k) { CATEGORII[k] = noi[k]; });
-    })();
+    }
+    imparte('bauturi', MENIURI_BAUTURI);
+    imparte('mancare', MENIURI_MANCARE);
 
     var ALERGENI_IMPLICIT = 'Conține alergeni – detalii la personal';
     var CHEIE = 'black-lista-mea';
@@ -873,7 +893,8 @@
     // Secțiunea = butonul de sus (la mâncare e chiar grupa). Dacă o secțiune are mai multe grupe
     // (la băuturi: „Vin” → Vinuri albe, roze…), fiecare grupă primește propria bandă cu titlu.
     var nav = null, grupaActiva = null;
-    function sectiunea(p) { return p.sectiune || p.grup; }
+    // butonul de sus al produsului: la meniurile de băuturi = tipul (Vinuri albe…), altfel secțiunea
+    function sectiunea(p) { return catCurenta.butoaneDupaTip ? p.grup : (p.sectiune || p.grup); }
     var grupeInSectiune = {};
     catCurenta.produse.forEach(function (p) {
         if (!p.grup) return;
@@ -882,7 +903,8 @@
         grupeInSectiune[s][p.grup] = true;
     });
     function areSubgrupe(s) { return Object.keys(grupeInSectiune[s] || {}).length > 1; }
-    if (catCurenta.produse.some(function (p) { return p.grup; })) {
+    // bara cu butoane doar dacă sunt cel puțin 2 secțiuni (la Bere, de exemplu, nu)
+    if (Object.keys(grupeInSectiune).length > 1) {
         nav = el('nav', 'md-chips');
         nav.setAttribute('aria-label', T.sectiuni);
         grid.parentNode.insertBefore(nav, grid);

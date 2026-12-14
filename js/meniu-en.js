@@ -10,13 +10,29 @@ window.MENIU_EN = {
         'mic-dejun': 'Breakfast',
         'desert': 'Desserts',
         'burgeri': 'Burgers',
-        'bauturi-fara-alcool': 'Non-alcoholic drinks',
-        'bauturi-alcool': 'Alcoholic drinks',
-        'mancare': 'Food'
+        'bauturi-cafea': 'Coffee & Tea',
+        'bauturi-racoritoare': 'Soft Drinks',
+        'bauturi-mocktails': 'Mocktails & Milkshakes',
+        'bauturi-bere': 'Beer',
+        'bauturi-vin': 'Wine',
+        'bauturi-cocktailuri': 'Cocktails',
+        'bauturi-spirtoase': 'Spirits',
+        'mancare-antreuri': 'Starters',
+        'mancare-supe-salate': 'Soups & Salads',
+        'mancare-carne': 'Meat',
+        'mancare-peste': 'Fish',
+        'mancare-paste-wok': 'Pasta & Wok',
+        'mancare-garnituri': 'Sides',
+        'mancare-platouri': 'Platters (4 people)'
     },
     alergeniCategorie: {
-        'bauturi-fara-alcool': 'For allergen information (for example milk), please ask our staff.',
-        'bauturi-alcool': 'For allergen information (for example sulphites), please ask our staff.'
+        'bauturi-cafea': 'For allergen information (for example milk or sulphites), please ask our staff.',
+        'bauturi-racoritoare': 'For allergen information (for example milk or sulphites), please ask our staff.',
+        'bauturi-mocktails': 'For allergen information (for example milk or sulphites), please ask our staff.',
+        'bauturi-bere': 'For allergen information (for example milk or sulphites), please ask our staff.',
+        'bauturi-vin': 'For allergen information (for example milk or sulphites), please ask our staff.',
+        'bauturi-cocktailuri': 'For allergen information (for example milk or sulphites), please ask our staff.',
+        'bauturi-spirtoase': 'For allergen information (for example milk or sulphites), please ask our staff.'
     },
     inclus: {
         'burgeri': 'Fresh fries'
@@ -41,6 +57,8 @@ window.MENIU_EN = {
         'Cocktailuri': 'Cocktails',
         'Spirtoase': 'Spirits',
         // băuturi: grupele din secțiuni
+        'Clasice': 'Classics',
+        'Sucuri & ape': 'Soft drinks & water',
         'Specialități cu cafea': 'Coffee Specials',
         'Fresh & Limonade': 'Fresh Juice & Lemonade',
         'Cocktailuri fără alcool': 'Non-Alcoholic Cocktails',

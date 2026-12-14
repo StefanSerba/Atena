@@ -3,15 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
     <title>Mâncare – Black by Doncafe</title>
     <meta name="description" content="Meniul de mâncare Black by Doncafe – Shopping City, București.">
+    <meta name="author" content="Black by Doncafe">
     <meta name="robots" content="index, follow">
     <link rel="icon" href="img/brand/Black-By-doncafe-Logo.png" type="image/png" sizes="32x32">
     <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/plugins.css" />
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/meniu-categorie.css?v=4" />
+    <link rel="stylesheet" href="css/meniu-categorie.css?v=12" />
 </head>
 <body>
     <!-- Progress scroll totop -->
@@ -25,7 +26,8 @@
         <div class="container">
             <!-- Logo -->
             <div class="logo-wrapper">
-                <a class="logo" href="index.html"> <img src="img/brand/Black-By-doncafe-Logo.png" class="logo-img" alt="Black by Doncafe"> </a>
+                <a class="logo" href="index.html"> <img src="img/brand/Black-By-doncafe-Logo.png" class="logo-img" alt=""> </a>
+                <!-- <a class="logo" href="index.html"> <h2>THE CAPPA <span>Luxury Hotel</span></h2> </a> -->
             </div>
             <!-- Button -->
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"><i class="ti-menu"></i></span> </button>
@@ -39,67 +41,73 @@
             </div>
         </div>
     </nav>
-    <!-- Mâncare -->
-    <section class="md-page">
+    <!-- Restaurant Menu -->
+    <section id="menu" class="rooms1 section-padding bg-darkblack md-tiles" style="padding-top: 130px;">
         <div class="container">
             <a class="md-back" href="restaurant.html">← Meniuri</a>
             <h1 class="md-title">Mâncare</h1>
-            <p class="md-intro">Antreuri, supe, salate, carne, pește, paste, wok, garnituri și platouri, gătite pe loc. Alege o secțiune de mai jos, apasă pe un preparat pentru ingrediente și valori nutriționale sau pe „+” ca să-l adaugi în listă.</p>
-            <div class="md-grid" id="md-grid" data-categorie="mancare"></div>
-            <p class="md-foot">Prețuri în lei (RON), TVA inclus · valoarea în euro este orientativă. Valorile nutriționale sunt per 100 g produs. Pentru întrebări despre alergeni, vă rugăm să vă adresați personalului. Fotografiile sunt cu titlu de prezentare.</p>
+            <p class="md-intro">Alege din meniul de mâncare.</p>
+            <!-- Meniurile de mâncare (casete ca pe pagina de meniuri). Poza: img/menu/categories/mancare-<cod>.jpg -->
+            <div class="row justify-content-center">
+                <div class="col-md-3">
+                    <div class="item">
+                        <div class="position-re o-hidden"> <a href="mancare-antreuri.html"><img src="img/menu/categories/mancare-antreuri.jpg" width="800" height="545" fetchpriority="high" alt="Antreuri"></a> </div>
+                        <div class="con" style="bottom: 0;">
+                            <h5><a href="mancare-antreuri.html">Antreuri</a></h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="item">
+                        <div class="position-re o-hidden"> <a href="mancare-supe-salate.html"><img src="img/menu/categories/mancare-supe-salate.jpg" width="800" height="545" alt="Supe & Salate"></a> </div>
+                        <div class="con" style="bottom: 0;">
+                            <h5><a href="mancare-supe-salate.html">Supe & Salate</a></h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="item">
+                        <div class="position-re o-hidden"> <a href="mancare-carne.html"><img src="img/menu/categories/mancare-carne.jpg" width="800" height="545" alt="Carne"></a> </div>
+                        <div class="con" style="bottom: 0;">
+                            <h5><a href="mancare-carne.html">Carne</a></h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="item">
+                        <div class="position-re o-hidden"> <a href="mancare-peste.html"><img src="img/menu/categories/mancare-peste.jpg" width="800" height="545" loading="lazy" alt="Pește"></a> </div>
+                        <div class="con" style="bottom: 0;">
+                            <h5><a href="mancare-peste.html">Pește</a></h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="item">
+                        <div class="position-re o-hidden"> <a href="mancare-paste-wok.html"><img src="img/menu/categories/mancare-paste-wok.jpg" width="800" height="545" loading="lazy" alt="Paste & Wok"></a> </div>
+                        <div class="con" style="bottom: 0;">
+                            <h5><a href="mancare-paste-wok.html">Paste & Wok</a></h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="item">
+                        <div class="position-re o-hidden"> <a href="mancare-garnituri.html"><img src="img/menu/categories/mancare-garnituri.jpg" width="800" height="545" loading="lazy" alt="Garnituri"></a> </div>
+                        <div class="con" style="bottom: 0;">
+                            <h5><a href="mancare-garnituri.html">Garnituri</a></h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="item">
+                        <div class="position-re o-hidden"> <a href="mancare-platouri.html"><img src="img/menu/categories/mancare-platouri.jpg" width="800" height="545" loading="lazy" alt="Platouri (4 persoane)"></a> </div>
+                        <div class="con" style="bottom: 0;">
+                            <h5><a href="mancare-platouri.html">Platouri (4 persoane)</a></h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
-
-    <!-- Bara Lista mea -->
-    <button type="button" class="md-bar" id="md-bar" aria-haspopup="dialog">
-        <span><span id="md-bar-count"></span><small>Vezi lista</small></span>
-        <span class="md-bar-total" id="md-bar-total"></span>
-    </button>
-
-    <!-- Panou detalii produs -->
-    <div class="md-backdrop" id="md-backdrop"></div>
-    <div class="md-sheet" id="md-detail" role="dialog" aria-modal="true" aria-labelledby="md-detail-title">
-        <div class="md-sheet-head">
-            <h3 id="md-detail-title"></h3>
-            <button type="button" class="md-close" data-close aria-label="Închide">×</button>
-        </div>
-        <img id="md-detail-img" src="" alt="">
-        <div class="md-sheet-pad">
-            <p class="md-meta" id="md-detail-meta"></p>
-            <div id="md-detail-ingr-wrap">
-                <div class="md-label">Ingrediente</div>
-                <p id="md-detail-ingr"></p>
-            </div>
-            <div class="md-label">Alergeni</div>
-            <p id="md-detail-alerg"></p>
-            <div id="md-detail-aditivi-wrap">
-                <div class="md-label">Aditivi</div>
-                <p id="md-detail-aditivi"></p>
-            </div>
-            <div class="md-label">Valori nutriționale / 100 g</div>
-            <table class="md-nutri"><tbody id="md-detail-nutri"></tbody></table>
-            <p id="md-detail-nutri-none">Detalii la personal.</p>
-            <button type="button" class="md-cta" id="md-detail-add">Adaugă în listă</button>
-        </div>
-    </div>
-
-    <!-- Panou Lista mea -->
-    <div class="md-sheet" id="md-list" role="dialog" aria-modal="true" aria-labelledby="md-list-title">
-        <div class="md-sheet-head">
-            <h3 id="md-list-title">Lista mea</h3>
-            <button type="button" class="md-close" data-close aria-label="Închide">×</button>
-        </div>
-        <div class="md-sheet-pad">
-            <p class="md-warn">Arată lista ospătarului – comanda nu a fost trimisă.</p>
-            <div id="md-list-rows"></div>
-            <div class="md-total">
-                <span>Total</span>
-                <span><span id="md-list-total"></span><small id="md-list-eur"></small></span>
-            </div>
-            <button type="button" class="md-cta ghost" id="md-clear">Golește lista</button>
-        </div>
-    </div>
-
     <!-- Footer -->
     <footer class="footer">
             <div class="footer-top">
@@ -109,6 +117,7 @@
                             <div class="footer-column footer-about">
                                 <h3 class="footer-title">Despre</h3>
                                 <p class="footer-about-text">Situat în inima Mall-ului Băneasa, restaurantul nostru te invită să te răsfeți cu preparate deosebite, preparate cu pasiune din ingrediente premium.</p>
+                                
                             </div>
                         </div>
                         <div class="col-md-3 offset-md-1">
@@ -162,7 +171,5 @@
     <script src="js/jquery.waypoints.min.js"></script>
     <script src="js/owl.carousel.min.js"></script>
     <script src="js/custom.js?v=3"></script>
-
-    <script src="js/meniu-categorie.js?v=9"></script>
 </body>
 </html>
