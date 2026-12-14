@@ -153,3 +153,6 @@ body.md-has-list .md-page { padding-bottom: 110px; }
     .md-tiles .item .con h5,
     .md-tiles .item .con h5 a { font-size: 20px; }
 }
+
+/* Fără text sub titlu: puțin spațiu între titlu și conținut */
+.md-title + :not(.md-intro) { margin-top: 20px; }
