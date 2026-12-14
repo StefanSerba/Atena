@@ -127,14 +127,22 @@ body.md-has-list .md-page { padding-bottom: 110px; }
 
 /* ===== Paginile cu meniuri (Băuturi, Mâncare): căsuțe mai mici decât pe pagina principală de meniuri =====
    Calculator/tabletă: 4 pe rând (col-md-3) în loc de 3 → cu 25% mai mici; ultimul rând centrat.
-   Telefon: pe toată lățimea, dar cu ~30% mai scunde. */
+   Telefon: listă — poză mică pătrată în stânga, numele în dreapta și săgeată ›. */
 .md-tiles .item .position-re > a { display: block; }   /* fără spațiu gol sub poză */
 .md-tiles .item img { display: block; width: 100%; height: auto; aspect-ratio: 740 / 504; object-fit: cover; }
 .md-tiles .item .con { padding: 14px 16px; }
 .md-tiles .item .con h5,
 .md-tiles .item .con h5 a { font-size: 21px; line-height: 1.2em; }
 @media (max-width: 767px) {
-    .md-tiles .item img { aspect-ratio: 740 / 353; }
+    .md-tiles .item { display: flex; align-items: center; background: #1e1e1e; border: 1px solid rgba(255,255,255,.08); border-radius: 8px; margin-bottom: 10px; }
+    .md-tiles .item .position-re { flex: 0 0 92px; width: 92px; }
+    .md-tiles .item img { aspect-ratio: 1 / 1; }
+    .md-tiles .item:hover img { transform: none; filter: none; }
+    .md-tiles .item .con { position: static; padding: 0 14px; flex: 1; background: none; }
+    .md-tiles .item .con h5 { position: static; margin: 0; }
+    .md-tiles .item .con h5 a { position: static; font-size: 20px; margin: 0; }
+    .md-tiles .item .con h5 a::before { content: ''; position: absolute; inset: 0; z-index: 1; }   /* tot rândul e apăsabil */
+    .md-tiles .item::after { content: '›'; color: #aa8453; font-size: 30px; line-height: 1; padding-right: 16px; }
 }
 @media (min-width: 768px) and (max-width: 991px) {
     .md-tiles .item .con { padding: 12px 12px; }
