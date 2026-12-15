@@ -867,21 +867,9 @@
         });
     }
 
-    // ---- căutare (pe paginile Meniu, Băuturi, Mâncare: <div id="md-cauta" data-in="...">) ----
-    // Caută în nume, descriere și numele meniului (nu în rețeta completă), fără să conteze diacriticele.
-    // Fiecare rezultat are „+” (direct în „Lista mea”) și se deschide cu detaliile pe loc, fără altă pagină.
-    // data-in = începutul codurilor de meniu în care se caută întâi (ex. "bauturi-"); gol = tot meniul.
-    var cautare = document.getElementById('md-cauta');
-    // cuvinte căutate des care pe meniu apar altfel scrise
-    var SINONIME = { apa: ['apa', 'aqua', 'water'], water: ['water', 'aqua'], ceai: ['ceai', 'tea'], tea: ['tea', 'ceai'],
-                     cafea: ['cafea', 'coffee', 'espresso'], coffee: ['coffee', 'cafea', 'espresso'],
-                     cartofi: ['cartofi', 'fries'], fries: ['fries', 'cartofi'], suc: ['suc', 'juice', 'cola', 'pepsi'],
-                     pui: ['pui', 'chicken'], limonada: ['limonad', 'lemonade'], vin: ['vin', 'wine'], rosu: ['rosu', 'rosii', 'red'], vita: ['vita', 'beef', 'angus'], peste: ['peste', 'fish', 'somon', 'salmon', 'dorada'] };
-    function fara(s) { return ' ' + String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
     var grid = document.getElementById('md-grid');
-    if (!grid && !cautare) return;
-    // pagină doar cu căutare (Meniu, Băuturi, Mâncare): fără produse proprii, dar cu „Lista mea” și detalii
-    var catCurenta = grid ? CATEGORII[grid.getAttribute('data-categorie')] : { produse: [] };
+    if (!grid) return;
+    var catCurenta = CATEGORII[grid.getAttribute('data-categorie')];
     if (!catCurenta) return;
 
     // toate produsele, din toate categoriile (pentru lista comună)
@@ -891,8 +879,6 @@
             p.cat = k;
             dupaId[p.id] = p;
             ordine.push(p.id);
-            // la meniurile scrise (băuturi), detaliile nu au poză – contează și când produsul e deschis din căutare
-            if (p.randScris == null) p.randScris = CATEGORII[k].afisare === 'scris';
         });
     });
 
@@ -950,7 +936,7 @@
     }
 
     // ---- casetele categoriei ----
-    var controale = {}, controaleCautare = {};
+    var controale = {};
     // dacă produsele au grupe (băuturi, mâncare): bară cu secțiuni lipită sus + filtru pe secțiune.
     // Secțiunea = butonul de sus (la mâncare e chiar grupa). Dacă o secțiune are mai multe grupe
     // (la băuturi: „Vin” → Vinuri albe, roze…), fiecare grupă primește propria bandă cu titlu.
@@ -997,7 +983,7 @@
         return p.nume + (t.length ? ', ' + t.join(', ') : '') + T.detalii;
     }
     // butoanele − cantitate + (la fel pe casetă și pe rând)
-    function butoaneLista(p, registru) {
+    function butoaneLista(p) {
         var add = el('div', 'md-add');
         var minus = el('button', 'md-minus', '−');
         minus.type = 'button';
@@ -1009,7 +995,7 @@
         minus.addEventListener('click', function () { schimba(p.id, -1); });
         plus.addEventListener('click', function () { schimba(p.id, 1); });
         add.appendChild(minus); add.appendChild(qty); add.appendChild(plus);
-        (registru || controale)[p.id] = { add: add, qty: qty };
+        controale[p.id] = { add: add, qty: qty };
         return add;
     }
 
@@ -1143,8 +1129,8 @@
         });
     }
 
-    if (grid) deseneaza(null);
-    if (grid && afisare === 'mixt') {
+    deseneaza(null);
+    if (afisare === 'mixt') {
         // până aflăm ce poze există, grila stă ascunsă (altfel ar sări din rânduri în casete)
         grid.classList.add('md-asteapta');
         verificaPoze(catCurenta.produse, function (arePoza) {
@@ -1343,12 +1329,10 @@
     }
 
     function actualizeaza() {
-        [controale, controaleCautare].forEach(function (reg) {
-            Object.keys(reg).forEach(function (id) {
-                var n = lista[id] || 0, c = reg[id];
-                c.qty.textContent = String(n);
-                c.add.classList.toggle('has-qty', n > 0);
-            });
+        catCurenta.produse.forEach(function (p) {
+            var n = lista[p.id] || 0, c = controale[p.id];
+            c.qty.textContent = String(n);
+            c.add.classList.toggle('has-qty', n > 0);
         });
         var t = totaluri();
         var areLista = t.buc > 0;
@@ -1364,86 +1348,6 @@
     citesteLista();
     actualizeaza();
     restaureaza(history.state); // după refresh cu o fereastră deschisă
-
-    // venit din căutare (…html#p-<cod>): deschidem direct detaliile produsului
-    var dinCautare = /^#p-(.+)$/.exec(location.hash);
-    if (grid && dinCautare && !(history.state && history.state.mdPanou)) {
-        var idCautat = decodeURIComponent(dinCautare[1]);
-        if (dupaId[idCautat] && dupaId[idCautat].cat === grid.getAttribute('data-categorie')) {
-            try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-            deschideDetalii(idCautat);
-        }
-    }
-
-    if (cautare) initCautare(cautare);
-    function initCautare(box) {
-        var prefixe = (box.getAttribute('data-in') || '').split(',').filter(Boolean);
-        function inZona(k) { return !prefixe.length || prefixe.some(function (x) { return k.indexOf(x) === 0; }); }
-        var toate = [];
-        Object.keys(CATEGORII).forEach(function (k) {
-            var c = CATEGORII[k];
-            c.produse.forEach(function (p) {
-                toate.push({ p: p, c: c, zona: inZona(k), nume: fara(p.nume), grupa: fara((p.grup || '') + ' ' + c.nume), desc: fara(p.descriere) });
-            });
-        });
-        var input = el('input', 'md-cauta-input');
-        input.type = 'search';
-        input.placeholder = box.getAttribute('data-placeholder') || (EN ? 'Search the menu…' : 'Caută în meniu…');
-        input.setAttribute('aria-label', input.placeholder.replace('…', ''));
-        input.setAttribute('autocomplete', 'off');
-        input.setAttribute('enterkeyhint', 'search');
-        var info = el('p', 'md-cauta-info');
-        info.setAttribute('aria-live', 'polite');
-        var rez = el('div', 'md-cauta-rez');
-        box.appendChild(input); box.appendChild(info); box.appendChild(rez);
-        // „Gata”/Enter pe tastatură: ascunde tastatura, ca să se vadă rezultatele
-        input.addEventListener('keydown', function (e) { if (e.key === 'Enter') input.blur(); });
-        input.addEventListener('input', function () {
-            var q = fara(input.value).trim();   // fără spațiul de la început
-            rez.textContent = ''; info.textContent = '';
-            controaleCautare = {};
-            box.classList.toggle('activ', q.length >= 2);
-            if (q.length < 2) return;
-            var cuvinte = q.split(/\s+/);
-            function are(text, w) { return (SINONIME[w] || [w]).some(function (v) { return text.indexOf(' ' + v) !== -1; }); }   // doar la început de cuvânt
-            function toate_in(text) { return cuvinte.every(function (w) { return are(text, w); }); }
-            // întâi cele cu cuvântul în nume, apoi cele din meniul/grupa cu acel nume, apoi cele care îl au în descriere
-            function cauta(lista) {
-                return lista.map(function (x, i) {
-                    var s = x.nume.indexOf(' ' + q) === 0 ? 0 : toate_in(x.nume) ? 1 : toate_in(x.nume + x.grupa) ? 2
-                          : toate_in(x.nume + x.grupa + x.desc) ? 3 : -1;
-                    return { x: x, s: s, i: i };
-                }).filter(function (g) { return g.s >= 0; })
-                  .sort(function (a, b) { return a.s - b.s || a.i - b.i; });
-            }
-            var gasite = cauta(toate.filter(function (x) { return x.zona; })), dinRest = false;
-            if (!gasite.length && prefixe.length) { gasite = cauta(toate); dinRest = gasite.length > 0; }
-            var nr = gasite.length;
-            info.textContent = !nr ? (EN ? 'Nothing found. Try another word.' : 'N-am găsit nimic. Încearcă alt cuvânt.')
-                : (dinRest ? (EN ? 'Not on this page – found elsewhere on the menu: ' : 'Nu e pe pagina asta – am găsit în restul meniului: ') : '')
-                  + nr + (EN ? (nr === 1 ? ' result' : ' results') : (nr === 1 ? ' rezultat' : ' rezultate'));
-            var linii = el('div', 'md-lines');
-            gasite.slice(0, 40).forEach(function (g) {
-                var p = g.x.p, c = g.x.c;
-                var row = el('div', 'md-line');
-                var open = el('button', 'md-line-open');
-                open.type = 'button';
-                open.setAttribute('aria-label', eticheta(p));
-                open.appendChild(el('span', 'md-line-name', p.nume));
-                var sub = c.nume + (p.grup && p.grup !== c.nume ? ' · ' + p.grup : '') + (p.gramaj ? ' · ' + p.gramaj : '');
-                open.appendChild(el('span', 'md-line-sub', sub));
-                open.addEventListener('click', function () { deschideDetalii(p.id); });
-                var pret = el('div', 'md-line-price', lei(p.lei));
-                pret.appendChild(el('small', null, eur(p.eur)));
-                row.appendChild(open);
-                row.appendChild(pret);
-                row.appendChild(butoaneLista(p, controaleCautare));
-                linii.appendChild(row);
-            });
-            if (nr) rez.appendChild(linii);
-            actualizeaza();
-        });
-    }
 
     // Când revii pe pagină cu butonul „înapoi”, browserul poate arăta pagina veche din memorie.
     // Recitim lista ca să apară și ce ai adăugat în altă categorie.
