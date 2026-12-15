@@ -867,6 +867,68 @@
         });
     }
 
+    // ---- căutare în tot meniul (pe pagina Meniu: <div id="md-cauta">) ----
+    // Caută în nume, descriere și numele meniului (nu în rețeta completă), fără să conteze diacriticele.
+    // Un rezultat duce la pagina produsului, unde se deschid direct detaliile (adresa …html#p-<cod>).
+    var cautare = document.getElementById('md-cauta');
+    if (cautare) initCautare(cautare);
+    // cuvinte căutate des care pe meniu apar altfel scrise
+    var SINONIME = { apa: ['apa', 'aqua', 'water'], water: ['water', 'aqua'], ceai: ['ceai', 'tea'], tea: ['tea', 'ceai'],
+                     cafea: ['cafea', 'coffee', 'espresso'], coffee: ['coffee', 'cafea', 'espresso'],
+                     cartofi: ['cartofi', 'fries'], fries: ['fries', 'cartofi'], suc: ['suc', 'juice', 'cola', 'pepsi'],
+                     pui: ['pui', 'chicken'], limonada: ['limonad', 'lemonade'], vin: ['vin', 'wine'], rosu: ['rosu', 'rosii', 'red'], vita: ['vita', 'beef', 'angus'], peste: ['peste', 'fish', 'somon', 'salmon', 'dorada'] };
+    function fara(s) { return ' ' + String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+    function initCautare(box) {
+        var toate = [];
+        Object.keys(CATEGORII).forEach(function (k) {
+            var c = CATEGORII[k];
+            c.produse.forEach(function (p) {
+                toate.push({ p: p, c: c, nume: fara(p.nume), grupa: fara((p.grup || '') + ' ' + c.nume), desc: fara(p.descriere) });
+            });
+        });
+        var input = el('input', 'md-cauta-input');
+        input.type = 'search';
+        input.placeholder = EN ? 'Search the menu…' : 'Caută în meniu…';
+        input.setAttribute('aria-label', EN ? 'Search the menu' : 'Caută în meniu');
+        input.setAttribute('autocomplete', 'off');
+        input.setAttribute('enterkeyhint', 'search');
+        var info = el('p', 'md-cauta-info');
+        info.setAttribute('aria-live', 'polite');
+        var rez = el('div', 'md-cauta-rez');
+        box.appendChild(input); box.appendChild(info); box.appendChild(rez);
+        input.addEventListener('input', function () {
+            var q = fara(input.value).trim();
+            rez.innerHTML = ''; info.textContent = '';
+            box.classList.toggle('activ', q.length >= 2);
+            if (q.length < 2) return;
+            var cuvinte = q.split(/\s+/);
+            function are(text, w) { return (SINONIME[w] || [w]).some(function (v) { return text.indexOf(' ' + v) !== -1; }); }   // doar la început de cuvânt
+            function toate_in(text) { return cuvinte.every(function (w) { return are(text, w); }); }
+            // întâi cele cu cuvântul în nume, apoi cele din meniul/grupa cu acel nume, apoi cele care îl au în descriere
+            var gasite = toate.map(function (x, i) {
+                var s = x.nume.indexOf(' ' + q) === 0 ? 0 : toate_in(x.nume) ? 1 : toate_in(x.nume + x.grupa) ? 2
+                      : toate_in(x.nume + x.grupa + x.desc) ? 3 : -1;
+                return { x: x, s: s, i: i };
+            }).filter(function (g) { return g.s >= 0; })
+              .sort(function (a, b) { return a.s - b.s || a.i - b.i; });
+            info.textContent = gasite.length
+                ? (EN ? gasite.length + (gasite.length === 1 ? ' result' : ' results') : gasite.length + (gasite.length === 1 ? ' rezultat' : ' rezultate'))
+                : (EN ? 'Nothing found. Try another word.' : 'N-am găsit nimic. Încearcă alt cuvânt.');
+            gasite.slice(0, 40).forEach(function (g) {
+                var p = g.x.p, c = g.x.c;
+                var a = el('a', 'md-cauta-item');
+                a.href = c.pagina + '#p-' + p.id;
+                var st = el('span', 'md-cauta-st');
+                st.appendChild(el('span', 'md-line-name', p.nume));
+                var sub = c.nume + (p.grup && p.grup !== c.nume ? ' · ' + p.grup : '') + (p.gramaj ? ' · ' + p.gramaj : '');
+                st.appendChild(el('span', 'md-line-sub', sub));
+                a.appendChild(st);
+                a.appendChild(el('span', 'md-cauta-pret', lei(p.lei)));
+                rez.appendChild(a);
+            });
+        });
+    }
+
     var grid = document.getElementById('md-grid');
     if (!grid) return;
     var catCurenta = CATEGORII[grid.getAttribute('data-categorie')];
@@ -1348,6 +1410,16 @@
     citesteLista();
     actualizeaza();
     restaureaza(history.state); // după refresh cu o fereastră deschisă
+
+    // venit din căutare (…html#p-<cod>): deschidem direct detaliile produsului
+    var dinCautare = /^#p-(.+)$/.exec(location.hash);
+    if (dinCautare && !(history.state && history.state.mdPanou)) {
+        var idCautat = decodeURIComponent(dinCautare[1]);
+        if (dupaId[idCautat] && dupaId[idCautat].cat === grid.getAttribute('data-categorie')) {
+            try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+            deschideDetalii(idCautat);
+        }
+    }
 
     // Când revii pe pagină cu butonul „înapoi”, browserul poate arăta pagina veche din memorie.
     // Recitim lista ca să apară și ce ai adăugat în altă categorie.
