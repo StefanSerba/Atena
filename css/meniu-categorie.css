@@ -160,3 +160,14 @@ body.md-has-list .md-page { padding-bottom: 110px; }
 /* Pagina Băuturi: titlurile „Fără alcool” / „Cu alcool” deasupra căsuțelor */
 .md-tiles .md-group { margin-bottom: 14px; }
 @media (min-width: 768px) { .md-tiles .md-group { margin-bottom: 24px; } }
+
+/* Butonul „← înapoi”: mai mare + apare în bara de sus când derulezi (js/inapoi.js) */
+.md-back { font-size: 16px; color: #fff; border: 1px solid rgba(170,132,83,0.8); border-radius: 30px; padding: 9px 20px 9px 16px; margin-bottom: 16px; }
+.md-back:hover { color: #aa8453; }
+.md-nav-back { display: none; align-items: center; gap: 12px; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 2px; font-size: 17px; color: #fff; }
+.md-nav-back span { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid #aa8453; border-radius: 50%; color: #aa8453; font-size: 20px; letter-spacing: 0; }
+.md-nav-back:hover { color: #aa8453; }
+@media (max-width: 991px) {
+    .nav-scroll .md-nav-back { display: inline-flex; }
+    .nav-scroll .logo-wrapper.are-inapoi .logo { display: none; }
+}
