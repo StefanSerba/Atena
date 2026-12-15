@@ -157,17 +157,13 @@ body.md-has-list .md-page { padding-bottom: 110px; }
 /* Fără text sub titlu: puțin spațiu între titlu și conținut */
 .md-title + :not(.md-intro) { margin-top: 20px; }
 
-/* ===== Căutare pe pagina Meniu ===== */
+/* ===== Căutare (Meniu, Băuturi, Mâncare) – rezultatele folosesc rândurile .md-lines ===== */
 .md-cauta { max-width: 640px; margin: -20px auto 40px; }
+.md-cauta-pagina { max-width: none; margin: 18px 0 28px; }
 .md-cauta-input { width: 100%; height: 50px; padding: 0 18px 0 46px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.18); background: #222 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23aa8453' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat 18px center; color: #fff; font-size: 16px; outline: none; -webkit-appearance: none; appearance: none; }
 .md-cauta-input::placeholder { color: rgba(255,255,255,0.45); }
 .md-cauta-input:focus { border-color: #aa8453; }
-.md-cauta-info { margin: 12px 4px 6px; font-size: 13px; color: rgba(255,255,255,0.5); }
+.md-cauta-info { margin: 12px 4px 8px; font-size: 13px; color: rgba(255,255,255,0.5); }
 .md-cauta-info:empty { display: none; }
-.md-cauta-rez { background: #1e1e1e; border-radius: 8px; overflow: hidden; }
-.md-cauta-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid rgba(255,255,255,0.07); color: inherit; }
-.md-cauta-item:first-child { border-top: 0; }
-.md-cauta-item:hover, .md-cauta-item:focus { background: #262626; color: inherit; }
-.md-cauta-st { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.md-cauta-pret { color: #fff; font-size: 15px; white-space: nowrap; }
-.md-cauta-pret::after { content: ' ›'; color: #aa8453; }
+.md-cauta .md-lines { margin: 0; }
+body.md-has-list .rooms1 { padding-bottom: 110px; }

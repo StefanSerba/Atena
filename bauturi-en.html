@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/plugins.css" />
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/meniu-categorie.css?v=15" />
+    <link rel="stylesheet" href="css/meniu-categorie.css?v=16" />
 </head>
 <body>
     <!-- Progress scroll totop -->
@@ -46,6 +46,7 @@
         <div class="container">
             <a class="md-back" href="restaurant-en.html">← Menus</a>
             <h1 class="md-title">Drinks</h1>
+            <div id="md-cauta" class="md-cauta md-cauta-pagina" data-in="bauturi-" data-placeholder="Search drinks…"></div>
             <!-- Meniurile de băuturi (casete ca pe pagina de meniuri). Poza: img/menu/categories/bauturi-<cod>.jpg -->
             <div class="row justify-content-center">
                 <div class="col-md-3">
@@ -107,6 +108,57 @@
             </div>
         </div>
     </section>
+
+    <!-- Bara Lista mea -->
+    <button type="button" class="md-bar" id="md-bar" aria-haspopup="dialog">
+        <span><span id="md-bar-count"></span><small>View list</small></span>
+        <span class="md-bar-total" id="md-bar-total"></span>
+    </button>
+
+    <!-- Panou detalii produs -->
+    <div class="md-backdrop" id="md-backdrop"></div>
+    <div class="md-sheet" id="md-detail" role="dialog" aria-modal="true" aria-labelledby="md-detail-title">
+        <div class="md-sheet-head">
+            <h3 id="md-detail-title"></h3>
+            <button type="button" class="md-close" data-close aria-label="Close">×</button>
+        </div>
+        <img id="md-detail-img" src="" alt="">
+        <div class="md-sheet-pad">
+            <p class="md-meta" id="md-detail-meta"></p>
+            <div id="md-detail-ingr-wrap">
+                <div class="md-label">Ingredients</div>
+                <p id="md-detail-ingr"></p>
+            </div>
+            <div class="md-label">Allergens</div>
+            <p id="md-detail-alerg"></p>
+            <div id="md-detail-aditivi-wrap">
+                <div class="md-label">Additives</div>
+                <p id="md-detail-aditivi"></p>
+            </div>
+            <div class="md-label">Nutrition per 100 g</div>
+            <table class="md-nutri"><tbody id="md-detail-nutri"></tbody></table>
+            <p id="md-detail-nutri-none">Please ask our staff for details.</p>
+            <button type="button" class="md-cta" id="md-detail-add">Add to list</button>
+        </div>
+    </div>
+
+    <!-- Panou Lista mea -->
+    <div class="md-sheet" id="md-list" role="dialog" aria-modal="true" aria-labelledby="md-list-title">
+        <div class="md-sheet-head">
+            <h3 id="md-list-title">My list</h3>
+            <button type="button" class="md-close" data-close aria-label="Close">×</button>
+        </div>
+        <div class="md-sheet-pad">
+            <p class="md-warn">Show this list to your waiter – your order has not been sent.</p>
+            <div id="md-list-rows"></div>
+            <div class="md-total">
+                <span>Total</span>
+                <span><span id="md-list-total"></span><small id="md-list-eur"></small></span>
+            </div>
+            <button type="button" class="md-cta ghost" id="md-clear">Clear list</button>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="footer">
             <div class="footer-top">
@@ -170,5 +222,7 @@
     <script src="js/jquery.waypoints.min.js"></script>
     <script src="js/owl.carousel.min.js"></script>
     <script src="js/custom.js?v=3"></script>
+    <script src="js/meniu-en.js?v=7"></script>
+    <script src="js/meniu-categorie.js?v=21"></script>
 </body>
 </html>
