@@ -30,7 +30,8 @@
         'Cafea & Ceai': ['Clasice', 'Coffee Delights'],
         'Soft Drinks':  ['Soft Drinks'],
         'Fresh & Lemonade': ['Fresh & Lemonade'],
-        'Mocktails & Milkshake': ['Cocktailuri fără alcool', 'Milkshake'],
+        'Mocktails':    ['Mocktails'],
+        'Milkshakes':   ['Milkshakes'],
         'Bere':         ['Bere'],
         'Vin':          ['Vinuri albe', 'Vinuri roze', 'Vinuri roșii', 'Spumante'],
         'Cocktailuri':  ['Signature', 'Spritz', 'Gin & Tonic', 'Short & Strong'],
@@ -269,14 +270,14 @@
                     ['spicy-lemonade', 'Spicy Lemonade', '400 ml', 25, 'Suc proaspăt de lămâie, condimente (ghimbir, scorțișoară, cardamom, nucșoară), sirop de vanilie, apă'],
                     ['mint-basil-lemonade', 'Mint & Basil Lemonade', '400 ml', 25, 'Suc proaspăt de lămâie, mentă, busuioc, miere, apă']
                 ]],
-                ['Cocktailuri fără alcool', [
+                ['Mocktails', [
                     ['blueberry-mojito', 'Blueberry Mojito', '200 ml', 25, 'Mentă, suc de lime, sirop de zahăr, afine proaspete și sirop, apă minerală'],
                     ['hawaiian-ginger-cooler', 'Hawaiian Ginger Cooler', '200 ml', 25, 'Zahăr, piure de mango 100%, mentă, lămâie, apă plată'],
                     ['sangrines', 'Sangrines', '200 ml', 25, 'Lime, portocală, suc de rodii'],
                     ['strawberry-coco-mojito', 'Strawberry Coco Mojito', '200 ml', 25, 'Sirop de căpșuni, lime, mentă, lapte de cocos'],
                     ['green-apple', 'Green Apple', '200 ml', 25, 'Zahăr, lime, suc de mere, Blue Curaçao']
                 ]],
-                ['Milkshake', [
+                ['Milkshakes', [
                     ['snickers-milkshake', 'Snickers Milkshake', '300 ml', 26, 'Snickers, lapte, frișcă, vanilie'],
                     ['bounty-milkshake', 'Bounty Milkshake', '300 ml', 26, 'Bounty, lapte, frișcă'],
                     ['strawberry-milkshake', 'Strawberry Milkshake', '300 ml', 26, 'Piure de căpșuni, lapte, frișcă'],
@@ -760,7 +761,8 @@
         'bauturi-cafea':       { nume: 'Cafea & Ceai',          pagina: 'bauturi-cafea.html',       sectiuni: ['Cafea & Ceai'] },
         'bauturi-racoritoare': { nume: 'Soft Drinks',           pagina: 'bauturi-racoritoare.html', sectiuni: ['Soft Drinks'] },
         'bauturi-fresh':       { nume: 'Fresh & Lemonade',      pagina: 'bauturi-fresh.html',       sectiuni: ['Fresh & Lemonade'] },
-        'bauturi-mocktails':   { nume: 'Mocktails & Milkshake', pagina: 'bauturi-mocktails.html',   sectiuni: ['Mocktails & Milkshake'] },
+        'bauturi-mocktails':   { nume: 'Mocktails',             pagina: 'bauturi-mocktails.html',   sectiuni: ['Mocktails'] },
+        'bauturi-milkshake':   { nume: 'Milkshakes',            pagina: 'bauturi-milkshake.html',   sectiuni: ['Milkshakes'] },
         'bauturi-bere':        { nume: 'Bere',                  pagina: 'bauturi-bere.html',        sectiuni: ['Bere'] },
         'bauturi-vin':         { nume: 'Vin',                   pagina: 'bauturi-vin.html',         sectiuni: ['Vin'] },
         'bauturi-cocktailuri': { nume: 'Cocktailuri',           pagina: 'bauturi-cocktailuri.html', sectiuni: ['Cocktailuri'] },
