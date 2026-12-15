@@ -156,3 +156,7 @@ body.md-has-list .md-page { padding-bottom: 110px; }
 
 /* Fără text sub titlu: puțin spațiu între titlu și conținut */
 .md-title + :not(.md-intro) { margin-top: 20px; }
+
+/* Pagina Băuturi: titlurile „Fără alcool” / „Cu alcool” deasupra căsuțelor */
+.md-tiles .md-group { margin-bottom: 14px; }
+@media (min-width: 768px) { .md-tiles .md-group { margin-bottom: 24px; } }
