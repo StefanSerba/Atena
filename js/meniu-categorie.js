@@ -759,7 +759,7 @@
     // Butoanele de sus din fiecare pagină sunt tipurile din secțiunea respectivă (la Vin: albe, roze, roșii, spumante).
     var MENIURI_BAUTURI = {
         'bauturi-cafea':       { nume: 'Cafea & Ceai',          pagina: 'bauturi-cafea.html',       sectiuni: ['Cafea & Ceai'] },
-        'bauturi-racoritoare': { nume: 'Soft Drinks',           pagina: 'bauturi-racoritoare.html', sectiuni: ['Soft Drinks'] },
+        'bauturi-racoritoare': { nume: 'Soft Drinks',           pagina: 'bauturi-soft-drinks.html', sectiuni: ['Soft Drinks'] },
         'bauturi-fresh':       { nume: 'Fresh & Lemonade',      pagina: 'bauturi-fresh.html',       sectiuni: ['Fresh & Lemonade'] },
         'bauturi-mocktails':   { nume: 'Mocktails',             pagina: 'bauturi-mocktails.html',   sectiuni: ['Mocktails'] },
         'bauturi-milkshake':   { nume: 'Milkshakes',            pagina: 'bauturi-milkshake.html',   sectiuni: ['Milkshakes'] },
