@@ -28,7 +28,8 @@
     // Grupele se scriu mai jos în aceeași ordine.
     var SECTIUNI_BAUTURI = {
         'Cafea & Ceai': ['Clasice', 'Coffee Delights'],
-        'Răcoritoare':  ['Sucuri & ape', 'Fresh & Limonade'],
+        'Soft Drinks':  ['Soft Drinks'],
+        'Fresh & Lemonade': ['Fresh & Lemonade'],
         'Mocktails & Milkshake': ['Cocktailuri fără alcool', 'Milkshake'],
         'Bere':         ['Bere'],
         'Vin':          ['Vinuri albe', 'Vinuri roze', 'Vinuri roșii', 'Spumante'],
@@ -243,7 +244,7 @@
                     ['french-delight', 'French Delight (cald)', '200 ml', 26, 'Cointreau, espresso, ciocolată neagră'],
                     ['coffee-frappe', 'Coffee Frappe (rece)', '200 ml', 26, 'Espresso, înghețată de vanilie, lapte, gheață, frișcă']
                 ]],
-                ['Sucuri & ape', [
+                ['Soft Drinks', [
                     ['pepsi', 'Pepsi', '250 ml', 14],
                     ['pepsi-max', 'Pepsi Max', '250 ml', 14],
                     ['pepsi-vintage', 'Pepsi Cola Vintage', '250 ml', 15],
@@ -257,7 +258,7 @@
                     ['aqua-carpatica-minerala', 'Aqua Carpatica carbogazoasă', '250 ml', 13],
                     ['rockstar', 'Rockstar Energy Drink', '250 ml', 19]
                 ]],
-                ['Fresh & Limonade', [
+                ['Fresh & Lemonade', [
                     ['fresh-orange', 'Fresh Orange Juice', '250 ml', 22, 'Suc proaspăt de portocale'],
                     ['fresh-grapefruit', 'Grapefruit Juice', '250 ml', 22, 'Suc proaspăt de grapefruit'],
                     ['mango-lemonade', 'Mango Lemonade', '400 ml', 25, 'Suc proaspăt de lămâie, piure de mango 100%, miere, apă'],
@@ -757,7 +758,8 @@
     // Butoanele de sus din fiecare pagină sunt tipurile din secțiunea respectivă (la Vin: albe, roze, roșii, spumante).
     var MENIURI_BAUTURI = {
         'bauturi-cafea':       { nume: 'Cafea & Ceai',          pagina: 'bauturi-cafea.html',       sectiuni: ['Cafea & Ceai'] },
-        'bauturi-racoritoare': { nume: 'Răcoritoare',           pagina: 'bauturi-racoritoare.html', sectiuni: ['Răcoritoare'] },
+        'bauturi-racoritoare': { nume: 'Soft Drinks',           pagina: 'bauturi-racoritoare.html', sectiuni: ['Soft Drinks'] },
+        'bauturi-fresh':       { nume: 'Fresh & Lemonade',      pagina: 'bauturi-fresh.html',       sectiuni: ['Fresh & Lemonade'] },
         'bauturi-mocktails':   { nume: 'Mocktails & Milkshake', pagina: 'bauturi-mocktails.html',   sectiuni: ['Mocktails & Milkshake'] },
         'bauturi-bere':        { nume: 'Bere',                  pagina: 'bauturi-bere.html',        sectiuni: ['Bere'] },
         'bauturi-vin':         { nume: 'Vin',                   pagina: 'bauturi-vin.html',         sectiuni: ['Vin'] },
