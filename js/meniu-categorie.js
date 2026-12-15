@@ -713,6 +713,38 @@
                       descriere: 'Pork neck, Greek chicken souvlaki, Asian chicken pullet, Cote de boeuf schnitzel, Dutch fries cheddar, Asian pickles, Teriyaki home fries',
                       ingrediente: 'Pork neck, Greek chicken souvlaki, Asian chicken pullet, Cote de boeuf schnitzel, Dutch fries cheddar, Asian pickles, Teriyaki home fries.' + DECONG,
                       nutri: nv(215, 900, 12, 4, 15, 3, 2, 12, 1.5) }
+                ]),
+                cuGrup('Combo (2 persoane)', [
+                    { id: 'combo-supreme', nume: 'Combo Supreme (2 persoane)', gramaj: '1200 g', lei: 14000,
+                      descriere: 'Picant · 2 mini cheeseburgeri, 6 aripioare cu sos teriyaki, 2 mozzarella sticks cu sos de miere, cartofi prăjiți proaspeți, sos cheddar, sos picant al casei, 2 băuturi incluse (Pepsi sau apă)',
+                      ingrediente: '2 mini cheeseburgeri, 6 aripioare cu sos teriyaki, 2 mozzarella sticks cu sos de miere, cartofi prăjiți proaspeți, sos cheddar, sos picant al casei. Include 2 băuturi la alegere: sucuri din gama Pepsi sau apă.',
+                      nutri: null }
+                ]),
+                cuGrup('Kids (evenimente 10+ copii)', [
+                    { id: 'kids-maxi-clasic', nume: 'Meniu Maxi Clasic Burger', gramaj: '460 g', lei: 5500,
+                      descriere: 'Burger din carne de vită Black Angus, roșii, ceapă roșie, castraveți murați, salată iceberg, maioneză, cartofi prăjiți',
+                      ingrediente: 'Burger din carne de vită Black Angus, roșii, ceapă roșie, castraveți murați, salată iceberg, maioneză, cartofi prăjiți.' + DECONG,
+                      nutri: nv(250, 1050, 15, 4, 20, 3, 2, 10, 1.2) },
+                    { id: 'kids-maxi-cheese', nume: 'Meniu Maxi Cheese Burger', gramaj: '500 g', lei: 5700,
+                      descriere: 'Burger din carne de vită Black Angus, cheddar, roșii, ceapă roșie, castraveți murați, salată iceberg, maioneză, cartofi prăjiți',
+                      ingrediente: 'Burger din carne de vită Black Angus, cheddar, roșii, ceapă roșie, castraveți murați, salată iceberg, maioneză, cartofi prăjiți.' + DECONG,
+                      nutri: nv(250, 1050, 15, 5, 20, 3, 2, 12, 1.2) },
+                    { id: 'kids-maxi-strips', nume: 'Meniu Maxi Strips de pui', gramaj: '360 g', lei: 5300,
+                      descriere: 'Piept de pui în pesmet crocant, ketchup',
+                      ingrediente: 'Piept de pui, pesmet crocant, ketchup.',
+                      nutri: nv(203, 850, 7, 1.5, 15, 3, 1, 20, 1.2) },
+                    { id: 'kids-mini-clasic', nume: 'Meniu Mini Clasic', gramaj: '230 g', lei: 3000,
+                      descriere: 'Burger din carne de vită, roșii, ceapă roșie, castraveți, salată iceberg, maioneză, cartofi prăjiți',
+                      ingrediente: 'Burger din carne de vită, roșii, ceapă roșie, castraveți, salată iceberg, maioneză, cartofi prăjiți.',
+                      nutri: nv(239, 1000, 15, 3.5, 20, 3, 2, 8, 0.8) },
+                    { id: 'kids-mini-cheese', nume: 'Meniu Mini Cheese Burger', gramaj: '250 g', lei: 3200,
+                      descriere: 'Burger din carne de vită Black Angus, cheddar, roșii, ceapă roșie, castraveți murați, maioneză, cartofi prăjiți',
+                      ingrediente: 'Burger din carne de vită Black Angus, cheddar, roșii, ceapă roșie, castraveți murați, maioneză, cartofi prăjiți.' + DECONG,
+                      nutri: nv(250, 1050, 17, 6, 15, 2, 2, 12, 1.2) },
+                    { id: 'kids-mini-strips', nume: 'Meniu Mini Strips de pui', gramaj: '250 g', lei: 3000,
+                      descriere: 'Piept de pui în pesmet crocant, ketchup, cartofi prăjiți',
+                      ingrediente: 'Piept de pui, pesmet crocant, ketchup, cartofi prăjiți.' + DECONG,
+                      nutri: nv(227, 950, 10, 2, 20, 2, 2, 15, 1) }
                 ])
             )
         }
@@ -741,7 +773,7 @@
         'mancare-peste':       { nume: 'Pește',                 pagina: 'mancare-peste.html',       sectiuni: ['Pește'] },
         'mancare-paste-wok':   { nume: 'Paste & Wok',           pagina: 'mancare-paste-wok.html',   sectiuni: ['Paste & Wok'] },
         'mancare-garnituri':   { nume: 'Garnituri',             pagina: 'mancare-garnituri.html',   sectiuni: ['Garnituri'] },
-        'mancare-platouri':    { nume: 'Platouri (4 persoane)', pagina: 'mancare-platouri.html',    sectiuni: ['Platouri (4 persoane)'] }
+        'mancare-platouri':    { nume: 'Platouri & Meniuri',    pagina: 'mancare-platouri.html',    sectiuni: ['Platouri (4 persoane)', 'Combo (2 persoane)', 'Kids (evenimente 10+ copii)'] }
     };
 
     // Înlocuiește categoria `cheie` cu meniurile din `meniuri`, pe aceeași poziție (ordinea din „Lista mea”).
