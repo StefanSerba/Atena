@@ -939,6 +939,32 @@
         return e;
     }
 
+    // ---- trecere rapidă Băuturi <-> Mâncare: link mic sus (lângă „← înapoi”) + rând mare la finalul paginii ----
+    (function () {
+        var eBautura = grid.getAttribute('data-categorie').indexOf('bauturi') === 0;
+        var spre = eBautura
+            ? { nume: EN ? 'Food' : 'Mâncare', pagina: EN ? 'mancare-en.html' : 'mancare.html', poza: 'img/menu/categories/mancare.jpg' }
+            : { nume: EN ? 'Drinks' : 'Băuturi', pagina: EN ? 'bauturi-en.html' : 'bauturi.html', poza: 'img/menu/categories/drinks.jpg' };
+        var inapoi = document.querySelector('.md-back');
+        if (inapoi) {
+            var rand = el('div', 'md-top-row');
+            inapoi.parentNode.insertBefore(rand, inapoi);
+            rand.appendChild(inapoi);
+            var sus = el('a', 'md-switch', spre.nume + ' →');
+            sus.href = spre.pagina;
+            rand.appendChild(sus);
+        }
+        var jos = el('a', 'md-switch-end');
+        jos.href = spre.pagina;
+        var img = el('img');
+        img.src = spre.poza; img.alt = ''; img.loading = 'lazy';
+        var txt = el('span');
+        txt.appendChild(el('small', null, EN ? 'See also' : 'Vezi și'));
+        txt.appendChild(el('b', null, spre.nume));
+        jos.appendChild(img); jos.appendChild(txt); jos.appendChild(el('i', null, '›'));
+        grid.parentNode.insertBefore(jos, grid.nextSibling);
+    })();
+
     // ---- casetele categoriei ----
     var controale = {};
     // dacă produsele au grupe (băuturi, mâncare): bară cu secțiuni lipită sus + filtru pe secțiune.
