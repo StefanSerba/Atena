@@ -61,7 +61,7 @@ window.MENIU_EN = {
         // băuturi: grupele din secțiuni
         'Clasice': 'Classics',
         'Sucuri & ape': 'Soft drinks & water',
-        'Specialități cu cafea': 'Coffee Specials',
+        'Coffee Delights': 'Coffee Delights',
         'Fresh & Limonade': 'Fresh Juice & Lemonade',
         'Cocktailuri fără alcool': 'Non-Alcoholic Cocktails',
         'Milkshake': 'Milkshakes',

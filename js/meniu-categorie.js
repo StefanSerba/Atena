@@ -27,7 +27,7 @@
     // În pagină, fiecare grupă își păstrează titlul mic (ex. „Vin” → Vinuri albe, Vinuri roze…).
     // Grupele se scriu mai jos în aceeași ordine.
     var SECTIUNI_BAUTURI = {
-        'Cafea & Ceai': ['Clasice', 'Specialități cu cafea'],
+        'Cafea & Ceai': ['Clasice', 'Coffee Delights'],
         'Răcoritoare':  ['Sucuri & ape', 'Fresh & Limonade'],
         'Mocktails & Milkshake': ['Cocktailuri fără alcool', 'Milkshake'],
         'Bere':         ['Bere'],
@@ -236,7 +236,7 @@
                     ['hot-chocolate', 'Hot Chocolate', '200 ml', 21, 'La alegere: neagră, cu lapte sau albă'],
                     ['tea', 'Tea', '200 ml', 21, 'La alegere: Herbal Chai, Jasmin, Wild Berry, Lemon Mint, Red Orange']
                 ]],
-                ['Specialități cu cafea', [
+                ['Coffee Delights', [
                     ['coffee-mojito', 'Coffee Mojito (rece)', '200 ml', 25, 'Espresso, miere, mentă, frișcă, lapte'],
                     ['caramel-punch', 'Caramel Punch (rece)', '200 ml', 24, 'Espresso, Nutella, sirop de caramel sărat, lapte, frișcă'],
                     ['irish-coffee', 'Irish Coffee (cald)', '200 ml', 26, 'Irish whiskey, zahăr brun, cafea, frișcă'],
