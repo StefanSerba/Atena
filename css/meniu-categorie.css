@@ -168,6 +168,12 @@ body.md-has-list .md-page { padding-bottom: 110px; }
 .md-nav-back span { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid #aa8453; border-radius: 50%; color: #aa8453; font-size: 20px; letter-spacing: 0; }
 .md-nav-back:hover { color: #aa8453; }
 @media (max-width: 991px) {
+    /* pe paginile de meniu logo-ul stă la mijloc; săgeata „← înapoi” apare în stânga când derulezi */
+    .logo-wrapper.are-inapoi { flex: 1; display: flex; justify-content: center; align-items: center; position: relative; padding-left: var(--md-toggler, 46px); }
+    .logo-wrapper.are-inapoi .md-nav-back { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); gap: 8px; font-size: 14px; letter-spacing: 1.5px; }
+    .logo-wrapper.are-inapoi .md-nav-back span { width: 36px; height: 36px; font-size: 18px; }
     .nav-scroll .md-nav-back { display: inline-flex; }
-    .nav-scroll .logo-wrapper.are-inapoi .logo { display: none; }
+}
+@media (max-width: 359px) {
+    .logo-wrapper.are-inapoi .md-nav-back { font-size: 0; gap: 0; }
 }
