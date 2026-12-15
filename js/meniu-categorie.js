@@ -16,10 +16,6 @@
     // 'casete' = toate băuturile apar în căsuțe, ca la început (fără poză → logo-ul BLACK).
     var BAUTURI_AFISARE = 'scris';
 
-    // Etichetele 🌶 Picant / 🌱 Vegetarian / Vegan pe produse.
-    // false = nu apar deloc (nici în textul descrierii); true = apar din nou.
-    var ARATA_ETICHETE = false;
-
     // Băuturile sunt scrise mai scurt: [id, nume, cantitate, preț în lei, descriere].
     // Euro se calculează singur la cursul de mai jos. Poza: img/menu/bauturi/<id>.jpg
     var CURS_EUR = 5.25;
@@ -177,7 +173,7 @@
                   aditivi: 'Antioxidant: E300, Stabilizator: E415, Conservant: E385',
                   nutri: { kcal: '254,77 kcal / 1066 kJ', grasimi: '18,75 g', saturate: '6,87 g', glucide: '11,97 g', zaharuri: '0,72 g', fibre: '0,56 g', proteine: '8,33 g', sare: '1,26 g' } },
                 { id: 'the-spicy', nume: 'The Spicy', gramaj: '400 g', lei: 6100, eur: 1162,
-                  descriere: 'Picant · carne de vită, cheddar, salsa, ardei chili iute, ardei copt, ceapă, maioneză, cartofi prăjiți proaspeți',
+                  descriere: 'Carne de vită, cheddar, salsa, ardei chili iute, ardei copt, ceapă, maioneză, cartofi prăjiți proaspeți',
                   ingrediente: 'Carne de vită crudă tocată 70% / 30% 150 g, chiflă albă simplă 80 g, salsa 38 g, roșii 35 g, maioneză 20 g, salată iceberg 20 g, cheddar felii 20 g, ceapă fulgi 10 g, ardei chili iute crud 10 g, ceapă roșie 10 g, ardei capia copt decojit [ardei capia, apă, sare, oțet din vin 0,7%, stabilizator: clorură de calciu, usturoi, îndulcitor: zaharină] 5 g, sare de masă iodată 2 g, piper negru măcinat 1 g / cartofi prăjiți proaspeți',
                   alergeni: 'Soia, Alune, Lapte, Semințe de susan, Ou, Gluten',
                   aditivi: 'Agent antiaglomerant: E509, Îndulcitor: E954, Conservant: E385, Antioxidant: E300, Stabilizator: E415',
@@ -207,7 +203,7 @@
                   aditivi: 'Stabilizator: E415, Conservant: E385, Antioxidant: E300',
                   nutri: { kcal: '138,33 kcal / 579 kJ', grasimi: '4,93 g', saturate: '1,19 g', glucide: '13,7 g', zaharuri: '1,43 g', fibre: '0,68 g', proteine: '9,15 g', sare: '1,19 g' } },
                 { id: 'japanese', nume: 'Japanese', gramaj: '300 g', lei: 6600, eur: 1257,
-                  descriere: 'Picant · carne de vită, sos teriyaki, wasabi, ciuperci champignon, cremă de trufe, maioneză, cartofi prăjiți proaspeți',
+                  descriere: 'Carne de vită, sos teriyaki, wasabi, ciuperci champignon, cremă de trufe, maioneză, cartofi prăjiți proaspeți',
                   ingrediente: 'Carne de vită crudă tocată 70% / 30% 150 g, chiflă albă simplă 80 g, maioneză 20 g, salată iceberg 20 g, ciuperci champignon 20 g, sos teriyaki 18 g, cremă de trufe 10 g, ceapă fulgi 10 g, wasabi 10 g, ceapă albă crudă 10 g, sare de masă iodată 2 g, piper negru măcinat 1 g / cartofi prăjiți proaspeți',
                   alergeni: 'Soia, Alune, Lapte, Semințe de susan, Ou, Gluten',
                   aditivi: 'Agent de îngroșare: E420, Agenți de sechestrare: E330, Conservant: E385, Antioxidant: E300',
@@ -406,12 +402,12 @@
             produse: [].concat(
                 cuGrup('Antreuri', [
                     { id: 'chicken-wings-6', nume: 'Black Chicken Wings (6 buc.)', gramaj: '300 g', lei: 4400,
-                      descriere: 'Picant · aripi de pui, sos dulce cu chilli, sos teriyaki, sos de soia, boia dulce, curry',
+                      descriere: 'Aripi de pui, sos dulce cu chilli, sos teriyaki, sos de soia, boia dulce, curry',
                       ingrediente: 'Aripi de pui 200 g, sos dulce cu chilli 20 g, sos teriyaki 20 g, făină 00 20 g, făină 20 g, sos maioneză 20 g, sos de soia puțin sărat 20 g, boia dulce 2 g, curry pudră 2 g, sare de masă iodată 1 g, piper negru măcinat 1 g',
                       alergeni: 'Soia, Semințe de susan, Muștar, Gluten, Alune, Ou', aditivi: 'Conservant: E260, Antioxidant: E300, Agent de îngroșare: E415, Conservant: E385',
                       nutri: nv(207.73, 869, 12.06, 2.9, 16.07, 4.99, 0.32, 14.11, 2.52) },
                     { id: 'chicken-wings-10', nume: 'Black Chicken Wings (10 buc.)', gramaj: '500 g', lei: 5400,
-                      descriere: 'Picant · aripi de pui, sos dulce cu chilli, sos teriyaki, sos de soia, boia dulce, curry',
+                      descriere: 'Aripi de pui, sos dulce cu chilli, sos teriyaki, sos de soia, boia dulce, curry',
                       ingrediente: 'Aripi de pui, sos dulce cu chilli, sos teriyaki, făină 00, făină, sos maioneză, sos de soia puțin sărat, boia dulce, curry pudră, sare de masă iodată, piper negru măcinat',
                       alergeni: 'Soia, Semințe de susan, Muștar, Gluten, Alune, Ou', aditivi: 'Conservant: E260, Antioxidant: E300, Agent de îngroșare: E415, Conservant: E385',
                       nutri: nv(207.73, 869, 12.06, 2.9, 16.07, 4.99, 0.32, 14.11, 2.52) },
@@ -430,7 +426,7 @@
                       alergeni: 'Pește, Crustacee, Gluten, Muștar, Soia, Dioxid de sulf, Moluște', aditivi: 'Stabilizator: E331',
                       nutri: nv(171.13, 716, 7.84, 1.07, 12.04, 3.05, 0.13, 13.1, 1.62) },
                     { id: 'crispy-cauliflower', nume: 'Crispy Cauliflower', gramaj: '250 g', lei: 4500,
-                      descriere: 'Vegetarian · Picant · conopidă crocantă, sos hoisin, sos thai sweet chilli, sos chili iute, maioneză',
+                      descriere: 'Conopidă crocantă, sos hoisin, sos thai sweet chilli, sos chili iute, maioneză',
                       ingrediente: 'Conopidă 170 g, făină 30 g, maioneză 15 g, amidon de porumb 10 g, sos hoisin 10 g, sos thai sweet chilli 10 g, sos chili iute 5 g',
                       alergeni: 'Gluten, Dioxid de sulf, Soia, Ou', aditivi: 'Agent de îngroșare: E1442, Conservant: E385',
                       nutri: nv(126.72, 530, 5.3, 0.75, 16.85, 1.65, 1.67, 2.96, 0.91) },
@@ -440,7 +436,7 @@
                       alergeni: 'Gluten', aditivi: 'Agent de îngroșare: E415, Agent de afânare: E500, E450, Conservant: E385',
                       nutri: nv(322.75, 1350, 21.12, 3.04, 37.06, 7.69, 3.34, 3.16, 1.13) },
                     { id: 'edamame', nume: 'Edamame', gramaj: '140 g', lei: 2800,
-                      descriere: 'Vegan · păstăi de edamame, zeamă de lămâie, sare de mare',
+                      descriere: 'Păstăi de edamame, zeamă de lămâie, sare de mare',
                       ingrediente: 'Păstăi de edamame 122 g, zeamă de lămâie 15 g, sare de mare 3 g.' + DECONG,
                       alergeni: 'Soia',
                       nutri: nv(119.13, 498, 5.34, 0.79, 8.49, 0.27, 0.04, 10.06, 2.27) },
@@ -454,7 +450,7 @@
                       ingrediente: 'Brânză feta, făină, ou, susan alb, susan negru, piper roșu, sirop de miere, mentă',
                       nutri: nv(287, 1200, 17, 8, 22, 5, 2, 11, 1.5) },
                     { id: 'falafel-hummus', nume: 'Falafel-Hummus', gramaj: '450 g', lei: 6900,
-                      descriere: 'Vegetarian · hummus cu tahini, falafel, cartofi chips, castraveți cornișon, măsline Kalamata',
+                      descriere: 'Hummus cu tahini, falafel, cartofi chips, castraveți cornișon, măsline Kalamata',
                       ingrediente: 'Hummus cu tahini 200 g, cartofi chips 100 g, falafel 80 g, castraveți cornișon în oțet 35 g, măsline Kalamata cu sâmburi 35 g',
                       alergeni: 'Muștar, Semințe de susan', aditivi: 'Conservant: E260, Agenți transportatori: E270',
                       nutri: nv(214.33, 897, 15.28, 1.89, 17.01, 1.44, 4.68, 4.09, 1.13) },
@@ -464,7 +460,7 @@
                       alergeni: 'Semințe de susan, Alune',
                       nutri: nv(235.33, 985, 18.96, 5.36, 9.17, 1.74, 4.38, 8.62, 0.53) },
                     { id: 'mediterranean-eggplant', nume: 'Mediterranean Eggplant', gramaj: '300 g', lei: 5800,
-                      descriere: 'Vegetarian · vânătă coaptă, panko, salsa de roșii, sos tahina, coriandru',
+                      descriere: 'Vânătă coaptă, panko, salsa de roșii, sos tahina, coriandru',
                       ingrediente: 'Vânătă coaptă, panko, salsa de roșii, sos tahina, coriandru',
                       nutri: nv(120, 500, 6, 1, 14, 3, 4, 3, 0.8) }
                 ]),
@@ -476,7 +472,7 @@
                 ]),
                 cuGrup('Supe & Salate', [
                     { id: 'quinoa-salad', nume: 'Quinoa Salad', gramaj: '400 g', lei: 5900,
-                      descriere: 'Vegan · quinoa, conopidă, baby spanac, ceapă verde, rodie, merișoare, nuci pecan, migdale',
+                      descriere: 'Quinoa, conopidă, baby spanac, ceapă verde, rodie, merișoare, nuci pecan, migdale',
                       ingrediente: 'Quinoa albă 160 g, conopidă 80 g, baby spanac 50 g, ceapă verde 50 g, concentrat de rodii 40 g, merișoare confiate 20 g, nuci pecan 20 g, migdale fulgi 20 g, pătrunjel crud 10 g',
                       alergeni: 'Alune',
                       nutri: nv(181.2, 758, 7.99, 0.7, 22.7, 10.81, 2.87, 4.67, 0.23) },
@@ -491,7 +487,7 @@
                       alergeni: 'Semințe de susan, Muștar, Țelină, Soia, Gluten', aditivi: 'Conservant: E385',
                       nutri: nv(119.38, 499, 8.08, 1.47, 6.88, 2.42, 0.72, 5.8, 0.22) },
                     { id: 'mexican-taco-salad', nume: 'Mexican Taco Salad', gramaj: '400 g', lei: 5900,
-                      descriere: 'Picant · salată mixtă, piept de pui, avocado, ardei, roșii cherry, iaurt grecesc, tortilla',
+                      descriere: 'Salată mixtă, piept de pui, avocado, ardei, roșii cherry, iaurt grecesc, tortilla',
                       ingrediente: 'Salată mixtă 140 g, piept de pui file 80 g, avocado 60 g, ardei 30 g, roșii cherry 30 g, iaurt grecesc 10% 30 g, tortilla 20 g, usturoi crud 5 g, curry pudră 3 g, sare de masă iodată 2 g',
                       alergeni: 'Alune, Lapte', aditivi: 'Corector de aciditate: E297, Antioxidant: E338',
                       nutri: nv(84.57, 354, 4, 0.91, 6.41, 0.64, 1.61, 6.16, 0.52) },
@@ -568,7 +564,7 @@
                       alergeni: 'Lapte, Gluten', aditivi: 'Stabilizator: E1442, Conservant: E260, Agent de afânare: E500',
                       nutri: nv(166.21, 695, 1.54, 0.05, 25.38, 4.4, 0.77, 10.86, 0.59) },
                     { id: 'quesadilla', nume: 'Quesadilla', gramaj: '600 g', lei: 7800,
-                      descriere: 'Picant · tortilla cu piept de pui, ardei gras, fasole roșie, porumb, guacamole, cartofi prăjiți',
+                      descriere: 'Tortilla cu piept de pui, ardei gras, fasole roșie, porumb, guacamole, cartofi prăjiți',
                       ingrediente: 'Tortilla, piept de pui, ardei gras, fasole roșie, ceapă roșie, porumb, sare, piper, sos guacamole, cartofi prăjiți.' + DECONG,
                       nutri: nv(203, 850, 8, 1.5, 22, 3, 4, 8, 1.2) }
                 ]),
@@ -594,7 +590,7 @@
                       alergeni: 'Pește',
                       nutri: nv(168.5, 705, 8.66, 1.39, 1.13, 0.34, 0.28, 21.81, 1.1) },
                     { id: 'fritto-misto', nume: 'Fritto Misto (2 persoane)', gramaj: '750 g', lei: 12500,
-                      descriere: 'Picant · platou crocant cu inele de calamar, creveți, file de doradă, cartofi pai dulci, sos aioli, sosul casei',
+                      descriere: 'Platou crocant cu inele de calamar, creveți, file de doradă, cartofi pai dulci, sos aioli, sosul casei',
                       ingrediente: 'Platou prăjit și crocant cu inele de calamar, creveți, file de doradă, cartofi pai dulci, lămâie, sos aioli de usturoi, sosul casei spicy.' + DECONG,
                       nutri: nv(203, 850, 12, 2, 18, 3, 2, 8, 1.2) }
                 ]),
@@ -610,12 +606,12 @@
                       alergeni: 'Soia, Lapte, Gluten', aditivi: 'Conservant: E252, E250, Antioxidant: E301',
                       nutri: nv(366.67, 1534, 25.03, 18.1, 27.65, 1.45, 0, 15.89, 1.44) },
                     { id: 'rigatoni-arrabbiata', nume: 'Rigatoni Arrabbiata', gramaj: '350 g', lei: 5900,
-                      descriere: 'Picant · paste penne rigate, sos de roșii, roșii cherry, parmezan, pesto, fulgi de ardei iute',
+                      descriere: 'Paste penne rigate, sos de roșii, roșii cherry, parmezan, pesto, fulgi de ardei iute',
                       ingrediente: 'Paste penne rigate bio 120 g, sos de roșii 100 g, roșii cherry 60 g, parmezan ras 30 g, sos pesto de busuioc 20 g, fulgi de ardei roșu 10 g, usturoi crud 10 g',
                       alergeni: 'Alune, Gluten, Lapte', aditivi: 'Corector de aciditate: E330',
                       nutri: nv(246.8, 1033, 5.19, 1.84, 31.65, 2.68, 0.56, 7.71, 0.77) },
                     { id: 'creamy-chicken-rigatoni', nume: 'Creamy Chicken & Spinach Rigatoni', gramaj: '450 g', lei: 6900,
-                      descriere: 'Picant · paste rigatoni, piept de pui, smântână, spanac proaspăt, vin alb, parmezan',
+                      descriere: 'Paste rigatoni, piept de pui, smântână, spanac proaspăt, vin alb, parmezan',
                       ingrediente: 'Paste rigatoni 150 g, piept de pui 100 g, smântână lichidă 80 ml, spanac proaspăt 60 g, vin alb 30 ml, usturoi 20 g, pepperoncini 3 g, parmezan, sare de masă iodată 2 g, piper negru măcinat 2 g',
                       alergeni: 'Alune, Gluten, Lapte', aditivi: 'Corector de aciditate: E330',
                       nutri: nv(653.74, 2735, 7.34, 3.29, 23.87, 1.92, 1.32, 10.88, 1.14) }
@@ -632,7 +628,7 @@
                       alergeni: 'Alune, Lapte', aditivi: 'Conservant: E385',
                       nutri: nv(212.94, 891, 7.45, 3.9, 7.28, 4.3, 0.34, 11.97, 0.55) },
                     { id: 'saigon-spicy-beef', nume: 'Saigon Spicy Beef', gramaj: '500 g', lei: 7400,
-                      descriere: 'Picant · vită, orez basmati, praz, ardei chili iute, sos de soia, ceapă',
+                      descriere: 'Vită, orez basmati, praz, ardei chili iute, sos de soia, ceapă',
                       ingrediente: 'Orez basmati integral 150 g, vrăbioară de vită 100 g (din produs congelat), praz 70 g, sos de soia 20 g, ardei chili iute crud 20 g, amidon de porumb 20 g, gălbenuș de ou 20 g, ceapă galbenă 20 g, ulei de floarea-soarelui 20 g, zahăr brun 10 g',
                       alergeni: 'Ou, Soia, Gluten',
                       nutri: nv(245.78, 1028, 8.14, 1.93, 9.51, 3.27, 0.5, 9.46, 0.81) },
@@ -642,13 +638,13 @@
                       alergeni: 'Semințe de susan, Gluten', aditivi: 'Agent de îngroșare: E415',
                       nutri: nv(186.09, 779, 6.8, 1.59, 20.48, 2.28, 1.09, 11.2, 1.25) },
                     { id: 'tandoori-chicken', nume: 'Indian Tandoori Chicken', gramaj: '450 g', lei: 7400,
-                      descriere: 'Picant · frigărui de pulpă de pui marinate în iaurt și condimente tandoori, lipie, orez, sos de iaurt',
+                      descriere: 'Frigărui de pulpă de pui marinate în iaurt și condimente tandoori, lipie, orez, sos de iaurt',
                       ingrediente: 'Frigărui din pulpă de pui marinate în iaurt și condimente tandoori, lipie, orez cu alune și stafide, sos de iaurt cu lime și mentă',
                       nutri: nv(203, 850, 7, 2, 25, 4, 2, 10, 0.8) }
                 ]),
                 cuGrup('Garnituri', [
                     { id: 'cartofi-prajiti', nume: 'Cartofi prăjiți proaspeți', gramaj: '160 g', lei: 1800,
-                      descriere: 'Vegetarian · cartofi prăjiți, sare',
+                      descriere: 'Cartofi prăjiți, sare',
                       ingrediente: 'Cartofi 158 g, sare de masă iodată 2 g.' + DECONG,
                       aditivi: 'Antioxidant: E300',
                       nutri: nv(138.25, 578, 5.93, 0.69, 17.78, 0.49, 0, 1.98, 1.28) },
@@ -663,12 +659,12 @@
                       alergeni: 'Gluten, Lapte', aditivi: 'Antioxidant: E300',
                       nutri: nv(293.54, 1228, 22.3, 12.5, 17.75, 0.6, 0.14, 4.11, 1.28) },
                     { id: 'spicy-home-fries', nume: 'Spicy Home Fries', gramaj: '300 g', lei: 2600,
-                      descriere: 'Picant · cartofi, maioneză, sos chili iute',
+                      descriere: 'Cartofi, maioneză, sos chili iute',
                       ingrediente: 'Cartofi albi 180 g, maioneză 60 g, amidon de porumb 40 g, sos chili iute 20 g',
                       alergeni: 'Soia, Semințe de susan, Alune', aditivi: 'Conservant: E385',
                       nutri: nv(167.67, 702, 6.78, 1.36, 24.54, 1.89, 1.56, 1.1, 0.81) },
                     { id: 'teriyaki-home-fries', nume: 'Teriyaki Home Fries', gramaj: '300 g', lei: 2600,
-                      descriere: 'Vegetarian · cartofi, sos teriyaki, sos thai sweet chilli',
+                      descriere: 'Cartofi, sos teriyaki, sos thai sweet chilli',
                       ingrediente: 'Cartofi albi 180 g, sos teriyaki 60 g, amidon de porumb 40 g, sos thai sweet chilli 20 g',
                       alergeni: 'Soia, Semințe de susan', aditivi: 'Agent de îngroșare: E1442, Corector de aciditate: E260, Conservant: E385',
                       nutri: nv(118.8, 497, 0.55, 0.07, 25.65, 3.8, 1.58, 2.37, 2.28) },
@@ -683,16 +679,16 @@
                       alergeni: 'Gluten, Soia, Muștar, Alune, Lapte', aditivi: 'Antioxidant: E300',
                       nutri: nv(72, 300, 0.5, 0.1, 14, 1, 1.5, 2, 5) },
                     { id: 'wok-vegetables', nume: 'Wok Vegetables', gramaj: '230 g', lei: 3200,
-                      descriere: 'Vegetarian · ardei gras, broccoli, fasole verde, sos teriyaki, ulei de susan, susan',
+                      descriere: 'Ardei gras, broccoli, fasole verde, sos teriyaki, ulei de susan, susan',
                       ingrediente: 'Ardei gras roșu 45 g, broccoli 45 g, fasole verde 45 g, sos teriyaki 30 g, ulei de susan 10 g, semințe de susan 5 g.' + DECONG,
                       alergeni: 'Soia, Semințe de susan, Alune', aditivi: 'Conservant: E385',
                       nutri: nv(106.42, 445, 7.11, 1.05, 6.1, 3.77, 1.99, 2.96, 1.78) },
                     { id: 'green-salad', nume: 'Green Salad', gramaj: '150 g', lei: 2000,
-                      descriere: 'Vegan · valeriană, iceberg, spanac, rucola, roșii cherry, ulei de măsline, oțet balsamic',
+                      descriere: 'Valeriană, iceberg, spanac, rucola, roșii cherry, ulei de măsline, oțet balsamic',
                       ingrediente: 'Valeriană 30 g, salată iceberg 30 g, spanac 30 g, roșii cherry 20 g, rucola 20 g, ulei de măsline extravirgin 10 g, suc de lămâie 10 g, oțet balsamic cu miere 10 g',
                       nutri: nv(68.8, 288, 6.32, 0.89, 4.53, 2.88, 1.11, 1.17, 0.03) },
                     { id: 'asian-pickles', nume: 'Asian Pickles', gramaj: '200 g', lei: 2400,
-                      descriere: 'Vegetarian · conopidă, morcov, gulie și varză murate, ardei iute',
+                      descriere: 'Conopidă, morcov, gulie și varză murate, ardei iute',
                       ingrediente: 'Conopidă 40 g, morcov 40 g, gulie 40 g, varză 40 g, lămâie 10 g, oțet de mere 10 g, zahăr alb 5 g, ardei chili iute 5 g, usturoi 5 g, sare de masă iodată 5 g',
                       aditivi: 'Corector de aciditate: E260, Antioxidant: E300',
                       nutri: nv(40.33, 169, 0.25, 0.02, 8.69, 4.88, 2.53, 1.51, 2.5) },
@@ -702,11 +698,11 @@
                 ]),
                 cuGrup('Platouri (4 persoane)', [
                     { id: 'platou-antreu', nume: 'Platou antreu (4 persoane)', gramaj: '1400 g', lei: 29500,
-                      descriere: 'Picant · Spring rolls, crunchy calamari, frigărui de halloumi, chips de batata, conopidă crocantă, Black chicken wings',
+                      descriere: 'Spring rolls, crunchy calamari, frigărui de halloumi, chips de batata, conopidă crocantă, Black chicken wings',
                       ingrediente: 'Spring rolls, crunchy calamari, frigărui de halloumi, crunchy batata chips, crispy cauliflower, Black chicken wings (6 buc.).' + DECONG,
                       nutri: nv(227, 950, 13, 3, 20, 2, 3, 8, 1.2) },
                     { id: 'platou-burgeri', nume: 'Platou burgeri (4 persoane)', gramaj: '1900 g', lei: 23800,
-                      descriere: 'Picant · The Black, The Spicy, The Cheese-Burger, The Clasic, sos Dutch de usturoi, 2 porții de cartofi prăjiți',
+                      descriere: 'The Black, The Spicy, The Cheese-Burger, The Clasic, sos Dutch de usturoi, 2 porții de cartofi prăjiți',
                       ingrediente: 'The Black, The Spicy, The Cheese-Burger, The Clasic, sos Dutch de usturoi, cartofi prăjiți x 2.' + DECONG,
                       nutri: nv(263, 1100, 15, 3, 25, 2, 3, 5, 1.2) },
                     { id: 'platou-fel-principal', nume: 'Platou fel principal (4 persoane)', gramaj: '2000 g', lei: 38600,
@@ -716,7 +712,7 @@
                 ]),
                 cuGrup('Combo (2 persoane)', [
                     { id: 'combo-supreme', nume: 'Combo Supreme (2 persoane)', gramaj: '1200 g', lei: 14000,
-                      descriere: 'Picant · 2 mini cheeseburgeri, 6 aripioare cu sos teriyaki, 2 mozzarella sticks cu sos de miere, cartofi prăjiți proaspeți, sos cheddar, sos picant al casei, 2 băuturi incluse (Pepsi sau apă)',
+                      descriere: '2 mini cheeseburgeri, 6 aripioare cu sos teriyaki, 2 mozzarella sticks cu sos de miere, cartofi prăjiți proaspeți, sos cheddar, sos picant al casei, 2 băuturi incluse (Pepsi sau apă)',
                       ingrediente: '2 mini cheeseburgeri, 6 aripioare cu sos teriyaki, 2 mozzarella sticks cu sos de miere, cartofi prăjiți proaspeți, sos cheddar, sos picant al casei. Include 2 băuturi la alegere: sucuri din gama Pepsi sau apă.',
                       nutri: null }
                 ]),
@@ -816,36 +812,9 @@
         alergeni: ALERGENI_IMPLICIT,
         nutri: ['Energie', 'Grăsimi', 'din care saturate', 'Glucide', 'din care zaharuri', 'Fibre', 'Proteine', 'Sare'], zecimal: ','
     };
-    // ---- etichete pe poză (Picant / Vegetarian / Vegan) ----
-    // Se citesc din începutul descrierii în română („Picant · …”, „Vegetarian · Picant · …”),
-    // ÎNAINTE de traducere, ca să apară la fel și pe paginile în engleză.
-    var ETICHETE = {
-        'Picant':     { cls: 'picant', icon: '🌶', ro: 'Picant',     en: 'Spicy' },
-        'Vegetarian': { cls: 'veg',    icon: '🌱', ro: 'Vegetarian', en: 'Vegetarian' },
-        'Vegan':      { cls: 'veg',    icon: '🌱', ro: 'Vegan',      en: 'Vegan' }
-    };
-    Object.keys(CATEGORII).forEach(function (k) {
-        CATEGORII[k].produse.forEach(function (p) {
-            p.etichete = [];
-            var parti = (p.descriere || '').split(' · ');
-            for (var i = 0; i < parti.length - 1 && ETICHETE[parti[i]]; i++) p.etichete.push(ETICHETE[parti[i]]);
-        });
-    });
-
     // pe paginile în engleză, textele produselor se înlocuiesc cu cele din js/meniu-en.js (prețurile rămân aceleași)
     if (EN && window.MENIU_EN) traduce(window.MENIU_EN);
 
-    // etichete oprite: le scoatem și din începutul textului („Picant · carne…” → „Carne…”)
-    if (!ARATA_ETICHETE) Object.keys(CATEGORII).forEach(function (k) {
-        CATEGORII[k].produse.forEach(function (p) {
-            p.etichete = [];
-            ['descriere', 'ingrediente'].forEach(function (c) {
-                if (!p[c]) return;
-                var t = p[c].replace(/^(?:(?:Picant|Spicy|Vegetarian|Vegan) · )+/, '');
-                if (t !== p[c]) p[c] = t.charAt(0).toUpperCase() + t.slice(1);
-            });
-        });
-    });
     function traduce(M) {
         Object.keys(CATEGORII).forEach(function (k) {
             var c = CATEGORII[k];
@@ -979,11 +948,7 @@
         }
     }
 
-    function etichete(p) { return p.etichete.map(function (e) { return EN ? e.en : e.ro; }); }
-    function eticheta(p) {
-        var t = etichete(p);
-        return p.nume + (t.length ? ', ' + t.join(', ') : '') + T.detalii;
-    }
+    function eticheta(p) { return p.nume + T.detalii; }
     // butoanele − cantitate + (la fel pe casetă și pe rând)
     function butoaneLista(p) {
         var add = el('div', 'md-add');
@@ -1025,16 +990,6 @@
         open.addEventListener('click', function () { deschideDetalii(p.id); });
 
         card.appendChild(open);
-        var t = etichete(p);
-        if (t.length) {
-            // doar vizual: cititorul de ecran le aude deja din eticheta butonului de mai sus
-            var tags = el('div', 'md-tags');
-            tags.setAttribute('aria-hidden', 'true');
-            p.etichete.forEach(function (e, j) {
-                tags.appendChild(el('span', 'md-tag md-tag-' + e.cls, e.icon + ' ' + t[j]));
-            });
-            card.appendChild(tags);
-        }
         card.appendChild(butoaneLista(p));
         return card;
     }
@@ -1046,12 +1001,6 @@
         open.type = 'button';
         open.setAttribute('aria-label', eticheta(p));
         var nume = el('span', 'md-line-name', p.nume);
-        var t = etichete(p);
-        p.etichete.forEach(function (e, j) {
-            var tag = el('span', 'md-tag md-tag-' + e.cls, e.icon + ' ' + t[j]);
-            tag.setAttribute('aria-hidden', 'true');
-            nume.appendChild(tag);
-        });
         open.appendChild(nume);
         open.appendChild(el('span', 'md-line-sub', p.gramaj + (p.descriere ? ' · ' + p.descriere : '')));
         open.addEventListener('click', function () { deschideDetalii(p.id); });
