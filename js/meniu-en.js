@@ -41,6 +41,9 @@ window.MENIU_EN = {
     inclus: {
         'burgeri': 'Fresh fries'
     },
+    eticheta: {
+        'burgeri': 'with fries'
+    },
     grupuri: {
         'Vinuri albe': 'White wines',
         'Vinuri roze': 'Rosé wines',

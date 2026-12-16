@@ -141,6 +141,7 @@
             pagina: 'burgeri.html',
             poze: 'img/menu/burgeri/',
             inclus: 'Cartofi prăjiți proaspeți',   // apare în „Lista mea” sub fiecare burger, câte o porție la fiecare, 0 lei
+            eticheta: 'cu cartofi prăjiți',         // apare pe fiecare casetă, sub preț (cu iconiță de cartofi)
             produse: [
                 { id: 'smash-black-burger', nume: 'Smash Black Burger', gramaj: '320 g', lei: 5900, eur: 1124,
                   descriere: 'Carne Black Angus, cheddar, salată iceberg, ceapă albă, castraveți murați, sos aioli barbeque, cartofi prăjiți proaspeți',
@@ -822,6 +823,7 @@
             c.pagina = c.pagina.replace('.html', '-en.html');
             if (M.alergeniCategorie[k]) c.alergeni = M.alergeniCategorie[k];
             if (c.inclus) c.inclus = M.inclus[k] || c.inclus;
+            if (c.eticheta) c.eticheta = (M.eticheta && M.eticheta[k]) || c.eticheta;
             c.produse.forEach(function (p) {
                 var o = M.produse[p.id] || {};
                 var ingrLaFel = p.ingrediente === p.descriere;
@@ -984,6 +986,13 @@
         meta.appendChild(el('b', null, lei(p.lei)));
         meta.appendChild(el('div', 'md-eur', eur(p.eur)));
         body.appendChild(meta);
+        var textEticheta = CATEGORII[p.cat].eticheta;
+        if (textEticheta) {
+            var et = el('div', 'md-eticheta');
+            et.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 2h2v7H7zM11 1h2v8h-2zM15 2h2v7h-2zM4.5 9h15l-2 13h-11z"/></svg>';
+            et.appendChild(document.createTextNode(textEticheta));
+            body.appendChild(et);
+        }
         body.appendChild(el('p', 'md-desc', p.descriere));
         open.appendChild(img);
         open.appendChild(body);
