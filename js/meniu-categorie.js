@@ -141,7 +141,7 @@
             pagina: 'burgeri.html',
             poze: 'img/menu/burgeri/',
             inclus: 'Cartofi prăjiți proaspeți',   // apare în „Lista mea” sub fiecare burger, câte o porție la fiecare, 0 lei
-            eticheta: 'cu cartofi prăjiți',         // apare pe fiecare casetă, sub preț (cu iconiță de cartofi)
+            eticheta: 'cu cartofi prăjiți incluși',       // apare pe fiecare casetă, sub preț (cu iconiță de cartofi)
             produse: [
                 { id: 'smash-black-burger', nume: 'Smash Black Burger', gramaj: '320 g', lei: 5900, eur: 1124,
                   descriere: 'Carne Black Angus, cheddar, salată iceberg, ceapă albă, castraveți murați, sos aioli barbeque, cartofi prăjiți proaspeți',
