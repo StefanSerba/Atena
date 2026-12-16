@@ -412,6 +412,10 @@
                       ingrediente: 'Aripi de pui, sos dulce cu chilli, sos teriyaki, făină 00, făină, sos maioneză, sos de soia puțin sărat, boia dulce, curry pudră, sare de masă iodată, piper negru măcinat',
                       alergeni: 'Soia, Semințe de susan, Muștar, Gluten, Alune, Ou', aditivi: 'Conservant: E260, Antioxidant: E300, Agent de îngroșare: E415, Conservant: E385',
                       nutri: nv(207.73, 869, 12.06, 2.9, 16.07, 4.99, 0.32, 14.11, 2.52) },
+                    { id: 'el-chapo-tacos', nume: '„El Chapo” Tacos', gramaj: '200 g', lei: 4600,
+                      descriere: 'Carne de porc gătită lent, salsa fresca, ceapă caramelizată, sos aioli-chipotle, sos cheddar, ardei iute roșu, tortilla',
+                      ingrediente: 'Carne de porc gătită lent, salsa fresca, ceapă caramelizată, sos aioli-chipotle, sos cheddar, ardei iute roșu, tortilla',
+                      nutri: nv(227, 950, 12, 4, 20, 3, 2, 10, 1.2) },
                     { id: 'spring-rolls', nume: 'Spring Rolls', gramaj: '240 g', lei: 5400,
                       descriere: 'Pui, creveți black tiger, varză, morcov, țelină, sos dulce-acrișor, sos de stridii',
                       ingrediente: 'Varză crudă 40 g, aluat foietaj 34 g (din produs congelat), morcov crud 34 g, piept de pui file 30 g, creveți black tiger 30 g (din produs congelat), țelină 22 g, sos dulce-acrișor 20 g, sos de stridii 20 g, tăiței din făină de orez 4 g, usturoi crud 2 g, ghimbir proaspăt 2 g, coriandru 2 g',
@@ -563,11 +567,7 @@
                     { id: 'quesadilla', nume: 'Quesadilla', gramaj: '600 g', lei: 7800,
                       descriere: 'Picant · tortilla cu piept de pui, ardei gras, fasole roșie, porumb, guacamole, cartofi prăjiți',
                       ingrediente: 'Tortilla, piept de pui, ardei gras, fasole roșie, ceapă roșie, porumb, sare, piper, sos guacamole, cartofi prăjiți.' + DECONG,
-                      nutri: nv(203, 850, 8, 1.5, 22, 3, 4, 8, 1.2) },
-                    { id: 'el-chapo-tacos', nume: '„El Chapo” Tacos', gramaj: '200 g', lei: 4600,
-                      descriere: 'Carne de porc gătită lent, salsa fresca, ceapă caramelizată, sos aioli-chipotle, sos cheddar, ardei iute roșu, tortilla',
-                      ingrediente: 'Carne de porc gătită lent, salsa fresca, ceapă caramelizată, sos aioli-chipotle, sos cheddar, ardei iute roșu, tortilla',
-                      nutri: nv(227, 950, 12, 4, 20, 3, 2, 10, 1.2) }
+                      nutri: nv(203, 850, 8, 1.5, 22, 3, 4, 8, 1.2) }
                 ]),
                 cuGrup('Pește', [
                     { id: 'mediterranean-dorada', nume: 'Mediterranean Dorada', gramaj: '400 g', lei: 9200,
