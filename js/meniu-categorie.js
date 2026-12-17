@@ -863,7 +863,19 @@
         return s.replace(/[.,]00$/, '') + ' lei';
     }
     function eur(centi) { return '~ ' + (centi / 100).toFixed(2).replace('.', T.zecimal) + ' €'; }
-    function poza(p) { return CATEGORII[p.cat].poze + p.id + '.jpg'; }
+    // Poze înlocuite: codul produsului → data înlocuirii. Doar acestea primesc o adresă nouă (…jpg?v=data),
+    // ca telefoanele care au poza veche salvată să o descarce pe cea nouă. Restul pozelor rămân salvate pe telefon.
+    // Când se înlocuiește o poză: se adaugă (sau se actualizează) aici codul ei cu data zilei.
+    var POZE_NOI = {
+        'mediterranean-eggplant': '20261217', 'quinoa-salad': '20261217',
+        'piept-pui-lamaie': '20261217', 'quesadilla': '20261217', 'muschi-vita-piper-verde': '20261217', 'tomahawk-porc': '20261217',
+        'creamy-chicken-rigatoni': '20261217', 'fritto-misto': '20261217', 'spicy-home-fries': '20261217',
+        'platou-antreu': '20261217', 'platou-burgeri': '20261217', 'platou-fel-principal': '20261217'
+    };
+    function poza(p) {
+        var v = POZE_NOI.hasOwnProperty(p.id) ? '?v=' + POZE_NOI[p.id] : '';
+        return CATEGORII[p.cat].poze + p.id + '.jpg' + v;
+    }
     // dacă poza produsului nu există (încă), se pune imaginea de rezervă
     var FARA_POZA = 'img/menu/fara-poza.jpg';
     function punePoza(img, p) {
