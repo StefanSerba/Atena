@@ -67,7 +67,7 @@
         'mic-dejun': {
             nume: 'Mic dejun',
             pagina: 'mic-dejun.html',
-            poze: 'img/menu/mic-dejun/',
+            poze: 'img/menu/mancare/mic-dejun/',
             produse: [
                 { id: 'hash-brown-benedict', nume: 'Hash Brown Benedict', gramaj: '200 g', lei: 4300, eur: 819,
                   descriere: 'Galetă de cartofi cu ceapă, spanac proaspăt sote, 2 ouă poșate, sos olandez, boia dulce',
@@ -98,7 +98,7 @@
         'desert': {
             nume: 'Desert',
             pagina: 'desert.html',
-            poze: 'img/menu/desert/',
+            poze: 'img/menu/mancare/desert/',
             produse: [
                 { id: 'apple-tart', nume: 'Apple Tart', gramaj: '200 g', lei: 4500, eur: 857,
                   descriere: 'Mere Granny Smith, zahăr, făină de migdale, smântână pentru frișcă, înghețată cu aromă de vanilie, coajă de portocală, ouă, unt',
@@ -139,7 +139,7 @@
         'burgeri': {
             nume: 'Burgeri',
             pagina: 'burgeri.html',
-            poze: 'img/menu/burgeri/',
+            poze: 'img/menu/mancare/burgeri/',
             inclus: 'Cartofi prăjiți proaspeți',   // apare în „Lista mea” sub fiecare burger, câte o porție la fiecare, 0 lei
             eticheta: 'cu cartofi prăjiți incluși',       // apare pe fiecare casetă, sub preț (cu iconiță de cartofi)
             produse: [
