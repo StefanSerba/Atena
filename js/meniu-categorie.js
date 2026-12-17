@@ -540,6 +540,10 @@
                       ingrediente: 'Pulpă de pui 250 g, sos maioneză 30 g, sos de soia teriyaki pentru marinat 10 g, sos chilli 10 g',
                       alergeni: 'Lapte, Gluten, Muștar, Ou, Dioxid de sulf, Soia', aditivi: 'Antioxidant: E385, Stabilizator: E1442, Conservant: E260',
                       nutri: nv(255.47, 1069, 20.66, 4.57, 2.02, 1.51, 0.05, 14.09, 0.81) },
+                    { id: 'tandoori-chicken', nume: 'Indian Tandoori Chicken', gramaj: '450 g', lei: 7400,
+                      descriere: 'Picant · frigărui de pulpă de pui marinate în iaurt și condimente tandoori, lipie, orez, sos de iaurt',
+                      ingrediente: 'Frigărui din pulpă de pui marinate în iaurt și condimente tandoori, lipie, orez cu alune și stafide, sos de iaurt cu lime și mentă',
+                      nutri: nv(203, 850, 7, 2, 25, 4, 2, 10, 0.8) },
                     { id: 'jerusalem-mixt', nume: 'Jerusalem Mixt', gramaj: '450 g', lei: 8200,
                       descriere: 'Pulpă și ficat de pui sotate cu ceapă și condimente, pita, sos tahina, sos amba, cartofi prăjiți',
                       ingrediente: 'Pulpă și ficat de pui sotate cu ceapă și condimente, măsline și castraveți murați, cartofi prăjiți, sos tahina, pita, sos amba.' + DECONG,
@@ -637,11 +641,7 @@
                       descriere: 'Vită, spaghete, ciuperci, dovlecei, ceapă, sos teriyaki, susan',
                       ingrediente: 'Vrăbioară de vită porționată congelată 120 g, spaghete 100 g, ceapă roșie 30 g, ciuperci brune 30 g, dovlecei 30 g, ceapă verde 30 g, sos de soia 20 g, sos teriyaki 20 g, ciuperci champignon 20 g, semințe de susan 20 g, ulei de susan 10 g, usturoi proaspăt 10 g, ghimbir proaspăt 10 g',
                       alergeni: 'Semințe de susan, Gluten', aditivi: 'Agent de îngroșare: E415',
-                      nutri: nv(186.09, 779, 6.8, 1.59, 20.48, 2.28, 1.09, 11.2, 1.25) },
-                    { id: 'tandoori-chicken', nume: 'Indian Tandoori Chicken', gramaj: '450 g', lei: 7400,
-                      descriere: 'Picant · frigărui de pulpă de pui marinate în iaurt și condimente tandoori, lipie, orez, sos de iaurt',
-                      ingrediente: 'Frigărui din pulpă de pui marinate în iaurt și condimente tandoori, lipie, orez cu alune și stafide, sos de iaurt cu lime și mentă',
-                      nutri: nv(203, 850, 7, 2, 25, 4, 2, 10, 0.8) }
+                      nutri: nv(186.09, 779, 6.8, 1.59, 20.48, 2.28, 1.09, 11.2, 1.25) }
                 ]),
                 cuGrup('Garnituri', [
                     { id: 'cartofi-prajiti', nume: 'Cartofi prăjiți proaspeți', gramaj: '160 g', lei: 1800,
