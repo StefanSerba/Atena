@@ -11,13 +11,13 @@
     // ===== Băuturi: cum apar pe pagină =====
     // 'scris'  = TOATE băuturile apar ca rânduri scrise (nume, cantitate, preț, „+”),
     //            iar fereastra de detalii e și ea doar scrisă – fără poze, nici la cele care au poză.
-    // 'mixt'   = cele cu poză în img/menu/bauturi/ apar în căsuțe cu poză, restul ca rânduri scrise
+    // 'mixt'   = cele cu poză în img/menu/bauturi/<meniu>/ apar în căsuțe cu poză, restul ca rânduri scrise
     //            (se detectează singur ce poze există).
     // 'casete' = toate băuturile apar în căsuțe, ca la început (fără poză → logo-ul BLACK).
     var BAUTURI_AFISARE = 'scris';
 
     // Băuturile sunt scrise mai scurt: [id, nume, cantitate, preț în lei, descriere].
-    // Euro se calculează singur la cursul de mai jos. Poza: img/menu/bauturi/<id>.jpg
+    // Euro se calculează singur la cursul de mai jos. Poza: img/menu/bauturi/<meniu>/<id>.jpg (ex. bauturi/bere/bucur-black.jpg)
     var CURS_EUR = 5.25;
     // Băuturi: butoanele de sus (secțiuni) și ce grupe intră sub fiecare.
     // În pagină, fiecare grupă își păstrează titlul mic (ex. „Vin” → Vinuri albe, Vinuri roze…).
@@ -785,6 +785,8 @@
                 Object.keys(toate).forEach(function (x) { c[x] = toate[x]; });
                 c.nume = def.nume;
                 c.pagina = def.pagina;
+                // pozele stau în subfolderul paginii: bauturi-bere.html → img/menu/bauturi/bere/, mancare-antreuri.html → img/menu/mancare/antreuri/
+                c.poze = toate.poze + def.pagina.replace(cheie + '-', '').replace('.html', '') + '/';
                 c.butoaneDupaTip = true;
                 c.produse = toate.produse.filter(function (p) { return def.sectiuni.indexOf(p.sectiune || p.grup) !== -1; });
                 noi[m] = c;
@@ -1176,7 +1178,7 @@
         var img = document.getElementById('md-detail-img');
         if (p.randScris) {
             // băutură afișată ca rând scris: fereastra de detalii e tot doar scrisă, fără poză
-            // (și la cele care au poză în img/menu/bauturi/)
+            // (și la cele care au poză în img/menu/bauturi/<meniu>/)
             img.onload = img.onerror = null;
             img.style.display = 'none';
             img.removeAttribute('src');
