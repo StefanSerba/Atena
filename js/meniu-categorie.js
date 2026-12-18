@@ -249,6 +249,8 @@
                     ['coffee-frappe', 'Coffee Frappe (rece)', '200 ml', 26, 'Espresso, înghețată de vanilie, lapte, gheață, frișcă']
                 ]],
                 ['Soft Drinks', [
+                    ['aqua-carpatica-plata', 'Aqua Carpatica plată', '250 ml', 13],
+                    ['aqua-carpatica-minerala', 'Aqua Carpatica carbogazoasă', '250 ml', 13],
                     ['pepsi', 'Pepsi', '250 ml', 14],
                     ['pepsi-max', 'Pepsi Max', '250 ml', 14],
                     ['pepsi-vintage', 'Pepsi Cola Vintage', '250 ml', 15],
@@ -258,8 +260,6 @@
                     ['lipton-peach', 'Lipton Peach', '250 ml', 15],
                     ['lipton-lemon', 'Lipton Lemon', '250 ml', 15],
                     ['prigat-nectar', 'Prigat Nectar', '250 ml', 14],
-                    ['aqua-carpatica-plata', 'Aqua Carpatica plată', '250 ml', 13],
-                    ['aqua-carpatica-minerala', 'Aqua Carpatica carbogazoasă', '250 ml', 13],
                     ['rockstar', 'Rockstar Energy Drink', '250 ml', 19]
                 ]],
                 ['Fresh & Lemonade', [
