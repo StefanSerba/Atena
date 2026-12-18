@@ -12,6 +12,18 @@
     <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/plugins.css" />
     <link rel="stylesheet" href="css/style.css" />
+    <style>
+        /* Contact: poza locației (ca pe prima pagină) + caseta neagră cu detaliile; spațiu sus ca textul să nu intre sub logo */
+        .contact-loc { padding-top: 130px; }
+        .contact-loc .contact-bloc { margin: 0; }
+        .contact-loc .contact-poza img { display: block; width: 100%; height: 100%; min-height: 300px; object-fit: cover; }
+        .contact-loc .contact-detalii { padding: 40px 30px; display: flex; flex-direction: column; justify-content: center; }
+        @media (max-width: 767px) {
+            .contact-loc { padding-top: 110px; }
+            .contact-loc .contact-poza img { height: auto; min-height: 0; aspect-ratio: 5 / 4; }
+            .contact-loc .contact-detalii { padding: 30px 20px; }
+        }
+    </style>
 </head>
 <body>
     <!-- Progress scroll totop -->
@@ -41,10 +53,13 @@
         </div>
     </nav>
     <!-- Contact -->
-    <section class="contact section-padding">
+    <section class="contact contact-loc section-padding">
         <div class="container">
-            <div class="row">
-                <div class="col-md-6 mb-30">
+            <div class="row contact-bloc">
+                <div class="col-md-6 p-0 contact-poza">
+                    <img src="img/home/locatie-2.jpg" width="2400" height="1920" alt="Black by Doncafe – Shopping City Băneasa">
+                </div>
+                <div class="col-md-6 bg-darkblack contact-detalii">
                     <h3>Black by Doncafe</h3>
                     <div class="reservations mb-30">
                         <div class="icon"><span class="flaticon-location-pin"></span></div>
