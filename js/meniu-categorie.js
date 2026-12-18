@@ -41,7 +41,13 @@
         });
         var produse = [];
         lista.forEach(function (g) {
-            g[1].forEach(function (r) {
+            var randuri = g[1];
+            // Vin: vinurile la pahar (codul se termină în -pahar) apar mereu primele în grupa lor, apoi sticlele.
+            if (sectiuneaGrupei[g[0]] === 'Vin') {
+                var pahar = randuri.filter(function (r) { return /-pahar$/.test(r[0]); });
+                randuri = pahar.concat(randuri.filter(function (r) { return !/-pahar$/.test(r[0]); }));
+            }
+            randuri.forEach(function (r) {
                 produse.push({ id: r[0], nume: r[1], gramaj: r[2], lei: r[3] * 100,
                                descriere: r[4] || '', ingrediente: r[4] || '', grup: g[0], sectiune: sectiuneaGrupei[g[0]] || g[0] });
             });
