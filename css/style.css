@@ -5514,6 +5514,7 @@ select {
 }
 .footer-anpc img {
   display: block;
-  height: 32px;
-  width: auto;
+  width: 250px;
+  height: 50px;
+  object-fit: contain;   /* pictograma SAL la 250 × 50 px (Ordinul ANPC 449/2022, modificat 2026) */
 }

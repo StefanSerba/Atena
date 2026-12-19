@@ -1254,6 +1254,13 @@
 
     // ---- lista mea ----
     var bar = document.getElementById('md-bar');
+    // pastila din dreapta: iconiță de sacoșă cu numărul de produse
+    var barNr = el('i', 'md-bar-nr');
+    var barIc = el('span', 'md-bar-ic');
+    barIc.setAttribute('aria-hidden', 'true');
+    barIc.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>';
+    barIc.appendChild(barNr);
+    bar.firstElementChild.insertBefore(barIc, bar.firstElementChild.firstChild);
     bar.addEventListener('click', function () { citesteLista(); deseneazaLista(); deschide(listPanel); });
     document.getElementById('md-clear').addEventListener('click', function () {
         lista = {};
@@ -1334,6 +1341,7 @@
         document.body.classList.toggle('md-has-list', areLista);
         document.getElementById('md-bar-count').textContent = T.lista + t.buc + (t.buc === 1 ? T.produs : T.produse);
         document.getElementById('md-bar-total').textContent = lei(t.lei);
+        barNr.textContent = String(t.buc);
         if (deschis === listPanel) {
             if (areLista) deseneazaLista(); else inchide();
         }
