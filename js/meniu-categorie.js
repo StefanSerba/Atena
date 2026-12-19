@@ -814,11 +814,13 @@
         toate: 'All', sectiuni: 'Sections', detalii: ' – details', scoate: 'Remove one ', adauga: 'Add ', inLista: ' to your list',
         inclus: ' · included · ', lista: 'My list · ', produs: ' item', produse: ' items',
         alergeni: 'Contains allergens – please ask our staff',
+        tva: 'Price in lei (RON), VAT included · the euro amount is approximate.',
         nutri: ['Energy', 'Fat', 'of which saturates', 'Carbohydrate', 'of which sugars', 'Fibre', 'Protein', 'Salt'], zecimal: '.'
     } : {
         toate: 'Toate', sectiuni: 'Secțiuni', detalii: ' – detalii', scoate: 'Scoate un ', adauga: 'Adaugă ', inLista: ' în listă',
         inclus: ' · inclus · ', lista: 'Lista mea · ', produs: ' produs', produse: ' produse',
         alergeni: ALERGENI_IMPLICIT,
+        tva: 'Preț în lei (RON), TVA inclus · valoarea în euro este orientativă.',
         nutri: ['Energie', 'Grăsimi', 'din care saturate', 'Glucide', 'din care zaharuri', 'Fibre', 'Proteine', 'Sare'], zecimal: ','
     };
     // pe paginile în engleză, textele produselor se înlocuiesc cu cele din js/meniu-en.js (prețurile rămân aceleași)
@@ -1208,6 +1210,15 @@
         }
         img.alt = p.nume;
         document.getElementById('md-detail-meta').textContent = p.gramaj + ' · ' + lei(p.lei) + '  ' + eur(p.eur);
+        // la fiecare produs deschis: mențiunea că prețul conține TVA
+        var tvaEl = document.getElementById('md-detail-tva');
+        if (!tvaEl) {
+            tvaEl = el('p', 'md-meta', T.tva);
+            tvaEl.id = 'md-detail-tva';
+            tvaEl.style.cssText = 'font-size:12px;margin-top:-6px;color:rgba(255,255,255,0.45);';
+            var metaEl = document.getElementById('md-detail-meta');
+            metaEl.parentNode.insertBefore(tvaEl, metaEl.nextSibling);
+        }
         document.getElementById('md-detail-ingr').textContent = p.ingrediente;
         var ingrWrap = document.getElementById('md-detail-ingr-wrap');
         if (ingrWrap) ingrWrap.style.display = p.ingrediente ? '' : 'none';
