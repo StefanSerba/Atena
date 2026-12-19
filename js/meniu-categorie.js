@@ -815,12 +815,14 @@
         inclus: ' · included · ', lista: 'My list · ', produs: ' item', produse: ' items',
         alergeni: 'Contains allergens – please ask our staff',
         tva: 'Price in lei (RON), VAT included · the euro amount is approximate.',
+        tvaTotal: 'VAT included',
         nutri: ['Energy', 'Fat', 'of which saturates', 'Carbohydrate', 'of which sugars', 'Fibre', 'Protein', 'Salt'], zecimal: '.'
     } : {
         toate: 'Toate', sectiuni: 'Secțiuni', detalii: ' – detalii', scoate: 'Scoate un ', adauga: 'Adaugă ', inLista: ' în listă',
         inclus: ' · inclus · ', lista: 'Lista mea · ', produs: ' produs', produse: ' produse',
         alergeni: ALERGENI_IMPLICIT,
         tva: 'Preț în lei (RON), TVA inclus · valoarea în euro este orientativă.',
+        tvaTotal: 'TVA inclus',
         nutri: ['Energie', 'Grăsimi', 'din care saturate', 'Glucide', 'din care zaharuri', 'Fibre', 'Proteine', 'Sare'], zecimal: ','
     };
     // pe paginile în engleză, textele produselor se înlocuiesc cu cele din js/meniu-en.js (prețurile rămân aceleași)
@@ -1335,6 +1337,14 @@
         if (deschis === listPanel) {
             if (areLista) deseneazaLista(); else inchide();
         }
+    }
+
+    // în Lista mea, sub „Total”: mențiunea că totalul include TVA
+    var totalEticheta = document.querySelector('#md-list .md-total > span');
+    if (totalEticheta) {
+        var tvaTot = el('span', 'md-total-tva', T.tvaTotal);
+        tvaTot.style.cssText = 'display:block;font-size:12px;color:rgba(255,255,255,0.5);';
+        totalEticheta.appendChild(tvaTot);
     }
 
     citesteLista();
