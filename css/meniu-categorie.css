@@ -170,3 +170,25 @@ body.md-has-list .md-page { padding-bottom: 110px; }
 .md-bar-nr { position: absolute; top: -9px; right: -13px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #fff; color: #aa8453; font-style: normal; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
 .md-bar .md-bar-total { font-size: 16px; }
 @media (min-width: 768px) { .md-bar { right: 24px; bottom: 24px; min-width: 0; } }
+
+/* ===== Pagina Băuturi: titlurile „Fără alcool” / „Cu alcool” – centrate, cu iconiță sus (varianta 5D, 20.12.2026) ===== */
+.md-tiles .md-group { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: none; border: 0; border-radius: 0; padding: 0; font-family: 'Gilda Display', serif; color: #fff; font-size: 24px; line-height: 1.2em; text-align: center; margin: 36px 0 18px; }
+.md-tiles .md-group:first-child { margin-top: 0; }
+.md-tiles .md-group .md-group-ic { width: 30px; height: 30px; color: #aa8453; }
+.md-tiles .md-group::after { content: ''; width: 40px; height: 1px; background: #aa8453; margin-top: 2px; }
+@media (min-width: 768px) { .md-tiles .md-group { font-size: 28px; margin: 46px 0 26px; } .md-tiles .md-group:first-child { margin-top: 0; } }
+
+/* ===== Fereastra produsului – varianta B (20.12.2026): poză rotunjită, preț mare, secțiuni pliabile ===== */
+#md-detail #md-detail-img { width: calc(100% - 36px); margin: 16px 18px 0; border-radius: 10px; aspect-ratio: 16 / 10; }
+#md-detail-meta { display: flex; align-items: baseline; gap: 10px; font-size: 14px; }
+#md-detail-meta .md-pret-lei { color: #fff; font-size: 24px; font-weight: 400; }
+#md-detail-meta .md-pret-eur { color: rgba(255,255,255,0.45); font-size: 13px; }
+#md-detail-meta .md-pret-gramaj { margin-left: auto; color: rgba(255,255,255,0.5); }
+#md-detail .md-detail-tva { font-size: 12px; line-height: 1.5em; color: rgba(255,255,255,0.45); margin: 4px 0 0; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.md-acc { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 15px 0; margin: 0; background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,0.08); border-radius: 0; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 2px; font-size: 14px; color: #aa8453; text-align: left; cursor: pointer; }
+.md-acc::after { content: '›'; font-size: 24px; line-height: 1; color: #aa8453; transform: rotate(90deg); transition: transform 150ms ease; }
+.md-acc[aria-expanded="false"]::after { transform: none; }
+.md-acc[aria-expanded="false"] + .md-acc-body { display: none; }
+.md-acc-body { padding: 12px 0 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.md-acc-body .md-nutri td:last-child { padding-right: 0; }
+.md-acc-body .md-nutri tr:last-child td { border-bottom: 0; }

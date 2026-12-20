@@ -25,7 +25,8 @@ window.MENIU_EN = {
         'mancare-peste': 'Fish',
         'mancare-paste-wok': 'Pasta & Wok',
         'mancare-garnituri': 'Sides',
-        'mancare-platouri': 'Platters & Set Menus'
+        'mancare-platouri': 'Platters',
+        'mancare-kids': 'Kids (events, 10+ children)'
     },
     alergeniCategorie: {
         'bauturi-cafea': 'For allergen information (for example milk or sulphites), please ask our staff.',

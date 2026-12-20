@@ -778,7 +778,8 @@
         'mancare-peste':       { nume: 'Pește',                 pagina: 'mancare-peste.html',       sectiuni: ['Pește'] },
         'mancare-paste-wok':   { nume: 'Paste & Wok',           pagina: 'mancare-paste-wok.html',   sectiuni: ['Paste & Wok'] },
         'mancare-garnituri':   { nume: 'Garnituri',             pagina: 'mancare-garnituri.html',   sectiuni: ['Garnituri'] },
-        'mancare-platouri':    { nume: 'Platouri & Meniuri',    pagina: 'mancare-platouri.html',    sectiuni: ['Platouri (4 persoane)', 'Combo (2 persoane)', 'Kids (evenimente 10+ copii)'] }
+        'mancare-platouri':    { nume: 'Platouri',              pagina: 'mancare-platouri.html',    sectiuni: ['Platouri (4 persoane)', 'Combo (2 persoane)'] },
+        'mancare-kids':        { nume: 'Kids (evenimente 10+ copii)', pagina: 'mancare-kids.html', sectiuni: ['Kids (evenimente 10+ copii)'] }
     };
 
     // Înlocuiește categoria `cheie` cu meniurile din `meniuri`, pe aceeași poziție (ordinea din „Lista mea”).
@@ -1129,6 +1130,41 @@
     var backdrop = document.getElementById('md-backdrop');
     var detail = document.getElementById('md-detail');
     var listPanel = document.getElementById('md-list');
+
+    // Fereastra produsului: fiecare titlu (Ingrediente, Alergeni, Aditivi, Valori nutriționale) devine
+    // un buton care deschide/închide secțiunea lui. Se face aici, o dată, ca să nu schimbăm HTML-ul paginilor.
+    var sectiuni = [];
+    if (detail) {
+        [].slice.call(detail.querySelectorAll('.md-sheet-pad .md-label')).forEach(function (lab, i) {
+            var corp = el('div', 'md-acc-body');
+            corp.id = 'md-acc-' + i;
+            var x = lab.nextElementSibling;
+            while (x && !x.classList.contains('md-label') && !x.classList.contains('md-cta') && !(x.querySelector && x.querySelector('.md-label'))) {
+                var urm = x.nextElementSibling;
+                corp.appendChild(x);
+                x = urm;
+            }
+            var btn = el('button', 'md-acc', lab.textContent);
+            btn.type = 'button';
+            btn.setAttribute('aria-controls', corp.id);
+            btn.setAttribute('aria-expanded', 'false');
+            btn.addEventListener('click', function () {
+                btn.setAttribute('aria-expanded', btn.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+            });
+            lab.parentNode.insertBefore(corp, lab.nextSibling);
+            lab.parentNode.replaceChild(btn, lab);
+            sectiuni.push(btn);
+        });
+    }
+    // la fiecare produs deschis: prima secțiune vizibilă e deschisă, restul închise
+    function reseteazaSectiuni() {
+        var primaGasita = false;
+        sectiuni.forEach(function (b) {
+            var vizibila = b.offsetParent !== null;
+            b.setAttribute('aria-expanded', (vizibila && !primaGasita) ? 'true' : 'false');
+            if (vizibila) primaGasita = true;
+        });
+    }
     var deschis = null, focusInapoi = null, produsDetaliu = null;
     // Butonul „înapoi” al telefonului: când se deschide o fereastră, adăugăm un pas în istoric,
     // ca „înapoi” să închidă fereastra în loc să plece de pe pagină.
@@ -1211,13 +1247,16 @@
             punePoza(img, p);
         }
         img.alt = p.nume;
-        document.getElementById('md-detail-meta').textContent = p.gramaj + ' · ' + lei(p.lei) + '  ' + eur(p.eur);
+        var metaD = document.getElementById('md-detail-meta');
+        metaD.textContent = '';
+        metaD.appendChild(el('b', 'md-pret-lei', lei(p.lei)));
+        metaD.appendChild(el('span', 'md-pret-eur', eur(p.eur)));
+        if (p.gramaj) metaD.appendChild(el('span', 'md-pret-gramaj', p.gramaj));
         // la fiecare produs deschis: mențiunea că prețul conține TVA
         var tvaEl = document.getElementById('md-detail-tva');
         if (!tvaEl) {
-            tvaEl = el('p', 'md-meta', T.tva);
+            tvaEl = el('p', 'md-detail-tva', T.tva);
             tvaEl.id = 'md-detail-tva';
-            tvaEl.style.cssText = 'font-size:12px;margin-top:-6px;color:rgba(255,255,255,0.45);';
             var metaEl = document.getElementById('md-detail-meta');
             metaEl.parentNode.insertBefore(tvaEl, metaEl.nextSibling);
         }
@@ -1246,6 +1285,7 @@
         tb.parentNode.style.display = p.nutri ? '' : 'none';
         if (none) none.style.display = p.nutri ? 'none' : '';
         deschide(detail);
+        reseteazaSectiuni();
     }
     document.getElementById('md-detail-add').addEventListener('click', function () {
         if (produsDetaliu) schimba(produsDetaliu, 1);
