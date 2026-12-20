@@ -813,19 +813,21 @@
     var EN = document.documentElement.lang === 'en';
     var T = EN ? {
         toate: 'All', sectiuni: 'Sections', detalii: ' – details', scoate: 'Remove one ', adauga: 'Add ', inLista: ' to your list',
-        inclus: ' · included · ', lista: 'My list · ', produs: ' item', produse: ' items',
+        inclus: ' · included · ', lista: 'My order · ', produs: ' item', produse: ' items',
         alergeni: 'Contains allergens – please ask our staff',
         tabNutri: 'Nutrition',
         tva: 'Price in lei (RON), VAT included · the euro amount is approximate.',
         tvaTotal: 'VAT included',
+        grBauturi: 'Drinks', grMancare: 'Food', inclusScurt: ' · included', tvaNota: ' · prices include VAT',
         nutri: ['Energy', 'Fat', 'of which saturates', 'Carbohydrate', 'of which sugars', 'Fibre', 'Protein', 'Salt'], zecimal: '.'
     } : {
         toate: 'Toate', sectiuni: 'Secțiuni', detalii: ' – detalii', scoate: 'Scoate un ', adauga: 'Adaugă ', inLista: ' în listă',
-        inclus: ' · inclus · ', lista: 'Lista mea · ', produs: ' produs', produse: ' produse',
+        inclus: ' · inclus · ', lista: 'Comanda mea · ', produs: ' produs', produse: ' produse',
         alergeni: ALERGENI_IMPLICIT,
         tabNutri: 'Nutriție',
         tva: 'Preț în lei (RON), TVA inclus · valoarea în euro este orientativă.',
         tvaTotal: 'TVA inclus',
+        grBauturi: 'Băuturi', grMancare: 'Mâncare', inclusScurt: ' · inclus', tvaNota: ' · prețurile includ TVA',
         nutri: ['Energie', 'Grăsimi', 'din care saturate', 'Glucide', 'din care zaharuri', 'Fibre', 'Proteine', 'Sare'], zecimal: ','
     };
     // pe paginile în engleză, textele produselor se înlocuiesc cu cele din js/meniu-en.js (prețurile rămân aceleași)
@@ -1360,42 +1362,66 @@
         return { buc: buc, lei: tLei, eur: tEur };
     }
 
+    var titluLista = (document.getElementById('md-list-title') || {}).textContent || (EN ? 'My order' : 'Comanda mea');
+    // ---- Comanda mea (fostă „Lista mea”) – varianta 4 (20.12.2026): carduri cu poză, întâi Băuturi apoi Mâncare, fără total ----
+    // ordinea categoriilor în listă: băuturile ca pe pagina Băuturi, mâncarea ca pe pagina Mâncare
+    var ORDINE_LISTA = Object.keys(MENIURI_BAUTURI).concat(['mic-dejun', 'mancare-antreuri', 'mancare-supe-salate', 'burgeri',
+        'mancare-carne', 'mancare-peste', 'mancare-garnituri', 'mancare-paste-wok', 'desert', 'mancare-platouri', 'mancare-kids']);
+    Object.keys(CATEGORII).forEach(function (k) { if (ORDINE_LISTA.indexOf(k) === -1) ORDINE_LISTA.push(k); });
+    function eBautura(k) { return k.indexOf('bauturi') === 0; }
+    function produseInOrdine() {
+        var rez = [];
+        ORDINE_LISTA.forEach(function (k) {
+            if (!CATEGORII[k]) return;
+            CATEGORII[k].produse.forEach(function (p) { if (lista[p.id]) rez.push(p); });
+        });
+        return rez;
+    }
+    // grupa produsului (ex. „Signature”, „Vinuri albe”), doar dacă nu e chiar numele categoriei
+    function subtitlu(p) { return p.grup && p.grup !== CATEGORII[p.cat].nume ? p.grup : ''; }
+    var listPad = listPanel ? listPanel.querySelector('.md-sheet-pad') : null;
+    var listCnt = null;
+    if (listPanel && listPad) {
+        // fără „Comanda nu a fost trimisă” și fără rândul „Total”
+        var avert = listPad.querySelector('.md-warn');
+        if (avert) avert.parentNode.removeChild(avert);
+        var randTotal = listPad.querySelector('.md-total');
+        if (randTotal) randTotal.parentNode.removeChild(randTotal);
+        // jos, fix: câte produse + butonul „Golește lista”
+        var listFoot = el('div', 'md-list-foot');
+        listCnt = el('div', 'md-list-cnt');
+        listFoot.appendChild(listCnt);
+        var btnGol = document.getElementById('md-clear');
+        if (btnGol) listFoot.appendChild(btnGol);
+        listPanel.appendChild(listFoot);
+    }
     function deseneazaLista() {
         var rows = document.getElementById('md-list-rows');
         rows.textContent = '';
-        var catAfisata = null;
-        ordine.forEach(function (id) {
-            var n = lista[id];
-            if (!n) return;
-            var p = dupaId[id];
-            if (p.cat !== catAfisata) {
-                catAfisata = p.cat;
-                var cat = CATEGORII[p.cat];
-                var h = el('div', 'md-row-cat');
-                if (cat === catCurenta) {
-                    h.textContent = cat.nume;
-                } else {
-                    var a = el('a', null, cat.nume);
-                    a.href = cat.pagina;
-                    // link spre altă categorie cu fereastra deschisă: înlocuim pasul ferestrei din istoric cu pagina nouă,
-                    // ca „înapoi” de acolo să ducă direct la produsele de aici, dintr-o singură apăsare
-                    a.addEventListener('click', function (e) {
-                        if (!inIstoric) return;
-                        e.preventDefault();
-                        inIstoric = false;
-                        inchide();
-                        location.replace(this.href);
-                    });
-                    h.appendChild(a);
-                }
-                rows.appendChild(h);
+        var grupAfisat = null, buc = 0;
+        produseInOrdine().forEach(function (p) {
+            var n = lista[p.id], id = p.id;
+            buc += n;
+            var grupNou = eBautura(p.cat) ? T.grBauturi : T.grMancare;
+            if (grupNou !== grupAfisat) {
+                grupAfisat = grupNou;
+                rows.appendChild(el('div', 'md-lgrp', grupNou));
             }
-            var row = el('div', 'md-row');
-            var info = el('div');
-            info.appendChild(el('div', 'md-row-name', p.nume));
-            info.appendChild(el('div', 'md-row-price', (p.grup ? p.grup + ' · ' : '') + n + ' × ' + lei(p.lei) + ' = ' + lei(n * p.lei)));
             var inclus = p.inclus || CATEGORII[p.cat].inclus;
-            if (inclus) info.appendChild(el('div', 'md-row-inclus', '+ ' + n + ' × ' + inclus + T.inclus + lei(0)));
+            var card = el('div', 'md-lcard');
+            var img = el('img', 'md-lcard-img');
+            img.alt = ''; img.loading = 'lazy'; img.width = 58; img.height = 58;
+            punePoza(img, p);
+            card.appendChild(img);
+            var info = el('div', 'md-lcard-info');
+            info.appendChild(el('div', 'md-row-name', p.nume));
+            // fără calcule de preț: doar prețul pe bucată, ca în meniu
+            var pret = el('div', 'md-row-price');
+            if (subtitlu(p)) pret.appendChild(document.createTextNode(subtitlu(p) + ' · '));
+            pret.appendChild(el('span', 'md-lpret', lei(p.lei)));   // prețul, mai mare, să se citească ușor
+            info.appendChild(pret);
+            if (inclus) info.appendChild(el('div', 'md-row-inclus', '+ ' + inclus + T.inclusScurt));
+            card.appendChild(info);
             var step = el('div', 'md-step');
             var m = el('button', null, '−'); m.type = 'button'; m.setAttribute('aria-label', T.scoate + p.nume);
             var q = el('span', null, String(n));
@@ -1403,12 +1429,10 @@
             m.addEventListener('click', function () { schimba(id, -1); });
             a2.addEventListener('click', function () { schimba(id, 1); });
             step.appendChild(m); step.appendChild(q); step.appendChild(a2);
-            row.appendChild(info); row.appendChild(step);
-            rows.appendChild(row);
+            card.appendChild(step);
+            rows.appendChild(card);
         });
-        var t = totaluri();
-        document.getElementById('md-list-total').textContent = lei(t.lei);
-        document.getElementById('md-list-eur').textContent = eur(t.eur);
+        if (listCnt) listCnt.textContent = buc + (buc === 1 ? T.produs : T.produse) + T.tvaNota;
     }
 
     function actualizeaza() {
@@ -1422,20 +1446,13 @@
         bar.classList.toggle('show', areLista);
         document.body.classList.toggle('md-has-list', areLista);
         document.getElementById('md-bar-count').textContent = T.lista + t.buc + (t.buc === 1 ? T.produs : T.produse);
-        document.getElementById('md-bar-total').textContent = lei(t.lei);
+        document.getElementById('md-bar-total').textContent = titluLista;   // pe pastilă: „Comanda mea”, nu totalul
         barNr.textContent = String(t.buc);
         if (deschis === listPanel) {
             if (areLista) deseneazaLista(); else inchide();
         }
     }
 
-    // în Lista mea, sub „Total”: mențiunea că totalul include TVA
-    var totalEticheta = document.querySelector('#md-list .md-total > span');
-    if (totalEticheta) {
-        var tvaTot = el('span', 'md-total-tva', T.tvaTotal);
-        tvaTot.style.cssText = 'display:block;font-size:12px;color:rgba(255,255,255,0.5);';
-        totalEticheta.appendChild(tvaTot);
-    }
 
     citesteLista();
     actualizeaza();

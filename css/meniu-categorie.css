@@ -199,3 +199,19 @@ body.md-has-list .md-page { padding-bottom: 110px; }
 }
 /* Ingrediente / Alergeni au text puțin: spațiu liber jos, egal la ambele, ca textul să nu stea lipit de marginea ecranului (nu și la Nutriție) */
 #md-detail[data-tab="ingr"] .md-sheet-pad, #md-detail[data-tab="alerg"] .md-sheet-pad { padding-bottom: 40px; }
+
+/* ===== Comanda mea (fostă „Lista mea”) – varianta 4 (20.12.2026): carduri cu poză, Băuturi / Mâncare, fără total; jos „Golește lista” ===== */
+#md-list { padding-bottom: 0; }
+#md-list .md-sheet-pad { padding-bottom: 8px; }
+.md-lgrp { display: flex; align-items: center; gap: 10px; margin: 10px 0 8px; font-family: 'Gilda Display', serif; font-size: 20px; color: #fff; }
+.md-lgrp::after { content: ''; flex: 1; height: 1px; background: rgba(170,132,83,0.5); }
+#md-list-rows .md-lgrp:not(:first-child) { margin-top: 18px; }
+.md-lcard { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; padding: 8px; border-radius: 10px; background: #232323; }
+#md-list .md-lcard-img { width: 58px; height: 58px; aspect-ratio: auto; flex-shrink: 0; border-radius: 8px; object-fit: cover; background: #111; }
+.md-lcard-info { flex: 1; min-width: 0; }
+.md-lcard .md-row-name { font-size: 15.5px; line-height: 1.25em; }
+.md-lcard .md-step button { width: 32px; height: 32px; font-size: 17px; }
+.md-list-foot { position: sticky; bottom: 0; z-index: 2; padding: 12px 18px calc(14px + env(safe-area-inset-bottom)); background: #202020; border-top: 1px solid rgba(255,255,255,0.1); box-shadow: 0 -6px 16px rgba(0,0,0,0.35); text-align: center; }
+.md-list-cnt { font-size: 13px; color: rgba(255,255,255,0.55); }
+.md-list-foot #md-clear { margin-top: 10px; border: 0; border-radius: 30px; background: #aa8453; color: #fff; letter-spacing: 3px; }
+.md-lcard .md-lpret { font-size: 16px; color: #fff; }
