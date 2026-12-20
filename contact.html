@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Contact – Black by Doncafe</title>
     <meta name="description" content="Contact Black by Doncafe – Shopping City, etajul 2, Șos. Ploiești 42D, București. Rezervări: 0733 444 777.">
     <meta name="author" content="Black by Doncafe">
@@ -25,6 +25,10 @@
             .contact-loc .contact-poza img { height: auto; min-height: 0; aspect-ratio: 5 / 4; }
             .contact-loc .contact-detalii { padding: 30px 20px; }
         }
+        /* emailul e lung: pe telefoanele înguste se micșorează odată cu ecranul, ca să nu iasă din căsuță */
+        @media (max-width: 400px) {
+            .contact-loc .contact-detalii a[href^="mailto:"] { font-size: 5.4vw; overflow-wrap: anywhere; }
+        }
     </style>
 </head>
 <body>
@@ -40,7 +44,6 @@
             <!-- Logo -->
             <div class="logo-wrapper">
                 <a class="logo" href="index.html"> <img src="img/brand/Black-By-doncafe-Logo.png" class="logo-img" alt="Black by Doncafe"> </a>
-                <!-- <a class="logo" href="index.html"> <h2>THE CAPPA <span>Luxury Hotel</span></h2> </a> -->
             </div>
             <!-- Button -->
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"><i class="ti-menu"></i></span> </button>
@@ -66,7 +69,7 @@
                     <div class="reservations mb-30">
                         <div class="icon"><span class="flaticon-location-pin"></span></div>
                         <div class="text">
-                            <p>Ne găsești în</p> Shopping City, 2nd floor
+                            <p>Ne găsești în</p> Shopping City, etajul 2
                             <br>Șos. Ploiești 42D, București
                         </div>
                     </div>
@@ -107,7 +110,7 @@
                         <div class="col-md-4">
                             <div class="footer-column footer-about">
                                 <h3 class="footer-title">Despre</h3>
-                                <p class="footer-about-text">Situat în inima Mall-ului Băneasa, restaurantul nostru te invită să te răsfeți cu preparate deosebite, preparate cu pasiune din ingrediente premium.</p>
+                                <p class="footer-about-text">Situat în inima Mall-ului Băneasa, restaurantul nostru te invită să te răsfeți cu preparate deosebite, pregătite cu pasiune din ingrediente premium.</p>
                                 
                             </div>
                         </div>
@@ -124,7 +127,7 @@
                         <div class="col-md-4">
                             <div class="footer-column footer-contact">
                                 <h3 class="footer-title">Contact</h3>
-                                <p class="footer-contact-text">Shopping City, 2nd floor<br>Șos. Ploiești 42D, București</p>
+                                <p class="footer-contact-text">Shopping City, etajul 2<br>Șos. Ploiești 42D, București</p>
                                 <div class="footer-contact-info">
                                 <p class="footer-contact-hours" style="margin-bottom: 10px;">Luni – Duminică: 10:00 – 22:00</p>
                                         <p class="footer-contact-phone"><span class="flaticon-call"></span> <a href="tel:+40733444777">0733 444 777</a></p>

@@ -4784,7 +4784,6 @@ button.mfp-arrow {
 	position: relative;
 	background-blend-mode: overlay;
 	background: rgba(0,0,0,.4);
-	background-image: url("../img/slider/1.jpg");
 	background-size: cover;
 	background-position: center;
 	background-attachment: fixed;
