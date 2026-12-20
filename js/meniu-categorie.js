@@ -818,7 +818,7 @@
         tabNutri: 'Nutrition',
         tva: 'Price in lei (RON), VAT included · the euro amount is approximate.',
         tvaTotal: 'VAT included',
-        grBauturi: 'Drinks', grMancare: 'Food', inclusScurt: ' · included', tvaNota: 'Prices include VAT',
+        grBauturi: 'Drinks', grMancare: 'Food', inclusScurt: ' · included', tvaNota: 'Prices include VAT · the euro amount is approximate.',
         nutri: ['Energy', 'Fat', 'of which saturates', 'Carbohydrate', 'of which sugars', 'Fibre', 'Protein', 'Salt'], zecimal: '.'
     } : {
         toate: 'Toate', sectiuni: 'Secțiuni', detalii: ' – detalii', scoate: 'Scoate un ', adauga: 'Adaugă ', inLista: ' în listă',
@@ -827,7 +827,7 @@
         tabNutri: 'Nutriție',
         tva: 'Preț în lei (RON), TVA inclus · valoarea în euro este orientativă.',
         tvaTotal: 'TVA inclus',
-        grBauturi: 'Băuturi', grMancare: 'Mâncare', inclusScurt: ' · inclus', tvaNota: 'Prețurile includ TVA',
+        grBauturi: 'Băuturi', grMancare: 'Mâncare', inclusScurt: ' · inclus', tvaNota: 'Prețurile includ TVA · valoarea în euro este orientativă.',
         nutri: ['Energie', 'Grăsimi', 'din care saturate', 'Glucide', 'din care zaharuri', 'Fibre', 'Proteine', 'Sare'], zecimal: ','
     };
     // pe paginile în engleză, textele produselor se înlocuiesc cu cele din js/meniu-en.js (prețurile rămân aceleași)
@@ -1389,7 +1389,7 @@
         if (randTotal) randTotal.parentNode.removeChild(randTotal);
         // jos, fix: „Prețurile includ TVA” + butonul „Golește lista”
         var listFoot = el('div', 'md-list-foot');
-        listCnt = el('div', 'md-list-cnt', T.tvaNota);   // doar „Prețurile includ TVA”, fără numărul de produse
+        listCnt = el('div', 'md-list-cnt', T.tvaNota);   // „Prețurile includ TVA · valoarea în euro este orientativă.”, fără numărul de produse
         listFoot.appendChild(listCnt);
         var btnGol = document.getElementById('md-clear');
         if (btnGol) listFoot.appendChild(btnGol);
@@ -1419,6 +1419,7 @@
             var pret = el('div', 'md-row-price');
             if (subtitlu(p)) pret.appendChild(document.createTextNode(subtitlu(p) + ' · '));
             pret.appendChild(el('span', 'md-lpret', lei(p.lei)));   // prețul, mai mare, să se citească ușor
+            pret.appendChild(el('span', 'md-leur', eur(p.eur)));    // și în euro, mai mic: valoare orientativă
             info.appendChild(pret);
             if (inclus) info.appendChild(el('div', 'md-row-inclus', '+ ' + inclus + T.inclusScurt));
             card.appendChild(info);
