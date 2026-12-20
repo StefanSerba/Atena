@@ -27,7 +27,7 @@ window.PROMOTII = [
         eticheta_en: 'Coming soon',
         titlu_en: 'Black by Doncafe is coming to Otopeni',
         text_en: "We're opening a new location soon. See you there!",
-        poza: 'img/home/locatie-2.jpg',
+        poza: 'img/home/locatie-2.jpg?v=20261220',
         link: '',
         de_la: '',
         pana_la: ''
