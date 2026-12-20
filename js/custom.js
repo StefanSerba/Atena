@@ -22,6 +22,10 @@
 19. Slider Grid Background
 ----------------------------------------------------- */
 
+// „Comanda mea” rămâne cât timp te plimbi prin meniu (Meniu, Băuturi, Mâncare și paginile cu produse).
+// Pe orice altă pagină (Acasă, Contact, Termeni…), adică unde nu există butonul „Comanda mea”, lista se golește.
+try { if (!document.getElementById('md-bar')) localStorage.removeItem('black-lista-mea'); } catch (e) {}
+
 $(function () {
     "use strict";
     var wind = $(window);

@@ -807,7 +807,7 @@
 
     var ALERGENI_IMPLICIT = 'Conține alergeni – detalii la personal';
     var CHEIE = 'black-lista-mea';
-    var VALABIL_ORE = 6;
+    var VALABIL_MINUTE = 30; // lista se golește după 30 de minute fără nicio modificare
 
     // ---- limba: paginile -en.html au <html lang="en"> și încarcă înainte js/meniu-en.js ----
     var EN = document.documentElement.lang === 'en';
@@ -858,8 +858,10 @@
     }
 
     var grid = document.getElementById('md-grid');
-    if (!grid) return;
-    var catCurenta = CATEGORII[grid.getAttribute('data-categorie')];
+    // Paginile Meniu, Băuturi și Mâncare n-au produse, dar au pastila „Comanda mea” (dreapta jos) și lista
+    var doarLista = !grid && !!document.getElementById('md-bar');
+    if (!grid && !doarLista) return;
+    var catCurenta = doarLista ? { produse: [] } : CATEGORII[grid.getAttribute('data-categorie')];
     if (!catCurenta) return;
 
     // toate produsele, din toate categoriile (pentru lista comună)
@@ -911,7 +913,7 @@
         var noua = {};
         try {
             var salvat = JSON.parse(text || 'null');
-            if (salvat && salvat.t && (Date.now() - salvat.t) < VALABIL_ORE * 3600 * 1000 && salvat.lista) {
+            if (salvat && salvat.t && (Date.now() - salvat.t) < VALABIL_MINUTE * 60 * 1000 && salvat.lista) {
                 Object.keys(salvat.lista).forEach(function (id) {
                     var n = parseInt(salvat.lista[id], 10);
                     if (dupaId[id] && n > 0 && n < 100) noua[id] = n;
@@ -1119,8 +1121,8 @@
         });
     }
 
-    deseneaza(null);
-    if (afisare === 'mixt') {
+    if (!doarLista) deseneaza(null);
+    if (!doarLista && afisare === 'mixt') {
         // până aflăm ce poze există, grila stă ascunsă (altfel ar sări din rânduri în casete)
         grid.classList.add('md-asteapta');
         verificaPoze(catCurenta.produse, function (arePoza) {
@@ -1249,7 +1251,7 @@
     // Dacă nu se mai poate (produs scos din meniu, listă goală), sărim peste pasul ăsta, ca să nu rămână o apăsare „moartă”.
     function restaureaza(st) {
         if (!st || !st.mdPanou) return;
-        if (st.mdPanou === 'detalii' && dupaId[st.id]) {
+        if (st.mdPanou === 'detalii' && dupaId[st.id] && detail) {
             inIstoric = true;
             deschideDetalii(st.id);
             return;
@@ -1331,7 +1333,8 @@
         deschide(detail);
         reseteazaTaburi(p);
     }
-    document.getElementById('md-detail-add').addEventListener('click', function () {
+    var btnDetaliuAdauga = document.getElementById('md-detail-add');
+    if (btnDetaliuAdauga) btnDetaliuAdauga.addEventListener('click', function () {
         if (produsDetaliu) schimba(produsDetaliu, 1);
         inchide();
     });

@@ -127,6 +127,25 @@
             </div>
         </div>
     </section>
+    <!-- My order: the button bottom right (only when the list has products) -->
+    <div id="md-comanda" hidden>
+        <button type="button" class="md-bar" id="md-bar" aria-haspopup="dialog">
+            <span><span id="md-bar-count"></span><small>View list</small></span>
+            <span class="md-bar-total" id="md-bar-total"></span>
+        </button>
+        <div class="md-backdrop" id="md-backdrop"></div>
+        <div class="md-sheet" id="md-list" role="dialog" aria-modal="true" aria-labelledby="md-list-title">
+            <div class="md-sheet-head">
+                <h3 id="md-list-title">My order</h3>
+                <button type="button" class="md-close" data-close aria-label="Close">×</button>
+            </div>
+            <div class="md-sheet-pad">
+                <div id="md-list-rows"></div>
+                <button type="button" class="md-cta ghost" id="md-clear">Clear list</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="footer">
             <div class="footer-top">
@@ -190,6 +209,36 @@
     <script src="js/bootstrap.min.js"></script>
     <script src="js/jquery.waypoints.min.js"></script>
     <script src="js/owl.carousel.min.js"></script>
-    <script src="js/custom.js?v=3"></script>
+    <script src="js/custom.js?v=4"></script>
+
+    <!-- „Comanda mea”: codul se încarcă doar dacă ai deja produse în listă, ca pagina să se deschidă repede la prima vizită (QR) -->
+    <script>
+    (function () {
+        var gata = false;
+        function incarca() {
+            if (gata) return;
+            try {
+                var s = JSON.parse(localStorage.getItem('black-lista-mea') || 'null');
+                if (!s || !s.lista || !Object.keys(s.lista).length) return;
+            } catch (e) { return; }
+            gata = true;
+            var arata = function () { document.getElementById('md-comanda').hidden = false; };
+            if (document.querySelector('link[href^="css/meniu-categorie.css"]')) arata();
+            else {
+                var l = document.createElement('link');
+                l.rel = 'stylesheet'; l.href = "css/meniu-categorie.css?v=35"; l.onload = arata;
+                document.head.appendChild(l);
+            }
+            ["js/meniu-en.js?v=13", "js/meniu-categorie.js?v=51"].forEach(function (src) {
+                var j = document.createElement('script');
+                j.src = src; j.async = false;   // în ordine
+                document.body.appendChild(j);
+            });
+        }
+        incarca();
+        // revenit cu „înapoi” după ce ai adăugat produse: pagina vine din memoria browserului, verificăm din nou
+        window.addEventListener('pageshow', function (e) { if (e.persisted) incarca(); });
+    })();
+    </script>
 </body>
 </html>
