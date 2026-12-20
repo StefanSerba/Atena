@@ -1178,7 +1178,20 @@
             t.btn.setAttribute('aria-selected', on ? 'true' : 'false');
             t.el.forEach(function (e) { e.classList.toggle('md-tab-off', !on); });
         });
+        potrivesteDetaliu();
     }
+    // Fereastra produsului trebuie să încapă cu tot textul pe orice ecran:
+    // dacă nu încape, micșorăm poza (cel mult până la 80 px înălțime), nu tăiem textul.
+    function potrivesteDetaliu() {
+        if (!detail || !detail.classList.contains('show')) return;
+        var img = document.getElementById('md-detail-img');
+        if (!img) return;
+        img.style.height = '';
+        if (img.style.display === 'none') return;
+        var surplus = detail.scrollHeight - detail.clientHeight;
+        if (surplus > 0) img.style.height = Math.max(80, img.offsetHeight - surplus) + 'px';
+    }
+    window.addEventListener('resize', potrivesteDetaliu);
     // la fiecare produs deschis: se ascund taburile fără conținut și se alege primul tab
     function reseteazaTaburi(p) {
         var primul = null, cate = 0;
