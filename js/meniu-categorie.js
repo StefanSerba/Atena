@@ -815,6 +815,7 @@
         toate: 'All', sectiuni: 'Sections', detalii: ' – details', scoate: 'Remove one ', adauga: 'Add ', inLista: ' to your list',
         inclus: ' · included · ', lista: 'My list · ', produs: ' item', produse: ' items',
         alergeni: 'Contains allergens – please ask our staff',
+        tabNutri: 'Nutrition',
         tva: 'Price in lei (RON), VAT included · the euro amount is approximate.',
         tvaTotal: 'VAT included',
         nutri: ['Energy', 'Fat', 'of which saturates', 'Carbohydrate', 'of which sugars', 'Fibre', 'Protein', 'Salt'], zecimal: '.'
@@ -822,6 +823,7 @@
         toate: 'Toate', sectiuni: 'Secțiuni', detalii: ' – detalii', scoate: 'Scoate un ', adauga: 'Adaugă ', inLista: ' în listă',
         inclus: ' · inclus · ', lista: 'Lista mea · ', produs: ' produs', produse: ' produse',
         alergeni: ALERGENI_IMPLICIT,
+        tabNutri: 'Nutriție',
         tva: 'Preț în lei (RON), TVA inclus · valoarea în euro este orientativă.',
         tvaTotal: 'TVA inclus',
         nutri: ['Energie', 'Grăsimi', 'din care saturate', 'Glucide', 'din care zaharuri', 'Fibre', 'Proteine', 'Sare'], zecimal: ','
@@ -1131,39 +1133,64 @@
     var detail = document.getElementById('md-detail');
     var listPanel = document.getElementById('md-list');
 
-    // Fereastra produsului: fiecare titlu (Ingrediente, Alergeni, Aditivi, Valori nutriționale) devine
-    // un buton care deschide/închide secțiunea lui. Se face aici, o dată, ca să nu schimbăm HTML-ul paginilor.
-    var sectiuni = [];
+    // Fereastra produsului: taburi Ingrediente / Alergeni / Nutriție (varianta D).
+    // Se construiesc aici, o dată, din titlurile existente, ca să nu schimbăm HTML-ul paginilor.
+    // Aditivii (dacă există) apar în tabul Alergeni, cu titlul lor.
+    var taburi = [];   // { btn, el: [elementele afișate în tab], tip: 'ingr' | 'alerg' | 'nutri' }
+    var baraTaburi = null;
     if (detail) {
-        [].slice.call(detail.querySelectorAll('.md-sheet-pad .md-label')).forEach(function (lab, i) {
-            var corp = el('div', 'md-acc-body');
-            corp.id = 'md-acc-' + i;
-            var x = lab.nextElementSibling;
-            while (x && !x.classList.contains('md-label') && !x.classList.contains('md-cta') && !(x.querySelector && x.querySelector('.md-label'))) {
-                var urm = x.nextElementSibling;
-                corp.appendChild(x);
-                x = urm;
+        var padD = detail.querySelector('.md-sheet-pad');
+        var tabDupaTip = {};
+        [].slice.call(padD.querySelectorAll('.md-label')).forEach(function (lab) {
+            // elementul de pe primul nivel care conține secțiunea (wrapper-ul ei sau chiar titlul)
+            var bloc = lab.parentNode === padD ? lab : lab.parentNode;
+            var elemente = [bloc];
+            if (bloc === lab) {
+                var x = lab.nextElementSibling;
+                while (x && !x.classList.contains('md-label') && !x.classList.contains('md-cta') && !(x.querySelector && x.querySelector('.md-label'))) { elemente.push(x); x = x.nextElementSibling; }
             }
-            var btn = el('button', 'md-acc', lab.textContent);
+            var tip = bloc.querySelector && (bloc.id === 'md-detail-aditivi-wrap' || bloc.querySelector('#md-detail-aditivi')) ? 'aditivi'
+                    : elemente.some(function (e) { return e.id === 'md-detail-ingr' || (e.querySelector && e.querySelector('#md-detail-ingr')); }) ? 'ingr'
+                    : elemente.some(function (e) { return e.id === 'md-detail-alerg' || (e.querySelector && e.querySelector('#md-detail-alerg')); }) ? 'alerg'
+                    : 'nutri';
+            if (tip === 'aditivi') { if (tabDupaTip.alerg) tabDupaTip.alerg.el = tabDupaTip.alerg.el.concat(elemente); return; }
+            lab.classList.add('md-label-tab');   // titlul secțiunii e acum chiar tabul
+            var text = tip === 'nutri' ? T.tabNutri : lab.textContent;
+            var btn = el('button', 'md-tab', text);
             btn.type = 'button';
-            btn.setAttribute('aria-controls', corp.id);
-            btn.setAttribute('aria-expanded', 'false');
-            btn.addEventListener('click', function () {
-                btn.setAttribute('aria-expanded', btn.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
-            });
-            lab.parentNode.insertBefore(corp, lab.nextSibling);
-            lab.parentNode.replaceChild(btn, lab);
-            sectiuni.push(btn);
+            btn.setAttribute('role', 'tab');
+            var t = { btn: btn, el: elemente, tip: tip };
+            btn.addEventListener('click', function () { alegeTab(t); });
+            tabDupaTip[tip] = t;
+            taburi.push(t);
+        });
+        if (taburi.length) {
+            baraTaburi = el('div', 'md-tabs');
+            baraTaburi.setAttribute('role', 'tablist');
+            taburi.forEach(function (t) { baraTaburi.appendChild(t.btn); });
+            padD.insertBefore(baraTaburi, taburi[0].el[0]);
+        }
+    }
+    function alegeTab(ales) {
+        taburi.forEach(function (t) {
+            var on = t === ales;
+            t.btn.classList.toggle('on', on);
+            t.btn.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.el.forEach(function (e) { e.classList.toggle('md-tab-off', !on); });
         });
     }
-    // la fiecare produs deschis: prima secțiune vizibilă e deschisă, restul închise
-    function reseteazaSectiuni() {
-        var primaGasita = false;
-        sectiuni.forEach(function (b) {
-            var vizibila = b.offsetParent !== null;
-            b.setAttribute('aria-expanded', (vizibila && !primaGasita) ? 'true' : 'false');
-            if (vizibila) primaGasita = true;
+    // la fiecare produs deschis: se ascund taburile fără conținut și se alege primul tab
+    function reseteazaTaburi(p) {
+        var primul = null, cate = 0;
+        taburi.forEach(function (t) {
+            var are = t.tip === 'ingr' ? !!p.ingrediente : t.tip === 'nutri' ? !CATEGORII[p.cat].faraNutri : true;
+            t.btn.style.display = are ? '' : 'none';
+            if (are) { cate++; if (!primul) primul = t; }
         });
+        if (primul) alegeTab(primul);
+        // un singur tab (ex. băuturi doar cu alergeni): fără bara de taburi, cu titlul secțiunii afișat normal
+        if (baraTaburi) baraTaburi.style.display = cate > 1 ? '' : 'none';
+        detail.classList.toggle('md-un-tab', cate <= 1);
     }
     var deschis = null, focusInapoi = null, produsDetaliu = null;
     // Butonul „înapoi” al telefonului: când se deschide o fereastră, adăugăm un pas în istoric,
@@ -1285,7 +1312,7 @@
         tb.parentNode.style.display = p.nutri ? '' : 'none';
         if (none) none.style.display = p.nutri ? 'none' : '';
         deschide(detail);
-        reseteazaSectiuni();
+        reseteazaTaburi(p);
     }
     document.getElementById('md-detail-add').addEventListener('click', function () {
         if (produsDetaliu) schimba(produsDetaliu, 1);

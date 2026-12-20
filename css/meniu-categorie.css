@@ -178,17 +178,17 @@ body.md-has-list .md-page { padding-bottom: 110px; }
 .md-tiles .md-group::after { content: ''; width: 40px; height: 1px; background: #aa8453; margin-top: 2px; }
 @media (min-width: 768px) { .md-tiles .md-group { font-size: 28px; margin: 46px 0 26px; } .md-tiles .md-group:first-child { margin-top: 0; } }
 
-/* ===== Fereastra produsului – varianta B (20.12.2026): poză rotunjită, preț mare, secțiuni pliabile ===== */
-#md-detail #md-detail-img { width: calc(100% - 36px); margin: 16px 18px 0; border-radius: 10px; aspect-ratio: 16 / 10; }
+/* ===== Fereastra produsului – varianta D (20.12.2026): preț mare auriu, taburi Ingrediente / Alergeni / Nutriție ===== */
 #md-detail-meta { display: flex; align-items: baseline; gap: 10px; font-size: 14px; }
-#md-detail-meta .md-pret-lei { color: #fff; font-size: 24px; font-weight: 400; }
+#md-detail-meta .md-pret-lei { color: #d9b98a; font-size: 24px; font-weight: 400; }
 #md-detail-meta .md-pret-eur { color: rgba(255,255,255,0.45); font-size: 13px; }
 #md-detail-meta .md-pret-gramaj { margin-left: auto; color: rgba(255,255,255,0.5); }
-#md-detail .md-detail-tva { font-size: 12px; line-height: 1.5em; color: rgba(255,255,255,0.45); margin: 4px 0 0; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-.md-acc { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 15px 0; margin: 0; background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,0.08); border-radius: 0; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 2px; font-size: 14px; color: #aa8453; text-align: left; cursor: pointer; }
-.md-acc::after { content: '›'; font-size: 24px; line-height: 1; color: #aa8453; transform: rotate(90deg); transition: transform 150ms ease; }
-.md-acc[aria-expanded="false"]::after { transform: none; }
-.md-acc[aria-expanded="false"] + .md-acc-body { display: none; }
-.md-acc-body { padding: 12px 0 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-.md-acc-body .md-nutri td:last-child { padding-right: 0; }
-.md-acc-body .md-nutri tr:last-child td { border-bottom: 0; }
+#md-detail .md-detail-tva { font-size: 12px; line-height: 1.5em; color: rgba(255,255,255,0.45); margin: 2px 0 0; }
+.md-tabs { display: flex; gap: 8px; margin: 18px 0 10px; }
+.md-tab { flex: 1; padding: 9px 4px; border: 1px solid rgba(255,255,255,0.2); border-radius: 30px; background: transparent; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 2px; font-size: 13px; line-height: 1.2em; color: rgba(255,255,255,0.75); cursor: pointer; }
+.md-tab.on { background: #aa8453; border-color: #aa8453; color: #fff; }
+.md-tab-off { display: none !important; }
+#md-detail .md-label.md-label-tab { display: none; }
+#md-detail #md-detail-ingr, #md-detail #md-detail-alerg { font-size: 16px; }
+#md-detail .md-cta { position: sticky; bottom: 12px; box-shadow: 0 12px 0 0 #1b1b1b; }
+#md-detail.md-un-tab .md-label.md-label-tab { display: block; }
