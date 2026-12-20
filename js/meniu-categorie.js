@@ -818,7 +818,7 @@
         tabNutri: 'Nutrition',
         tva: 'Price in lei (RON), VAT included · the euro amount is approximate.',
         tvaTotal: 'VAT included',
-        grBauturi: 'Drinks', grMancare: 'Food', inclusScurt: ' · included', tvaNota: ' · prices include VAT',
+        grBauturi: 'Drinks', grMancare: 'Food', inclusScurt: ' · included', tvaNota: 'Prices include VAT',
         nutri: ['Energy', 'Fat', 'of which saturates', 'Carbohydrate', 'of which sugars', 'Fibre', 'Protein', 'Salt'], zecimal: '.'
     } : {
         toate: 'Toate', sectiuni: 'Secțiuni', detalii: ' – detalii', scoate: 'Scoate un ', adauga: 'Adaugă ', inLista: ' în listă',
@@ -827,7 +827,7 @@
         tabNutri: 'Nutriție',
         tva: 'Preț în lei (RON), TVA inclus · valoarea în euro este orientativă.',
         tvaTotal: 'TVA inclus',
-        grBauturi: 'Băuturi', grMancare: 'Mâncare', inclusScurt: ' · inclus', tvaNota: ' · prețurile includ TVA',
+        grBauturi: 'Băuturi', grMancare: 'Mâncare', inclusScurt: ' · inclus', tvaNota: 'Prețurile includ TVA',
         nutri: ['Energie', 'Grăsimi', 'din care saturate', 'Glucide', 'din care zaharuri', 'Fibre', 'Proteine', 'Sare'], zecimal: ','
     };
     // pe paginile în engleză, textele produselor se înlocuiesc cu cele din js/meniu-en.js (prețurile rămân aceleași)
@@ -1387,9 +1387,9 @@
         if (avert) avert.parentNode.removeChild(avert);
         var randTotal = listPad.querySelector('.md-total');
         if (randTotal) randTotal.parentNode.removeChild(randTotal);
-        // jos, fix: câte produse + butonul „Golește lista”
+        // jos, fix: „Prețurile includ TVA” + butonul „Golește lista”
         var listFoot = el('div', 'md-list-foot');
-        listCnt = el('div', 'md-list-cnt');
+        listCnt = el('div', 'md-list-cnt', T.tvaNota);   // doar „Prețurile includ TVA”, fără numărul de produse
         listFoot.appendChild(listCnt);
         var btnGol = document.getElementById('md-clear');
         if (btnGol) listFoot.appendChild(btnGol);
@@ -1398,10 +1398,9 @@
     function deseneazaLista() {
         var rows = document.getElementById('md-list-rows');
         rows.textContent = '';
-        var grupAfisat = null, buc = 0;
+        var grupAfisat = null;
         produseInOrdine().forEach(function (p) {
             var n = lista[p.id], id = p.id;
-            buc += n;
             var grupNou = eBautura(p.cat) ? T.grBauturi : T.grMancare;
             if (grupNou !== grupAfisat) {
                 grupAfisat = grupNou;
@@ -1411,7 +1410,8 @@
             var card = el('div', 'md-lcard');
             var img = el('img', 'md-lcard-img');
             img.alt = ''; img.loading = 'lazy'; img.width = 58; img.height = 58;
-            punePoza(img, p);
+            // la băuturi: mereu logo-ul BLACK (ca la produsele fără poză), nu poza produsului
+            if (eBautura(p.cat)) img.src = FARA_POZA; else punePoza(img, p);
             card.appendChild(img);
             var info = el('div', 'md-lcard-info');
             info.appendChild(el('div', 'md-row-name', p.nume));
@@ -1432,7 +1432,6 @@
             card.appendChild(step);
             rows.appendChild(card);
         });
-        if (listCnt) listCnt.textContent = buc + (buc === 1 ? T.produs : T.produse) + T.tvaNota;
     }
 
     function actualizeaza() {
