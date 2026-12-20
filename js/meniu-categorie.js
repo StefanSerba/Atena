@@ -1154,7 +1154,8 @@
                     : elemente.some(function (e) { return e.id === 'md-detail-alerg' || (e.querySelector && e.querySelector('#md-detail-alerg')); }) ? 'alerg'
                     : 'nutri';
             if (tip === 'aditivi') { if (tabDupaTip.alerg) tabDupaTip.alerg.el = tabDupaTip.alerg.el.concat(elemente); return; }
-            lab.classList.add('md-label-tab');   // titlul secțiunii e acum chiar tabul
+            // titlul secțiunii e acum chiar tabul; la Nutriție îl lăsăm vizibil, ca să se vadă „/ 100 g”
+            if (tip !== 'nutri') lab.classList.add('md-label-tab');
             var text = tip === 'nutri' ? T.tabNutri : lab.textContent;
             var btn = el('button', 'md-tab', text);
             btn.type = 'button';
@@ -1178,6 +1179,7 @@
             t.btn.setAttribute('aria-selected', on ? 'true' : 'false');
             t.el.forEach(function (e) { e.classList.toggle('md-tab-off', !on); });
         });
+        detail.setAttribute('data-tab', ales.tip);   // pentru spațiul de jos la Ingrediente / Alergeni (vezi CSS)
         potrivesteDetaliu();
     }
     // Fereastra produsului trebuie să încapă cu tot textul pe orice ecran:

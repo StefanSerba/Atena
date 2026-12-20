@@ -197,3 +197,5 @@ body.md-has-list .md-page { padding-bottom: 110px; }
     #md-detail .md-nutri { font-size: 13px; }
     #md-detail .md-nutri td { padding: 3px 0; }
 }
+/* Ingrediente / Alergeni au text puțin: spațiu liber jos, egal la ambele, ca textul să nu stea lipit de marginea ecranului (nu și la Nutriție) */
+#md-detail[data-tab="ingr"] .md-sheet-pad, #md-detail[data-tab="alerg"] .md-sheet-pad { padding-bottom: 40px; }
