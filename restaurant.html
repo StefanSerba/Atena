@@ -181,10 +181,10 @@
             if (document.querySelector('link[href^="css/meniu-categorie.css"]')) arata();
             else {
                 var l = document.createElement('link');
-                l.rel = 'stylesheet'; l.href = "css/meniu-categorie.css?v=36"; l.onload = arata;
+                l.rel = 'stylesheet'; l.href = "css/meniu-categorie.css?v=38"; l.onload = arata;
                 document.head.appendChild(l);
             }
-            ["js/meniu-categorie.js?v=59"].forEach(function (src) {
+            ["js/meniu-categorie.js?v=60"].forEach(function (src) {
                 var j = document.createElement('script');
                 j.src = src; j.async = false;   // în ordine
                 document.body.appendChild(j);

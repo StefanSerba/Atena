@@ -12,12 +12,7 @@
     <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/plugins.css" />
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/meniu-categorie.css?v=36" />
-    <style>
-        /* textul mic auriu de sub „Mic dejun” (ora până la care se servește) */
-        .md-ora { display: block; font-family: 'Barlow', sans-serif; font-size: 13px; letter-spacing: 1px; line-height: 1.3; color: #aa8453; margin-top: 4px; text-transform: none; }
-        @media (min-width: 768px) { .md-ora { text-shadow: 0 1px 4px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.9); } }   /* să se citească peste poza deschisă la culoare */
-    </style>
+    <link rel="stylesheet" href="css/meniu-categorie.css?v=38" />
 </head>
 <body>
     <!-- Progress scroll totop -->
@@ -45,73 +40,60 @@
             </div>
         </div>
     </nav>
-    <!-- Restaurant Menu -->
-    <section id="menu" class="rooms1 section-padding bg-darkblack md-tiles" style="padding-top: 130px;">
+    <!-- Toată mâncarea pe o singură pagină (22.12.2026), în ordinea: mic dejun, antreuri & salate, feluri principale (burgeri, carne, pește, paste & wok, garnituri), platouri, desert. Produsele vin din js/meniu-categorie.js -->
+    <section class="md-page mo-pagina">
         <div class="container">
             <a class="md-back" href="restaurant-en.html">← Menus</a>
             <h1 class="md-title">Food</h1>
-            <!-- Meniurile de mâncare (casete ca pe pagina de meniuri). Poza: img/menu/categories/mancare-<cod>.jpg -->
-            <!-- Varianta combinată 21.12.2026: 5 categorii în loc de 11 (Antreuri & Salate = antreuri + supe & salate; Feluri principale = burgeri + carne + pește + paste & wok + garnituri; Platouri = platouri + kids) -->
-            <div class="row justify-content-center">
-                <div class="col-md-4">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="mic-dejun-en.html"><img src="img/menu/categories/breakfast.jpg" width="1200" height="800" alt="Breakfast"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="mic-dejun-en.html">Breakfast<span class="md-ora">until 12:00</span></a></h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="mancare-antreuri-en.html"><img src="img/menu/categories/mancare-antreuri.jpg" width="800" height="545" fetchpriority="high" alt="Starters & Salads"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="mancare-antreuri-en.html">Starters & Salads</a></h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="mancare-carne-en.html"><img src="img/menu/categories/mancare-carne.jpg" width="800" height="545" alt="Main courses"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="mancare-carne-en.html">Main courses</a></h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="mancare-platouri-en.html"><img src="img/menu/categories/mancare-platouri.jpg?v=20261217" width="800" height="545" alt="Platters"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="mancare-platouri-en.html">Platters</a></h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="desert-en.html"><img src="img/menu/categories/desert.jpg" width="1000" height="666" loading="lazy" alt="Desserts"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="desert-en.html">Desserts</a></h5>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div class="md-grid" id="md-grid" data-categorii="mic-dejun mancare-antreuri mancare-supe-salate burgeri mancare-carne mancare-peste mancare-paste-wok mancare-garnituri mancare-platouri mancare-kids desert"></div>
+            <p class="md-foot">Prices in lei (RON), VAT included · euro amounts are approximate. Nutrition values are per 100 g of product. For allergen information, please ask our staff. Photos are for illustration only.</p>
         </div>
     </section>
-    <!-- My order: the button bottom right (only when the list has products) -->
-    <div id="md-comanda" hidden>
-        <button type="button" class="md-bar" id="md-bar" aria-haspopup="dialog">
-            <span><span id="md-bar-count"></span><small>View list</small></span>
-            <span class="md-bar-total" id="md-bar-total"></span>
-        </button>
-        <div class="md-backdrop" id="md-backdrop"></div>
-        <div class="md-sheet" id="md-list" role="dialog" aria-modal="true" aria-labelledby="md-list-title">
-            <div class="md-sheet-head">
-                <h3 id="md-list-title">My order</h3>
-                <button type="button" class="md-close" data-close aria-label="Close">×</button>
+    <!-- Bara Lista mea -->
+    <button type="button" class="md-bar" id="md-bar" aria-haspopup="dialog">
+        <span><span id="md-bar-count"></span><small>View list</small></span>
+        <span class="md-bar-total" id="md-bar-total"></span>
+    </button>
+
+    <!-- Panou detalii produs -->
+    <div class="md-backdrop" id="md-backdrop"></div>
+    <div class="md-sheet" id="md-detail" role="dialog" aria-modal="true" aria-labelledby="md-detail-title">
+        <div class="md-sheet-head">
+            <h3 id="md-detail-title"></h3>
+            <button type="button" class="md-close" data-close aria-label="Close">×</button>
+        </div>
+        <img id="md-detail-img" src="" alt="">
+        <div class="md-sheet-pad">
+            <p class="md-meta" id="md-detail-meta"></p>
+            <div class="md-label">Ingredients</div>
+            <p id="md-detail-ingr"></p>
+            <div class="md-label">Allergens</div>
+            <p id="md-detail-alerg"></p>
+            <div id="md-detail-aditivi-wrap">
+                <div class="md-label">Additives</div>
+                <p id="md-detail-aditivi"></p>
             </div>
-            <div class="md-sheet-pad">
-                <div id="md-list-rows"></div>
-                <button type="button" class="md-cta ghost" id="md-clear">Clear list</button>
+            <div class="md-label">Nutrition per 100 g</div>
+            <table class="md-nutri"><tbody id="md-detail-nutri"></tbody></table>
+            <p id="md-detail-nutri-none">Please ask our staff for details.</p>
+            <button type="button" class="md-cta" id="md-detail-add">Add to list</button>
+        </div>
+    </div>
+
+    <!-- Panou Lista mea -->
+    <div class="md-sheet" id="md-list" role="dialog" aria-modal="true" aria-labelledby="md-list-title">
+        <div class="md-sheet-head">
+            <h3 id="md-list-title">My order</h3>
+            <button type="button" class="md-close" data-close aria-label="Close">×</button>
+        </div>
+        <div class="md-sheet-pad">
+            <p class="md-warn">Show this list to your waiter – your order has not been sent.</p>
+            <div id="md-list-rows"></div>
+            <div class="md-total">
+                <span>Total</span>
+                <span><span id="md-list-total"></span><small id="md-list-eur"></small></span>
             </div>
+            <button type="button" class="md-cta ghost" id="md-clear">Clear list</button>
         </div>
     </div>
 
@@ -180,34 +162,7 @@
     <script src="js/owl.carousel.min.js"></script>
     <script src="js/custom.js?v=4"></script>
 
-    <!-- „Comanda mea”: codul se încarcă doar dacă ai deja produse în listă, ca pagina să se deschidă repede la prima vizită (QR) -->
-    <script>
-    (function () {
-        var gata = false;
-        function incarca() {
-            if (gata) return;
-            try {
-                var s = JSON.parse(localStorage.getItem('black-lista-mea') || 'null');
-                if (!s || !s.lista || !Object.keys(s.lista).length) return;
-            } catch (e) { return; }
-            gata = true;
-            var arata = function () { document.getElementById('md-comanda').hidden = false; };
-            if (document.querySelector('link[href^="css/meniu-categorie.css"]')) arata();
-            else {
-                var l = document.createElement('link');
-                l.rel = 'stylesheet'; l.href = "css/meniu-categorie.css?v=36"; l.onload = arata;
-                document.head.appendChild(l);
-            }
-            ["js/meniu-en.js?v=13", "js/meniu-categorie.js?v=59"].forEach(function (src) {
-                var j = document.createElement('script');
-                j.src = src; j.async = false;   // în ordine
-                document.body.appendChild(j);
-            });
-        }
-        incarca();
-        // revenit cu „înapoi” după ce ai adăugat produse: pagina vine din memoria browserului, verificăm din nou
-        window.addEventListener('pageshow', function (e) { if (e.persisted) incarca(); });
-    })();
-    </script>
+    <script src="js/meniu-en.js?v=13"></script>
+    <script src="js/meniu-categorie.js?v=60"></script>
 </body>
 </html>

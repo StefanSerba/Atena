@@ -820,7 +820,7 @@
         tvaTotal: 'VAT included',
         grBauturi: 'Drinks', grMancare: 'Food', inclusScurt: ' · included', tvaNota: 'Prices include VAT · the euro amount is approximate.',
         nutri: ['Energy', 'Fat', 'of which saturates', 'Carbohydrate', 'of which sugars', 'Fibre', 'Protein', 'Salt'], zecimal: '.',
-        oraMicDejun: 'served until 12:00'
+        oraMicDejun: 'until 12:00'
     } : {
         toate: 'Toate', sectiuni: 'Secțiuni', detalii: ' – detalii', scoate: 'Scoate un ', adauga: 'Adaugă ', inLista: ' în listă',
         inclus: ' · inclus · ', lista: 'Comanda mea · ', produs: ' produs', produse: ' produse',
@@ -830,7 +830,7 @@
         tvaTotal: 'TVA inclus',
         grBauturi: 'Băuturi', grMancare: 'Mâncare', inclusScurt: ' · inclus', tvaNota: 'Prețurile includ TVA · valoarea în euro este orientativă.',
         nutri: ['Energie', 'Grăsimi', 'din care saturate', 'Glucide', 'din care zaharuri', 'Fibre', 'Proteine', 'Sare'], zecimal: ',',
-        oraMicDejun: 'se servește până la 12:00'
+        oraMicDejun: 'până la ora 12:00'
     };
     // pe paginile în engleză, textele produselor se înlocuiesc cu cele din js/meniu-en.js (prețurile rămân aceleași)
     if (EN && window.MENIU_EN) traduce(window.MENIU_EN);
