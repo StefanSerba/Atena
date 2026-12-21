@@ -14,8 +14,8 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/meniu-categorie.css?v=36" />
     <style>
-        /* textul mic auriu de sub „Mic dejun” (ora până la care se servește) */
-        .md-ora { display: block; font-family: 'Barlow', sans-serif; font-size: 13px; letter-spacing: 1px; line-height: 1.3; color: #aa8453; margin-top: 4px; text-transform: none; }
+        /* textul mic gri de sub „Mic dejun” (ora până la care se servește) */
+        .md-ora { display: block; font-family: 'Barlow', sans-serif; font-size: 13px; letter-spacing: 1px; line-height: 1.3; color: rgba(255,255,255,0.65); margin-top: 4px; text-transform: none; }
         @media (min-width: 768px) { .md-ora { text-shadow: 0 1px 4px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.9); } }   /* să se citească peste poza deschisă la culoare */
     </style>
 </head>
@@ -51,37 +51,45 @@
             <a class="md-back" href="restaurant.html">← Meniuri</a>
             <h1 class="md-title">Mâncare</h1>
             <!-- Meniurile de mâncare (casete ca pe pagina de meniuri). Poza: img/menu/categories/mancare-<cod>.jpg -->
-            <!-- Varianta combinată 21.12.2026: 4 căsuțe în loc de 11. „Prânz & cină” = o singură pagină cu scroll (antreuri, supe & salate, burgeri, carne, pește, paste & wok, garnituri) -->
+            <!-- Varianta combinată 21.12.2026: 5 categorii în loc de 11 (Antreuri & Salate = antreuri + supe & salate; Feluri principale = burgeri + carne + pește + paste & wok + garnituri; Platouri = platouri + kids) -->
             <div class="row justify-content-center">
-                <div class="col-md-3">
+                <div class="col-md-4">
                     <div class="item">
                         <div class="position-re o-hidden"> <a href="mic-dejun.html"><img src="img/menu/categories/breakfast.jpg" width="1200" height="800" alt="Mic dejun"></a> </div>
                         <div class="con" style="bottom: 0;">
-                            <h5><a href="mic-dejun.html">Mic dejun<span class="md-ora">se servește până la 12:00</span></a></h5>
+                            <h5><a href="mic-dejun.html">Mic dejun<span class="md-ora">până la ora 12:00</span></a></h5>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-4">
                     <div class="item">
-                        <div class="position-re o-hidden"> <a href="mancare-pranz-cina.html"><img src="img/menu/mancare/burgeri/double-black.jpg" width="800" height="600" fetchpriority="high" alt="Prânz & cină"></a> </div>
+                        <div class="position-re o-hidden"> <a href="mancare-antreuri.html"><img src="img/menu/categories/mancare-antreuri.jpg" width="800" height="545" fetchpriority="high" alt="Antreuri & Salate"></a> </div>
                         <div class="con" style="bottom: 0;">
-                            <h5><a href="mancare-pranz-cina.html">Prânz & cină<span class="md-ora">antreuri · salate · burgeri · carne · pește · paste</span></a></h5>
+                            <h5><a href="mancare-antreuri.html">Antreuri & Salate</a></h5>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-4">
                     <div class="item">
-                        <div class="position-re o-hidden"> <a href="desert.html"><img src="img/menu/categories/desert.jpg" width="1000" height="666" alt="Desert"></a> </div>
+                        <div class="position-re o-hidden"> <a href="mancare-carne.html"><img src="img/menu/categories/mancare-carne.jpg" width="800" height="545" alt="Feluri principale"></a> </div>
+                        <div class="con" style="bottom: 0;">
+                            <h5><a href="mancare-carne.html">Feluri principale</a></h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="item">
+                        <div class="position-re o-hidden"> <a href="mancare-platouri.html"><img src="img/menu/categories/mancare-platouri.jpg?v=20261217" width="800" height="545" alt="Platouri"></a> </div>
+                        <div class="con" style="bottom: 0;">
+                            <h5><a href="mancare-platouri.html">Platouri</a></h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="item">
+                        <div class="position-re o-hidden"> <a href="desert.html"><img src="img/menu/categories/desert.jpg" width="1000" height="666" loading="lazy" alt="Desert"></a> </div>
                         <div class="con" style="bottom: 0;">
                             <h5><a href="desert.html">Desert</a></h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="mancare-platouri.html"><img src="img/menu/categories/mancare-platouri.jpg?v=20261217" width="800" height="545" alt="Platouri & Kids"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="mancare-platouri.html">Platouri & Kids<span class="md-ora">platouri 2–4 persoane · meniuri kids (10+ copii)</span></a></h5>
                         </div>
                     </div>
                 </div>
