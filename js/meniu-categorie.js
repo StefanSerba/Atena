@@ -867,9 +867,13 @@
     // categoriile una sub alta, în ordinea de pe pagina Mâncare
     var TOATA_MANCAREA = ['mic-dejun', 'mancare-antreuri', 'mancare-supe-salate', 'burgeri', 'mancare-carne',
         'mancare-peste', 'mancare-garnituri', 'mancare-paste-wok', 'desert', 'mancare-platouri', 'mancare-kids'];
-    var oPagina = !doarLista && grid.getAttribute('data-categorie') === 'toata-mancarea';
+    // Varianta combinată (21.12.2026): o pagină cu câteva categorii una sub alta, ex. „Feluri principale”:
+    // <div id="md-grid" data-categorii="mancare-carne mancare-peste mancare-paste-wok mancare-garnituri">
+    var catPagina = !doarLista && grid.getAttribute('data-categorii');
+    var oPagina = !doarLista && (grid.getAttribute('data-categorie') === 'toata-mancarea' || !!catPagina);
+    var listaPagina = catPagina ? catPagina.split(/\s+/) : TOATA_MANCAREA;
     var catCurenta = doarLista ? { produse: [] }
-        : oPagina ? { produse: [].concat.apply([], TOATA_MANCAREA.map(function (k) { return CATEGORII[k] ? CATEGORII[k].produse : []; })) }
+        : oPagina ? { produse: [].concat.apply([], listaPagina.map(function (k) { return CATEGORII[k] ? CATEGORII[k].produse : []; })) }
         : CATEGORII[grid.getAttribute('data-categorie')];
     if (!catCurenta) return;
 
@@ -1213,6 +1217,20 @@
     }
 
     if (!doarLista) deseneaza(null);
+    // venit de la o adresă veche (ex. burgeri.html → mancare-pranz-cina.html#burgeri): sare direct la categoria ei,
+    // sub bara cu categorii (și încă o dată după ce s-a încărcat pagina, ca să nu-l mute browserul)
+    if (oPagina && location.hash) {
+        var tinta = null;
+        sectiuniPagina.forEach(function (s) { if ('#' + s.h.id === location.hash) tinta = s; });
+        if (tinta) {
+            var sari = function () {
+                window.scrollTo(0, Math.max(0, window.pageYOffset + tinta.h.getBoundingClientRect().top - inaltimeSus() - 6));
+                aprinde(tinta, true);
+            };
+            sari();
+            window.addEventListener('load', function () { requestAnimationFrame(sari); });
+        }
+    }
     if (!doarLista && afisare === 'mixt') {
         // până aflăm ce poze există, grila stă ascunsă (altfel ar sări din rânduri în casete)
         grid.classList.add('md-asteapta');

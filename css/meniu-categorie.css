@@ -216,3 +216,35 @@ body.md-has-list .md-page { padding-bottom: 110px; }
 .md-list-foot #md-clear { margin-top: 10px; border: 0; border-radius: 30px; background: #aa8453; color: #fff; letter-spacing: 3px; }
 .md-lcard .md-lpret { font-size: 16px; color: #fff; }
 .md-lcard .md-leur { margin-left: 8px; font-size: 13px; color: rgba(255,255,255,0.45); white-space: nowrap; }
+
+/* ===== Varianta combinată 21.12.2026: paginile de mâncare (secțiunea are clasa mo-pagina) cu casetele ca pe roufys.com ===== */
+.md-group .md-group-nota { font-family: 'Barlow', sans-serif; font-size: 13px; line-height: 1.3; letter-spacing: .5px; color: #d9b98a; white-space: nowrap; }
+/* pe telefon butonul apăsat nu rămâne colorat după ce se aprinde altă categorie */
+@media (hover: none) { .mo-pagina .md-chips button:not(.activ):hover { border-color: rgba(255,255,255,0.2); color: rgba(255,255,255,0.8); } }
+.md-subgrup { grid-column: 1 / -1; margin: 10px 0 -2px; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 2px; font-size: 15px; font-weight: 400; color: #aa8453; }
+/* rând cu poza mică în stânga, nume, descriere, preț și „+” rotund în dreapta */
+.mo-pagina .md-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.mo-pagina .md-card { flex-direction: row; background: #222; border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; padding: 8px; }
+.mo-pagina .md-open { flex-direction: row; align-items: center; gap: 14px; }
+.mo-pagina .md-open img { flex: 0 0 104px; width: 104px; height: 104px; aspect-ratio: 1 / 1; border-radius: 10px; }
+.mo-pagina .md-body { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 4px 52px 4px 0; }
+.mo-pagina .md-name { order: 1; font-size: 18px; margin: 0 0 3px; }
+.mo-pagina .md-desc { order: 2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; line-height: 1.4em; margin: 0 0 6px; }
+.mo-pagina .md-meta { order: 3; font-size: 13px; }
+.mo-pagina .md-meta b { font-size: 16px; }
+.mo-pagina .md-eur { display: inline; margin-left: 6px; }
+.mo-pagina .md-eticheta { order: 4; align-self: flex-start; }
+.mo-pagina .md-add { top: 50%; bottom: auto; right: 10px; transform: translateY(-50%); }
+/* cu produse adăugate: + / număr / − unul sub altul, ca să nu acopere textul */
+.mo-pagina .md-add.has-qty { flex-direction: column-reverse; border-radius: 20px; }
+.mo-pagina .md-add.has-qty button { width: 38px; height: 34px; }
+/* tabletă / calculator: casetele pe 2 coloane, pe ecrane mari pe 3 (ca pe roufys.com) */
+@media (min-width: 768px) {
+    .mo-pagina .md-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .mo-pagina .md-name { font-size: 19px; }
+    .mo-pagina .md-desc { font-size: 14px; }
+    .mo-pagina .md-chips { flex-wrap: nowrap; overflow-x: auto; }   /* bara cu categorii: un singur rând, ca pe telefon */
+}
+@media (min-width: 1200px) { .mo-pagina .md-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* cu mouse-ul: caseta se luminează când treci peste ea */
+@media (hover: hover) { .mo-pagina .md-card:hover { border-color: rgba(170,132,83,0.6); } }
