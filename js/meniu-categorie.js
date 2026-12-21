@@ -1136,6 +1136,18 @@
                 if (p.cat === 'mic-dejun') h.appendChild(el('span', 'md-group-nota', T.oraMicDejun));
                 grid.appendChild(h);
                 var chip = el('button', null, c.nume.replace(/\s*\(.*\)$/, ''));   // „Kids (evenimente 10+ copii)” → „Kids”
+                // bara cu poze (varianta „categorii cu poze”, 21.12.2026): poza rotundă a categoriei deasupra numelui
+                var pozeBara = window.MD_POZE_CHIPS;
+                if (pozeBara && pozeBara[p.cat]) {
+                    var txt = chip.textContent;
+                    chip.textContent = '';
+                    var mini = el('img', 'md-chip-poza');
+                    mini.src = pozeBara[p.cat];
+                    mini.alt = '';
+                    mini.width = 48; mini.height = 48;
+                    chip.appendChild(mini);
+                    chip.appendChild(el('span', 'md-chip-txt', txt));
+                }
                 chip.type = 'button';
                 nav.appendChild(chip);
                 var s = { h: h, chip: chip };

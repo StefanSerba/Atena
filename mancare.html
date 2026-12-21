@@ -17,32 +17,18 @@
         /* textul mic auriu de sub „Mic dejun” (ora până la care se servește) */
         .md-ora { display: block; font-family: 'Barlow', sans-serif; font-size: 13px; letter-spacing: 1px; line-height: 1.3; color: #aa8453; margin-top: 4px; text-transform: none; }
         @media (min-width: 768px) { .md-ora { text-shadow: 0 1px 4px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.9); } }   /* să se citească peste poza deschisă la culoare */
-        /* ===== Varianta 21.12.2026: pe telefon toată mâncarea pe o singură pagină; pe calculator rămân casetele ===== */
-        .mo-pagina { display: none; }
-        @media (max-width: 767px) {
-            .mo-pagina { display: block; }
-            .mo-casete { display: none; }
-        }
+        /* ===== Varianta „categorii cu poze” (21.12.2026): casetele de la 19, toată mâncarea pe o singură pagină (telefon, iPad, calculator),
+           sus o bară cu categoriile, fiecare cu poza ei, care rămâne lipită sus ===== */
         .md-group .md-group-nota { font-family: 'Barlow', sans-serif; font-size: 13px; line-height: 1.3; letter-spacing: .5px; color: #d9b98a; white-space: nowrap; }
-        /* pe telefon butonul apăsat nu rămâne colorat după ce se aprinde altă categorie */
-        @media (hover: none) { .mo-pagina .md-chips button:not(.activ):hover { border-color: rgba(255,255,255,0.2); color: rgba(255,255,255,0.8); } }
         .md-subgrup { grid-column: 1 / -1; margin: 10px 0 -2px; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 2px; font-size: 15px; font-weight: 400; color: #aa8453; }
-        /* Casetele de produs ca pe roufys.com: rând cu poza mică în stânga, nume, descriere, preț și „+” rotund în dreapta */
-        .mo-pagina .md-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-        .mo-pagina .md-card { flex-direction: row; background: #222; border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; padding: 8px; }
-        .mo-pagina .md-open { flex-direction: row; align-items: center; gap: 14px; }
-        .mo-pagina .md-open img { flex: 0 0 104px; width: 104px; height: 104px; aspect-ratio: 1 / 1; border-radius: 10px; }
-        .mo-pagina .md-body { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 4px 52px 4px 0; }
-        .mo-pagina .md-name { order: 1; font-size: 18px; margin: 0 0 3px; }
-        .mo-pagina .md-desc { order: 2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; line-height: 1.4em; margin: 0 0 6px; }
-        .mo-pagina .md-meta { order: 3; font-size: 13px; }
-        .mo-pagina .md-meta b { font-size: 16px; }
-        .mo-pagina .md-eur { display: inline; margin-left: 6px; }
-        .mo-pagina .md-eticheta { order: 4; align-self: flex-start; }
-        .mo-pagina .md-add { top: 50%; bottom: auto; right: 10px; transform: translateY(-50%); }
-        /* cu produse adăugate: + / număr / − unul sub altul, ca să nu acopere textul */
-        .mo-pagina .md-add.has-qty { flex-direction: column-reverse; border-radius: 20px; }
-        .mo-pagina .md-add.has-qty button { width: 38px; height: 34px; }
+        /* bara cu categorii: căsuțe cu poză rotundă și nume, pe un singur rând care se trage cu degetul */
+        .mo-pagina .md-chips { flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding: 10px 12px; }
+        @media (min-width: 768px) { .mo-pagina .md-chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 0 24px; padding: 12px 0; } }
+        .mo-pagina .md-chips button { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 80px; padding: 8px 4px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); background: #222; font-size: 12px; letter-spacing: .6px; line-height: 1.15; white-space: normal; text-align: center; color: rgba(255,255,255,0.85); }
+        .mo-pagina .md-chips .md-chip-poza { display: block; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+        .mo-pagina .md-chips button.activ { background: #aa8453; border-color: #aa8453; color: #fff; }
+        @media (hover: hover) { .mo-pagina .md-chips button:not(.activ):hover { border-color: #aa8453; color: #d9b98a; } }
+        @media (hover: none) { .mo-pagina .md-chips button:not(.activ):hover { border-color: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85); } }
     </style>
 </head>
 <body>
@@ -78,104 +64,6 @@
             <h1 class="md-title">Mâncare</h1>
             <div class="md-grid" id="md-grid" data-categorie="toata-mancarea"></div>
             <p class="md-foot">Prețuri în lei (RON), TVA inclus · valoarea în euro este orientativă. Valorile nutriționale sunt per 100 g produs. Pentru întrebări despre alergeni, vă rugăm să vă adresați personalului. Fotografiile sunt cu titlu de prezentare.</p>
-        </div>
-    </section>
-    <!-- Calculator: casetele cu meniurile de mâncare (ca înainte) -->
-    <section id="menu" class="rooms1 section-padding bg-darkblack md-tiles mo-casete" style="padding-top: 130px;">
-        <div class="container">
-            <a class="md-back" href="restaurant.html">← Meniuri</a>
-            <h1 class="md-title">Mâncare</h1>
-            <!-- Meniurile de mâncare (casete ca pe pagina de meniuri). Poza: img/menu/categories/mancare-<cod>.jpg -->
-            <div class="row justify-content-center">
-                <div class="col-md-3">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="mic-dejun.html"><img src="img/menu/categories/breakfast.jpg" width="1200" height="800" alt="Mic dejun"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="mic-dejun.html">Mic dejun<span class="md-ora">se servește până la 12:00</span></a></h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="mancare-antreuri.html"><img src="img/menu/categories/mancare-antreuri.jpg" width="800" height="545" fetchpriority="high" alt="Antreuri"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="mancare-antreuri.html">Antreuri</a></h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="mancare-supe-salate.html"><img src="img/menu/categories/mancare-supe-salate.jpg" width="800" height="545" alt="Supe & Salate"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="mancare-supe-salate.html">Supe & Salate</a></h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="burgeri.html"><img src="img/menu/mancare/burgeri/double-black.jpg" width="800" height="600" alt="Burgeri"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="burgeri.html">Burgeri</a></h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="mancare-carne.html"><img loading="lazy" src="img/menu/categories/mancare-carne.jpg" width="800" height="545" alt="Carne"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="mancare-carne.html">Carne</a></h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="mancare-peste.html"><img src="img/menu/categories/mancare-peste.jpg" width="800" height="545" loading="lazy" alt="Pește"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="mancare-peste.html">Pește</a></h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="mancare-garnituri.html"><img src="img/menu/categories/mancare-garnituri.jpg" width="800" height="545" loading="lazy" alt="Garnituri"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="mancare-garnituri.html">Garnituri</a></h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="mancare-paste-wok.html"><img src="img/menu/categories/mancare-paste-wok.jpg" width="800" height="545" loading="lazy" alt="Paste & Wok"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="mancare-paste-wok.html">Paste & Wok</a></h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="desert.html"><img src="img/menu/categories/desert.jpg" width="1000" height="666" loading="lazy" alt="Desert"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="desert.html">Desert</a></h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="mancare-platouri.html"><img src="img/menu/categories/mancare-platouri.jpg?v=20261217" width="800" height="545" loading="lazy" alt="Platouri"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="mancare-platouri.html">Platouri</a></h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="mancare-kids.html"><img src="img/menu/categories/mancare-kids.jpg?v=20261220" width="800" height="545" loading="lazy" alt="Kids (evenimente 10+ copii)"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="mancare-kids.html">Kids (evenimente 10+ copii)</a></h5>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
     </section>
     <!-- Bara Lista mea -->
@@ -291,6 +179,17 @@
     <script src="js/owl.carousel.min.js"></script>
     <script src="js/custom.js?v=4"></script>
 
-    <script src="js/meniu-categorie.js?v=52"></script>
+    <!-- pozele mici din bara cu categorii (144×144, ~9 KB fiecare) -->
+    <script>
+        window.MD_POZE_CHIPS = {
+            'mic-dejun': 'img/menu/categories/mini/mic-dejun.jpg', 'mancare-antreuri': 'img/menu/categories/mini/mancare-antreuri.jpg',
+            'mancare-supe-salate': 'img/menu/categories/mini/mancare-supe-salate.jpg', 'burgeri': 'img/menu/categories/mini/burgeri.jpg',
+            'mancare-carne': 'img/menu/categories/mini/mancare-carne.jpg', 'mancare-peste': 'img/menu/categories/mini/mancare-peste.jpg',
+            'mancare-garnituri': 'img/menu/categories/mini/mancare-garnituri.jpg', 'mancare-paste-wok': 'img/menu/categories/mini/mancare-paste-wok.jpg',
+            'desert': 'img/menu/categories/mini/desert.jpg', 'mancare-platouri': 'img/menu/categories/mini/mancare-platouri.jpg',
+            'mancare-kids': 'img/menu/categories/mini/mancare-kids.jpg'
+        };
+    </script>
+    <script src="js/meniu-categorie.js?v=57"></script>
 </body>
 </html>
