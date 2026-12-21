@@ -819,7 +819,8 @@
         tva: 'Price in lei (RON), VAT included · the euro amount is approximate.',
         tvaTotal: 'VAT included',
         grBauturi: 'Drinks', grMancare: 'Food', inclusScurt: ' · included', tvaNota: 'Prices include VAT · the euro amount is approximate.',
-        nutri: ['Energy', 'Fat', 'of which saturates', 'Carbohydrate', 'of which sugars', 'Fibre', 'Protein', 'Salt'], zecimal: '.'
+        nutri: ['Energy', 'Fat', 'of which saturates', 'Carbohydrate', 'of which sugars', 'Fibre', 'Protein', 'Salt'], zecimal: '.',
+        oraMicDejun: 'served until 12:00'
     } : {
         toate: 'Toate', sectiuni: 'Secțiuni', detalii: ' – detalii', scoate: 'Scoate un ', adauga: 'Adaugă ', inLista: ' în listă',
         inclus: ' · inclus · ', lista: 'Comanda mea · ', produs: ' produs', produse: ' produse',
@@ -828,7 +829,8 @@
         tva: 'Preț în lei (RON), TVA inclus · valoarea în euro este orientativă.',
         tvaTotal: 'TVA inclus',
         grBauturi: 'Băuturi', grMancare: 'Mâncare', inclusScurt: ' · inclus', tvaNota: 'Prețurile includ TVA · valoarea în euro este orientativă.',
-        nutri: ['Energie', 'Grăsimi', 'din care saturate', 'Glucide', 'din care zaharuri', 'Fibre', 'Proteine', 'Sare'], zecimal: ','
+        nutri: ['Energie', 'Grăsimi', 'din care saturate', 'Glucide', 'din care zaharuri', 'Fibre', 'Proteine', 'Sare'], zecimal: ',',
+        oraMicDejun: 'se servește până la 12:00'
     };
     // pe paginile în engleză, textele produselor se înlocuiesc cu cele din js/meniu-en.js (prețurile rămân aceleași)
     if (EN && window.MENIU_EN) traduce(window.MENIU_EN);
@@ -861,7 +863,14 @@
     // Paginile Meniu, Băuturi și Mâncare n-au produse, dar au pastila „Comanda mea” (dreapta jos) și lista
     var doarLista = !grid && !!document.getElementById('md-bar');
     if (!grid && !doarLista) return;
-    var catCurenta = doarLista ? { produse: [] } : CATEGORII[grid.getAttribute('data-categorie')];
+    // Varianta 21.12.2026: toată mâncarea pe o singură pagină (mancare.html pe telefon, data-categorie="toata-mancarea"),
+    // categoriile una sub alta, în ordinea de pe pagina Mâncare
+    var TOATA_MANCAREA = ['mic-dejun', 'mancare-antreuri', 'mancare-supe-salate', 'burgeri', 'mancare-carne',
+        'mancare-peste', 'mancare-garnituri', 'mancare-paste-wok', 'desert', 'mancare-platouri', 'mancare-kids'];
+    var oPagina = !doarLista && grid.getAttribute('data-categorie') === 'toata-mancarea';
+    var catCurenta = doarLista ? { produse: [] }
+        : oPagina ? { produse: [].concat.apply([], TOATA_MANCAREA.map(function (k) { return CATEGORII[k] ? CATEGORII[k].produse : []; })) }
+        : CATEGORII[grid.getAttribute('data-categorie')];
     if (!catCurenta) return;
 
     // toate produsele, din toate categoriile (pentru lista comună)
@@ -957,7 +966,7 @@
     });
     function areSubgrupe(s) { return Object.keys(grupeInSectiune[s] || {}).length > 1; }
     // bara cu butoane doar dacă sunt cel puțin 2 secțiuni (la Bere, de exemplu, nu)
-    if (Object.keys(grupeInSectiune).length > 1) {
+    if (Object.keys(grupeInSectiune).length > 1 || oPagina) {
         nav = el('nav', 'md-chips');
         nav.setAttribute('aria-label', T.sectiuni);
         grid.parentNode.insertBefore(nav, grid);
@@ -1058,6 +1067,7 @@
     // În fiecare grupă: întâi casetele cu poză, apoi rândurile scrise.
     var afisare = catCurenta.afisare;
     function deseneaza(arePoza) {
+        if (oPagina) return deseneazaOPagina();
         grid.textContent = '';
         controale = {};
         var chipActiv = null;
@@ -1098,6 +1108,87 @@
             }
         });
         if (nav && chipActiv) arataGrupa(grupaActiva, chipActiv, false);
+    }
+
+    // ---- Varianta „o singură pagină” (21.12.2026), ca pe roufys.com pe telefon ----
+    // Toate categoriile una sub alta, fiecare cu banda ei de titlu. Butoanele de sus nu mai ascund nimic:
+    // te duc la categorie, iar butonul aprins se schimbă singur când derulezi.
+    var sectiuniPagina = [], aprinsa = null;   // { h: banda cu titlul, chip: butonul de sus }
+    function areDouaGrupe(k) {
+        var g = {};
+        CATEGORII[k].produse.forEach(function (p) { if (p.grup) g[p.grup] = true; });
+        return Object.keys(g).length > 1;
+    }
+    function deseneazaOPagina() {
+        grid.textContent = '';
+        nav.textContent = '';
+        controale = {};
+        sectiuniPagina = [];
+        aprinsa = null;
+        var catCur = null, grupCur = null;
+        catCurenta.produse.forEach(function (p) {
+            var c = CATEGORII[p.cat];
+            if (p.cat !== catCur) {
+                catCur = p.cat;
+                grupCur = null;
+                var h = el('h2', 'md-group', c.nume);
+                h.id = p.cat;
+                if (p.cat === 'mic-dejun') h.appendChild(el('span', 'md-group-nota', T.oraMicDejun));
+                grid.appendChild(h);
+                var chip = el('button', null, c.nume.replace(/\s*\(.*\)$/, ''));   // „Kids (evenimente 10+ copii)” → „Kids”
+                chip.type = 'button';
+                nav.appendChild(chip);
+                var s = { h: h, chip: chip };
+                chip.addEventListener('click', function () { mergiLa(s); });
+                sectiuniPagina.push(s);
+            }
+            // Platouri: două grupe în aceeași categorie → câte un titlu mic pentru fiecare
+            if (p.grup && p.grup !== grupCur && areDouaGrupe(p.cat)) {
+                grupCur = p.grup;
+                grid.appendChild(el('h3', 'md-subgrup', p.grup));
+            }
+            grid.appendChild(caseta(p));
+        });
+        aprinde(sectiuniPagina[0], false);
+    }
+    // cât acoperă sus meniul site-ului + bara cu categorii (lipită sub el)
+    function inaltimeSus() { return (parseFloat(getComputedStyle(nav).top) || 0) + nav.offsetHeight; }
+    function aprinde(s, deruleaza) {
+        if (!s || s === aprinsa) return;
+        aprinsa = s;
+        sectiuniPagina.forEach(function (x) { x.chip.classList.toggle('activ', x === s); });
+        if (!deruleaza) return;
+        // butonul aprins vine la mijlocul barei, ca să se vadă și vecinii lui
+        var st = s.chip.offsetLeft - (nav.clientWidth - s.chip.offsetWidth) / 2;
+        if (nav.scrollTo) nav.scrollTo({ left: st, behavior: 'smooth' }); else nav.scrollLeft = st;
+    }
+    // categoria aprinsă = ultima a cărei bandă a ajuns sus, sub bara cu categorii
+    function spion() {
+        if (!sectiuniPagina.length || !grid.offsetParent) return;   // pe calculator pagina asta e ascunsă
+        var prag = inaltimeSus() + 24, activ = sectiuniPagina[0];
+        sectiuniPagina.forEach(function (s) { if (s.h.getBoundingClientRect().top <= prag) activ = s; });
+        aprinde(activ, true);
+    }
+    // apăsat pe o categorie: pagina derulează singură până la ea; între timp butonul apăsat rămâne aprins
+    var blocat = false, tBlocat = null, asteaptaCadru = false;
+    function deblocheazaCurand() {
+        clearTimeout(tBlocat);
+        tBlocat = setTimeout(function () { blocat = false; spion(); }, 160);
+    }
+    function mergiLa(s) {
+        aprinde(s, true);
+        blocat = true;
+        deblocheazaCurand();
+        var y = window.pageYOffset + s.h.getBoundingClientRect().top - inaltimeSus() - 6;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    }
+    if (oPagina) {
+        window.addEventListener('scroll', function () {
+            if (blocat) { deblocheazaCurand(); return; }
+            if (asteaptaCadru) return;
+            asteaptaCadru = true;
+            requestAnimationFrame(function () { asteaptaCadru = false; spion(); });
+        }, { passive: true });
     }
 
     // Verifică ce poze există, fără să le descarce (cerere HEAD pe server; local, pe file://, încearcă imaginea).
