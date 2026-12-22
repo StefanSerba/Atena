@@ -913,6 +913,20 @@
         img.onerror = function () { img.onerror = null; img.src = FARA_POZA; };
         img.src = poza(p);
     }
+    // Poze mici pentru listă (22.12.2026): la mâncare, în folderul mini/ de lângă poza mare (427×320, făcute cu
+    // „refa-poze-mici.command”). Întâi .webp (cea mai mică), apoi .jpg (telefoane vechi), apoi poza mare, apoi logo-ul.
+    // Când se înlocuiește o poză: se rulează din nou refa-poze-mici.command (și se trece în POZE_NOI, ca până acum).
+    function punePozaMica(img, p) {
+        var mare = poza(p);
+        if (mare.indexOf('img/menu/mancare/') !== 0) return punePoza(img, p);
+        var v = POZE_NOI.hasOwnProperty(p.id) ? '?v=' + POZE_NOI[p.id] : '';
+        var baza = CATEGORII[p.cat].poze + 'mini/' + p.id;
+        var rand = [baza + '.webp' + v, baza + '.jpg' + v, mare, FARA_POZA], i = 0;
+        img.onerror = function () { i++; if (i >= rand.length - 1) img.onerror = null; img.src = rand[i]; };
+        img.src = rand[0];
+    }
+    // primele poze de sus se încarcă imediat și înaintea restului; celelalte doar când derulezi spre ele
+    var pozePrioritare = 4;
 
     // ---- lista (comună, salvată pe telefon câteva ore) ----
     var lista = {};
@@ -1020,10 +1034,11 @@
         open.type = 'button';
         open.setAttribute('aria-label', eticheta(p));
         var img = el('img');
-        punePoza(img, p);
         img.alt = p.nume;
-        img.loading = 'lazy';
+        if (pozePrioritare > 0) { pozePrioritare--; img.loading = 'eager'; img.setAttribute('fetchpriority', 'high'); }
+        else img.loading = 'lazy';
         img.width = 800; img.height = 600;
+        punePozaMica(img, p);
         var body = el('div', 'md-body');
         body.appendChild(el('h2', 'md-name', p.nume));
         var meta = el('div', 'md-meta');
@@ -1523,7 +1538,7 @@
             var img = el('img', 'md-lcard-img');
             img.alt = ''; img.loading = 'lazy'; img.width = 58; img.height = 58;
             // la băuturi: mereu logo-ul BLACK (ca la produsele fără poză), nu poza produsului
-            if (eBautura(p.cat)) img.src = FARA_POZA; else punePoza(img, p);
+            if (eBautura(p.cat)) img.src = FARA_POZA; else punePozaMica(img, p);
             card.appendChild(img);
             var info = el('div', 'md-lcard-info');
             info.appendChild(el('div', 'md-row-name', p.nume));
