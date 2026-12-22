@@ -288,9 +288,17 @@ html[lang="en"] .mo-pagina .md-eur { margin-left: 2px; }
 @media (min-width: 768px) and (max-width: 991px) { .mo-pagina .md-desc { font-size: 12px; } }
 /* ===== Cardurile pe telefon, ca la roufys.com: 20px margine în lateral, 6px în jurul pozei, poza 96 x 106px ===== */
 @media (min-width: 375px) and (max-width: 767px) {
-    .mo-pagina > .container { padding-left: 20px; padding-right: 20px; }
+    .mo-pagina > .container, #menu > .container:has(> .md-back) { padding-left: 20px; padding-right: 20px; }   /* a doua: pagina Băuturi, ca butonul ← Meniuri să stea la fel peste tot */
     .mo-pagina .md-chips { margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; }
     .mo-pagina .md-card { padding: 6px; border-radius: 18px; }
     .mo-pagina .md-open img { flex-basis: 96px; width: 96px; height: 106px; aspect-ratio: auto; border-radius: 12px; }
     .mo-pagina .md-body { min-height: 106px; }
 }
+/* ===== Titlul paginii (Mâncare, Băuturi…) nu se mai vede: omul știe unde a intrat. Rămâne în cod pentru Google și cititoarele de ecran ===== */
+.md-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+/* ===== Butonul înapoi (← Meniuri / ← Băuturi): link simplu, fără chenar, ca să nu semene cu butoanele de categorii, și mai aproape de ele ===== */
+.md-back { border: 0; border-radius: 0; padding: 10px 12px 10px 0; margin-bottom: 0; font-size: 15px; line-height: 24px; color: #fff; }
+.md-back::first-letter { color: #aa8453; font-size: 18px; }
+.md-back:hover { color: #aa8453; }
+.md-title + .md-chips { margin-top: 0; padding-top: 6px; }
+.md-title + .meniu-casete { margin-top: 6px; }
