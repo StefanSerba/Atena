@@ -1,7 +1,7 @@
 /* Paginile de categorie din meniu (mic dejun, desert): casete + Lista mea */
 .md-page { background: #1b1b1b; padding: 130px 0 60px; }
 .md-back { display: inline-block; font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 12px; }
-.md-back:hover { color: #aa8453; }
+.md-back:hover { color: #ffffff; }
 .md-title { font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em; font-weight: 500; color: #fff; font-size: 42px; line-height: 1.1em; margin: 0 0 8px; }
 .md-intro { color: rgba(255,255,255,0.6); margin-bottom: 28px; }
 
@@ -36,7 +36,7 @@
 .md-line-price small { display: block; font-size: 11px; color: rgba(255,255,255,0.4); }
 .md-line .md-add { position: static; flex-shrink: 0; }
 .md-line .md-add button { width: 36px; height: 36px; font-size: 20px; }
-.md-line-open:hover .md-line-name { color: #aa8453; }
+.md-line-open:hover .md-line-name { color: #ffffff; }
 @media (min-width: 768px) {
     .md-lines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .md-line { padding: 14px 14px 14px 20px; }
@@ -50,14 +50,14 @@
 .md-asteapta { visibility: hidden; min-height: 60vh; }
 
 /* Buton + / cantitate pe caseta */
-.md-add { position: absolute; right: 10px; bottom: 10px; display: flex; align-items: center; background: #aa8453; color: #fff; border-radius: 22px; overflow: hidden; }
+.md-add { position: absolute; right: 10px; bottom: 10px; display: flex; align-items: center; background: #ffffff; color: #151515; border-radius: 22px; overflow: hidden; }
 .md-add button { width: 40px; height: 40px; border: 0; background: transparent; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
 .md-add .md-qty { min-width: 18px; text-align: center; font-size: 16px; }
 .md-add .md-minus, .md-add .md-qty { display: none; }
 .md-add.has-qty .md-minus, .md-add.has-qty .md-qty { display: inline-block; }
 
 /* Bara de jos – Lista mea */
-.md-bar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 900; display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border: 0; border-radius: 10px; background: #aa8453; color: #fff; font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 16px; box-shadow: 0 6px 24px rgba(0,0,0,0.5); cursor: pointer; text-align: left; }
+.md-bar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 900; display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border: 0; border-radius: 10px; background: #ffffff; color: #151515; font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 16px; box-shadow: 0 6px 24px rgba(0,0,0,0.5); cursor: pointer; text-align: left; }
 .md-bar.show { display: flex; }
 .md-bar small { display: block; font-size: 12px; opacity: .85; }
 .md-bar .md-bar-total { font-size: 18px; white-space: nowrap; }
@@ -74,45 +74,45 @@ body.md-has-list .md-page { padding-bottom: 110px; }
 .md-close { width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.25); border-radius: 50%; background: transparent; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
 .md-sheet-pad { padding: 16px 18px 0; }
 .md-sheet img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.md-label { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 13px; color: #aa8453; margin: 16px 0 4px; }
+.md-label { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 13px; color: #ffffff; margin: 16px 0 4px; }
 .md-sheet p { margin: 0; color: rgba(255,255,255,0.75); line-height: 1.6em; }
 .md-nutri { width: 100%; border-collapse: collapse; font-size: 14px; }
 .md-nutri, .md-nutri tr { border: 0; padding: 0; }
 .md-nutri td { padding: 6px 0; border: 0; border-bottom: 1px solid rgba(255,255,255,0.08); background: transparent; color: rgba(255,255,255,0.75); }
 .md-nutri td:last-child { text-align: right; color: #fff; }
 .md-nutri tr.sub td:first-child { padding-left: 14px; color: rgba(255,255,255,0.5); }
-.md-cta { display: block; width: 100%; margin-top: 20px; padding: 14px; border: 0; border-radius: 8px; background: #aa8453; color: #fff; font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 14px; cursor: pointer; }
+.md-cta { display: block; width: 100%; margin-top: 20px; padding: 14px; border: 0; border-radius: 8px; background: #ffffff; color: #151515; font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 14px; cursor: pointer; }
 .md-cta.ghost { background: transparent; border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.8); }
 
 /* Lista mea */
-.md-warn { margin: 0 0 12px; padding: 10px 12px; border-left: 3px solid #aa8453; background: rgba(170,132,83,0.12); color: #fff !important; font-size: 14px; }
+.md-warn { margin: 0 0 12px; padding: 10px 12px; border-left: 3px solid #ffffff; background: rgba(255,255,255,0.12); color: #fff !important; font-size: 14px; }
 .md-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
 .md-row-name { color: #fff; line-height: 1.3em; }
 .md-row-price { font-size: 13px; color: rgba(255,255,255,0.5); }
-.md-row-inclus { font-size: 12px; color: #aa8453; line-height: 1.4em; margin-top: 2px; }
+.md-row-inclus { font-size: 12px; color: #ffffff; line-height: 1.4em; margin-top: 2px; }
 .md-step { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 .md-step button { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.25); border-radius: 50%; background: transparent; color: #fff; font-size: 18px; line-height: 1; cursor: pointer; }
 .md-step span { min-width: 22px; text-align: center; color: #fff; }
 .md-total { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0 0; color: #fff; font-size: 20px; }
 .md-total small { display: block; text-align: right; font-size: 13px; color: rgba(255,255,255,0.5); }
 .md-foot { margin-top: 28px; font-size: 13px; color: rgba(255,255,255,0.4); }
-.md-row-cat { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 13px; color: #aa8453; padding: 14px 0 0; }
+.md-row-cat { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 13px; color: #ffffff; padding: 14px 0 0; }
 .md-row-cat a { color: inherit; }
 
 /* Grupe (băuturi, mâncare): bară cu secțiuni lipită sus + filtru pe secțiune */
 .md-chips { position: -webkit-sticky; position: sticky; top: 90px; z-index: 50; background: #1b1b1b; display: flex; gap: 8px; overflow-x: auto; margin: 0 -12px 20px; padding: 10px 12px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .md-chips::-webkit-scrollbar { display: none; }
 .md-chips button { flex-shrink: 0; padding: 8px 14px; background: transparent; border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 14px; line-height: 1.2; color: rgba(255,255,255,0.8); white-space: nowrap; cursor: pointer; }
-.md-chips button:hover { border-color: #aa8453; color: #aa8453; }
-.md-chips button.activ { background: #aa8453; border-color: #aa8453; color: #fff; }
+.md-chips button:hover { border-color: #ffffff; color: #ffffff; }
+.md-chips button.activ { background: #ffffff; border-color: #ffffff; color: #151515; }
 @media (min-width: 768px) { .md-chips { flex-wrap: wrap; overflow: visible; margin: 0 0 28px; padding: 12px 0; } }
-.md-group { grid-column: 1 / -1; font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em; font-weight: 500; color: #aa8453; font-size: 26px; margin: 22px 0 0; }
+.md-group { grid-column: 1 / -1; font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em; font-weight: 500; color: #ffffff; font-size: 26px; margin: 22px 0 0; }
 .md-group:first-child { margin-top: 0; }
 .md-ascuns { display: none !important; }
 
 /* ===== Banda cu titlul secțiunii (băuturi, mâncare) =====
    Ca să revii la titlul simplu: șterge blocul ăsta. */
-.md-group { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 30px 0 2px; padding: 14px 16px; background: linear-gradient(90deg, rgba(170,132,83,0.22), rgba(170,132,83,0.05) 70%); border-left: 3px solid #aa8453; border-radius: 0 6px 6px 0; color: #fff; font-size: 22px; line-height: 1.2em; }
+.md-group { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 30px 0 2px; padding: 14px 16px; background: linear-gradient(90deg, rgba(255,255,255,0.22), rgba(255,255,255,0.05) 70%); border-left: 3px solid #ffffff; border-radius: 0 6px 6px 0; color: #fff; font-size: 22px; line-height: 1.2em; }
 .md-group:first-child { margin-top: 0; }
 @media (min-width: 768px) { .md-group { font-size: 26px; padding: 16px 20px; margin-top: 36px; } }
 
@@ -133,7 +133,7 @@ body.md-has-list .md-page { padding-bottom: 110px; }
     .md-tiles .item .con h5 { position: static; margin: 0; }
     .md-tiles .item .con h5 a { position: static; font-size: 20px; margin: 0; }
     .md-tiles .item .con h5 a::before { content: ''; position: absolute; inset: 0; z-index: 1; }   /* tot rândul e apăsabil */
-    .md-tiles .item::after { content: '›'; color: #aa8453; font-size: 30px; line-height: 1; padding-right: 16px; }
+    .md-tiles .item::after { content: '›'; color: #ffffff; font-size: 30px; line-height: 1; padding-right: 16px; }
 }
 @media (min-width: 768px) and (max-width: 991px) {
     .md-tiles .item .con { padding: 12px 12px; }
@@ -153,11 +153,11 @@ body.md-has-list .md-page { padding-bottom: 110px; }
 @media (min-width: 768px) { .md-tiles .md-group { margin-bottom: 24px; } }
 
 /* Butonul „← înapoi”: mai mare, ușor de apăsat pe telefon */
-.md-back { font-size: 16px; color: #fff; border: 1px solid rgba(170,132,83,0.8); border-radius: 30px; padding: 9px 20px 9px 16px; margin-bottom: 16px; }
-.md-back:hover { color: #aa8453; }
+.md-back { font-size: 16px; color: #fff; border: 1px solid rgba(255,255,255,0.8); border-radius: 30px; padding: 9px 20px 9px 16px; margin-bottom: 16px; }
+.md-back:hover { color: #ffffff; }
 
 /* Eticheta de sub preț (ex. Burgeri: „cu cartofi prăjiți”), din CATEGORII[..].eticheta */
-.md-eticheta { display: inline-flex; align-items: center; gap: 5px; background: rgba(170,132,83,0.18); color: #d9b98a; font-size: 11.5px; line-height: 1.3em; padding: 3px 8px; margin-top: 6px; border-radius: 3px; }
+.md-eticheta { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.18); color: #e8e8e8; font-size: 11.5px; line-height: 1.3em; padding: 3px 8px; margin-top: 6px; border-radius: 3px; }
 .md-eticheta svg { flex: none; }
 @media (min-width: 768px) { .md-eticheta { font-size: 13px; } }
 
@@ -166,19 +166,19 @@ body.md-has-list .md-page { padding-bottom: 110px; }
 .md-bar > span:first-child { display: flex; align-items: center; }
 .md-bar #md-bar-count, .md-bar > span:first-child small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* textul rămâne pentru cititoarele de ecran */
 .md-bar-ic { position: relative; display: flex; }
-.md-bar-nr { position: absolute; top: -9px; right: -13px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #fff; color: #aa8453; font-style: normal; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.md-bar-nr { position: absolute; top: -9px; right: -13px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #fff; color: #ffffff; font-style: normal; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
 .md-bar .md-bar-total { font-size: 16px; }
 @media (min-width: 768px) { .md-bar { right: 24px; bottom: 24px; min-width: 0; } }
 
 /* ===== Fereastra produsului – varianta D (20.12.2026): preț mare auriu, taburi Ingrediente / Alergeni / Nutriție ===== */
 #md-detail-meta { display: flex; align-items: baseline; gap: 10px; font-size: 14px; }
-#md-detail-meta .md-pret-lei { color: #d9b98a; font-size: 24px; font-weight: 400; }
+#md-detail-meta .md-pret-lei { color: #e8e8e8; font-size: 24px; font-weight: 400; }
 #md-detail-meta .md-pret-eur { color: rgba(255,255,255,0.45); font-size: 13px; }
 #md-detail-meta .md-pret-gramaj { margin-left: auto; color: rgba(255,255,255,0.5); }
 #md-detail .md-detail-tva { font-size: 12px; line-height: 1.5em; color: rgba(255,255,255,0.45); margin: 2px 0 0; }
 .md-tabs { display: flex; gap: 8px; margin: 18px 0 10px; }
 .md-tab { flex: 1; padding: 9px 4px; border: 1px solid rgba(255,255,255,0.2); border-radius: 30px; background: transparent; font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 13px; line-height: 1.2em; color: rgba(255,255,255,0.75); cursor: pointer; }
-.md-tab.on { background: #aa8453; border-color: #aa8453; color: #fff; }
+.md-tab.on { background: #ffffff; border-color: #ffffff; color: #151515; }
 .md-tab-off { display: none !important; }
 #md-detail .md-label.md-label-tab { display: none; }
 #md-detail #md-detail-ingr, #md-detail #md-detail-alerg { font-size: 16px; }
@@ -203,7 +203,7 @@ body.md-has-list .md-page { padding-bottom: 110px; }
 #md-list { padding-bottom: 0; }
 #md-list .md-sheet-pad { padding-bottom: 8px; }
 .md-lgrp { display: flex; align-items: center; gap: 10px; margin: 10px 0 8px; font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em; font-weight: 500; font-size: 20px; color: #fff; }
-.md-lgrp::after { content: ''; flex: 1; height: 1px; background: rgba(170,132,83,0.5); }
+.md-lgrp::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.5); }
 #md-list-rows .md-lgrp:not(:first-child) { margin-top: 18px; }
 .md-lcard { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; padding: 8px; border-radius: 10px; background: #232323; }
 #md-list .md-lcard-img { width: 58px; height: 58px; aspect-ratio: auto; flex-shrink: 0; border-radius: 8px; object-fit: cover; background: #111; }
@@ -212,22 +212,22 @@ body.md-has-list .md-page { padding-bottom: 110px; }
 .md-lcard .md-step button { width: 32px; height: 32px; font-size: 17px; }
 .md-list-foot { position: sticky; bottom: 0; z-index: 2; padding: 12px 18px calc(14px + env(safe-area-inset-bottom)); background: #202020; border-top: 1px solid rgba(255,255,255,0.1); box-shadow: 0 -6px 16px rgba(0,0,0,0.35); text-align: center; }
 .md-list-cnt { font-size: 13px; color: rgba(255,255,255,0.55); }
-.md-list-foot #md-clear { margin-top: 10px; border: 0; border-radius: 30px; background: #aa8453; color: #fff; letter-spacing: 0; }
+.md-list-foot #md-clear { margin-top: 10px; border: 0; border-radius: 30px; background: #ffffff; color: #151515; letter-spacing: 0; }
 .md-lcard .md-lpret { font-size: 16px; color: #fff; }
 .md-lcard .md-leur { margin-left: 8px; font-size: 13px; color: rgba(255,255,255,0.45); white-space: nowrap; }
 
 
 /* ===== Varianta combinată 21.12.2026: paginile de mâncare (secțiunea are clasa mo-pagina) cu casetele ca pe roufys.com ===== */
-.md-group .md-group-nota { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 13px; line-height: 1.3; letter-spacing: 0; color: #d9b98a; white-space: nowrap; }
+.md-group .md-group-nota { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 13px; line-height: 1.3; letter-spacing: 0; color: #e8e8e8; white-space: nowrap; }
 /* Bara cu categorii de sus (varianta Y, 22.12.2026): butoane mari, pline, cu scris auriu, ușor de apăsat cu degetul */
 .mo-pagina .md-chips { padding-top: 12px; padding-bottom: 12px; gap: 10px; }
-.mo-pagina .md-chips button { padding: 12px 18px; font-size: 16px; background: #262626; border-color: #262626; color: #d9b98a; border-radius: 26px; }
-.mo-pagina .md-chips button.activ { background: #aa8453; border-color: #aa8453; color: #fff; }
+.mo-pagina .md-chips button { padding: 12px 18px; font-size: 16px; background: #262626; border-color: #262626; color: #e8e8e8; border-radius: 26px; }
+.mo-pagina .md-chips button.activ { background: #ffffff; border-color: #ffffff; color: #151515; }
 /* pe telefon butonul apăsat nu rămâne colorat după ce se aprinde altă categorie */
-@media (hover: none) { .mo-pagina .md-chips button:not(.activ):hover { border-color: #262626; color: #d9b98a; } }
+@media (hover: none) { .mo-pagina .md-chips button:not(.activ):hover { border-color: #262626; color: #e8e8e8; } }
 /* pe tabletă / calculator toate butoanele se văd: puțin mai înguste și, dacă tot nu încap, trec pe rândul următor */
 @media (min-width: 768px) { .mo-pagina .md-chips { flex-wrap: wrap; overflow: visible; gap: 8px; } .mo-pagina .md-chips button { padding: 11px 15px; } }
-.md-subgrup { grid-column: 1 / -1; margin: 10px 0 -2px; font-family: 'Inter', 'Segoe UI', Arial, sans-serif; text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 500; color: #aa8453; }
+.md-subgrup { grid-column: 1 / -1; margin: 10px 0 -2px; font-family: 'Inter', 'Segoe UI', Arial, sans-serif; text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 500; color: #ffffff; }
 /* rând cu poza mică în stânga, nume, descriere, preț și „+” rotund în dreapta */
 .mo-pagina .md-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .mo-pagina .md-card { flex-direction: row; background: #262626; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 8px; }
@@ -260,7 +260,7 @@ body.pagina-produse, .mo-pagina.md-page, .mo-pagina .md-chips, .pagina-produse .
 }
 @media (min-width: 1200px) { .mo-pagina .md-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* cu mouse-ul: caseta se luminează când treci peste ea */
-@media (hover: hover) { .mo-pagina .md-card:hover { border-color: rgba(170,132,83,0.6); } }
+@media (hover: hover) { .mo-pagina .md-card:hover { border-color: rgba(255,255,255,0.6); } }
 
 /* ===== Varianta „roufys”: mărimi potrivite pentru Outfit și Inter ===== */
 .md-name, .md-line-name, .md-row-name, #md-detail-title { font-family: 'Outfit', 'Inter', sans-serif; font-weight: 500 !important; letter-spacing: -.01em; -webkit-text-stroke: 0 !important; }
@@ -297,14 +297,14 @@ html[lang="en"] .mo-pagina .md-eur { margin-left: 2px; }
 .md-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 /* ===== Butonul înapoi (← Meniuri / ← Băuturi): link simplu, fără chenar, ca să nu semene cu butoanele de categorii, și mai aproape de ele ===== */
 .md-back { border: 0; border-radius: 0; padding: 10px 12px 10px 0; margin-bottom: 0; font-size: 15px; line-height: 24px; color: #fff; }
-.md-back::first-letter { color: #aa8453; font-size: 18px; }
-.md-back:hover { color: #aa8453; }
+.md-back::first-letter { color: #ffffff; font-size: 18px; }
+.md-back:hover { color: #ffffff; }
 .md-title + .md-chips { margin-top: 0; padding-top: 6px; }
 .md-title + .meniu-casete { margin-top: 6px; }
 /* ===== Săgeata înapoi pe paginile cu produse: buton rotund fix în stânga jos, la aceeași înălțime cu „Comanda mea” din dreapta.
    Clasa .md-back-fix e pusă în js/meniu-categorie.js ===== */
-.md-back.md-back-fix { position: fixed; left: 14px; bottom: 16px; z-index: 90; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 1.5px solid #aa8453; border-radius: 50%; background: #151515; color: #d9b98a; box-shadow: 0 6px 20px rgba(0,0,0,.6); }
-.md-back.md-back-fix:hover, .md-back.md-back-fix:focus-visible { background: #aa8453; color: #fff; }
+.md-back.md-back-fix { position: fixed; left: 14px; bottom: 16px; z-index: 90; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 1.5px solid #ffffff; border-radius: 50%; background: #151515; color: #e8e8e8; box-shadow: 0 6px 20px rgba(0,0,0,.6); }
+.md-back.md-back-fix:hover, .md-back.md-back-fix:focus-visible { background: #ffffff; color: #151515; }
 @media (min-width: 768px) { .md-back.md-back-fix { left: 24px; bottom: 24px; } }
 /* Săgeata înapoi e ascunsă momentan. Ca să reapară, șterge rândul de mai jos. */
 .md-back.md-back-fix { display: none; }

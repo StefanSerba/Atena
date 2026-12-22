@@ -1,0 +1,44 @@
+/* ===== Varianta alb-negru, ca pe roufys.com: paginile de meniu pe fundal alb, header negru, negru în loc de roșu/auriu =====
+   .pagina-produse = Mâncare și cele două de Băuturi; .pagina-meniu = Meniu și Băuturi (alegerea meniului).
+   Restul paginilor (Acasă, Contact, termeni) rămân pe fundal negru, cu alb în loc de auriu (direct în style.css). */
+:root{--ac:#151515}
+body.pagina-produse,body.pagina-meniu,body.pagina-meniu #menu,.mo-pagina.md-page,.mo-pagina .md-chips{background-color:#fff!important}
+.pagina-produse .navbar,.pagina-meniu .navbar{background:#151515!important}
+.navbar .navbar-toggler-icon,.navbar .icon-bar,.navbar .navbar-nav .nav-link{color:#fff!important}
+.navbar .navbar-nav .nav-link.active,.navbar .navbar-nav .nav-link:hover{text-decoration:underline;text-underline-offset:6px}
+@media (max-width:991px){.navbar .navbar-collapse{background:#151515!important}}
+.mo-pagina .md-chips button:not(.activ){background:#f1f1f1!important;border-color:#f1f1f1!important;color:#151515!important}
+.mo-pagina .md-chips button.activ{background:var(--ac)!important;border-color:var(--ac)!important;color:#fff!important}
+.mo-pagina .md-group{color:#151515!important;font-weight:600!important;border-left-color:var(--ac)!important;background:linear-gradient(90deg,#e6e6e6,#f8f8f8 70%)!important}
+.mo-pagina .md-group .md-group-nota,.mo-pagina .md-subgrup{color:#555!important}
+.mo-pagina .md-foot{color:#666!important}
+.mo-pagina .md-card{background:#fff!important;border-color:#e3e3e3!important;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.mo-pagina .md-name{color:#151515!important;font-weight:600!important;letter-spacing:-.02em}
+.mo-pagina .md-meta b{color:#151515!important;font-weight:700}
+.mo-pagina .md-desc,.mo-pagina .md-meta,.mo-pagina .md-gramaj,.mo-pagina .md-eur{color:#666!important}
+.mo-pagina .md-eticheta{color:#333!important;background:#efefef!important}
+.mo-pagina .md-open img[src*="fara-poza"],#md-detail-img[src*="fara-poza"],.md-lcard-img[src*="fara-poza"]{mix-blend-mode:normal!important;filter:invert(1)}
+.mo-pagina .md-add,.md-bar{background:var(--ac)!important;color:#fff!important}
+.md-add button,.md-add .md-qty,.md-bar *{color:#fff!important}
+.md-bar .md-bar-nr{color:#151515!important}
+.md-sheet,.md-sheet-head,.md-list-foot{background:#fff!important}
+.md-sheet-head,.md-list-foot,.md-nutri td,.md-row{border-color:#e6e6e6!important}
+.md-list-foot{box-shadow:0 -6px 16px rgba(0,0,0,.08)!important}
+.md-sheet h3,.md-close,.md-nutri td:last-child,.md-row-name,.md-step button,.md-step span,.md-total,.md-lgrp,.md-lcard .md-lpret,#md-detail-meta .md-pret-lei{color:#151515!important}
+.md-sheet p,.md-nutri td,.md-label,.md-row-price,.md-row-cat,.md-row-inclus,.md-list-cnt,.md-lcard .md-leur,.md-total small,#md-detail-meta .md-pret-eur,#md-detail-meta .md-pret-gramaj,#md-detail .md-detail-tva{color:#555!important}
+.md-close,.md-step button{border-color:#bbb!important}
+.md-lgrp::after{background:#d5d5d5!important}
+.md-lcard{background:#f5f5f5!important}
+.md-tab{color:#333!important;border-color:#ccc!important}
+.md-tab.on,.md-cta:not(.ghost),.md-list-foot #md-clear{background:var(--ac)!important;border-color:var(--ac)!important;color:#fff!important}
+.md-cta.ghost{color:#151515!important;border-color:#bbb!important}
+.md-warn{color:#151515!important;background:#f1f1f1!important;border-left-color:var(--ac)!important}
+/* Meniu și Băuturi: butoanele de limbă și linkul „← Meniuri” pe fundal alb */
+.pagina-meniu #menu .butn-light a{color:#151515!important;border-color:#151515!important}
+.pagina-meniu #menu .butn-light a:hover{background:#151515!important;color:#fff!important}
+.pagina-meniu #menu .butn-light a:hover span{color:#fff!important}
+.pagina-meniu #menu .butn-light a span{color:inherit!important}
+.pagina-meniu .md-back,.pagina-meniu .md-back::first-letter{color:#151515!important}
+.pagina-meniu #menu .butn-light a:after{background:#151515!important}
+/* contur alb, ca „Comanda mea” să se vadă și peste footerul negru */
+.md-bar{box-shadow:0 0 0 1.5px #fff,0 6px 20px rgba(0,0,0,.35)!important}
