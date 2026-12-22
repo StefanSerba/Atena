@@ -306,3 +306,5 @@ html[lang="en"] .mo-pagina .md-eur { margin-left: 2px; }
 .md-back.md-back-fix { position: fixed; left: 14px; bottom: 16px; z-index: 90; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 1.5px solid #aa8453; border-radius: 50%; background: #151515; color: #d9b98a; box-shadow: 0 6px 20px rgba(0,0,0,.6); }
 .md-back.md-back-fix:hover, .md-back.md-back-fix:focus-visible { background: #aa8453; color: #fff; }
 @media (min-width: 768px) { .md-back.md-back-fix { left: 24px; bottom: 24px; } }
+/* Săgeata înapoi e ascunsă momentan. Ca să reapară, șterge rândul de mai jos. */
+.md-back.md-back-fix { display: none; }
