@@ -265,21 +265,21 @@ body.pagina-produse, .mo-pagina.md-page, .mo-pagina .md-chips, .pagina-produse .
 
 /* ===== Varianta „roufys”: mărimi potrivite pentru Outfit și Inter ===== */
 .md-name, .md-line-name, .md-row-name, #md-detail-title { font-family: 'Outfit', 'Inter', sans-serif; font-weight: 500 !important; letter-spacing: -.01em; -webkit-text-stroke: 0 !important; }
-.mo-pagina .md-name { font-size: 19.2px; line-height: 1.2; }   /* +20%: era 16px pe telefon și 18px pe ecrane mari */
+.mo-pagina .md-name { font-size: 18.24px; line-height: 1.2; }   /* 19.2px minus 5%; pe ecrane mari 20.52px */
 .md-title { font-size: 32px; }
 .md-group { font-size: 20px; }
-@media (min-width: 992px) { .mo-pagina .md-name { font-size: 21.6px; } .md-title { font-size: 38px; } .md-group { font-size: 24px; } }
+@media (min-width: 992px) { .mo-pagina .md-name { font-size: 20.52px; } .md-title { font-size: 38px; } .md-group { font-size: 24px; } }
 .mo-pagina .md-subgrup { font-family: 'Outfit', 'Inter', sans-serif; font-weight: 500; letter-spacing: -.01em; font-size: 16px; }
 .mo-pagina .md-desc, .mo-pagina .md-meta { font-size: 13px; }
-.mo-pagina .md-meta b { font-size: 16.8px; font-weight: 600; }   /* prețul în lei, +20%: era 14px */
+.mo-pagina .md-meta b { font-size: 15.96px; font-weight: 600; }   /* prețul în lei: 16.8px minus 5% */
 .mo-pagina .md-eticheta { font-size: 11px; }
 .mo-pagina .md-chips button { font-size: 14px; }
 .md-group .md-group-nota { font-weight: 500; font-size: 12px; }
-.mo-pagina .md-eur { font-size: 14.4px; margin-left: 4px; }   /* prețul în euro (paginile în engleză), +20%: era 12px */
+.mo-pagina .md-eur { font-size: 13.68px; margin-left: 4px; }   /* prețul în euro (paginile în engleză): 14.4px minus 5% */
 .md-back { font-size: 14px; }
-@media (max-width: 389px), (min-width: 768px) and (max-width: 991px) { .mo-pagina .md-desc { font-size: 12.5px; } .mo-pagina .md-meta { font-size: 12px; word-spacing: 0; } .mo-pagina .md-meta b { margin-left: 0; } .mo-pagina .md-gramaj { margin-right: 0; } .mo-pagina .md-eur { font-size: 13.2px; margin-left: 2px; } }
+@media (max-width: 389px), (min-width: 768px) and (max-width: 991px) { .mo-pagina .md-desc { font-size: 12.5px; } .mo-pagina .md-meta { font-size: 12px; word-spacing: 0; } .mo-pagina .md-meta b { margin-left: 0; } .mo-pagina .md-gramaj { margin-right: 0; } .mo-pagina .md-eur { font-size: 12.54px; margin-left: 2px; } }
 @media (max-width: 374px) { .mo-pagina .md-desc { font-size: 12px; } .mo-pagina .md-add.has-qty button { width: 36px; } }
-@media (max-width: 339px) { .mo-pagina .md-desc { font-size: 11.3px; } .mo-pagina .md-meta { font-size: 11px; } .mo-pagina .md-meta b { font-size: 16.8px; } .mo-pagina .md-eur { font-size: 12px; } .mo-pagina .md-add.has-qty button { width: 30px; } }
+@media (max-width: 339px) { .mo-pagina .md-desc { font-size: 11.3px; } .mo-pagina .md-meta { font-size: 11px; } .mo-pagina .md-meta b { font-size: 15.96px; } .mo-pagina .md-eur { font-size: 11.4px; } .mo-pagina .md-add.has-qty button { width: 30px; } }
 /* paginile în engleză au și prețul în euro pe rând: spații mai strânse, ca prețurile mărite să nu intre sub butonul + */
 html[lang="en"] .mo-pagina .md-meta { word-spacing: 0; }
 html[lang="en"] .mo-pagina .md-meta b, html[lang="en"] .mo-pagina .md-gramaj { margin-left: 0; margin-right: 0; }
