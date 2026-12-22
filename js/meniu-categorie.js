@@ -911,7 +911,49 @@
     }
     // dacă poza produsului nu există (încă), se pune imaginea de rezervă
     var FARA_POZA = 'img/menu/fara-poza.jpg';
+    // Produsele care nu au încă poză (22.12.2026): primesc direct logo-ul, fără să mai ceară de pe server poze care nu există
+    // (înainte se încercau câte 3 fișiere pentru fiecare). Când pui poza unui produs, șterge-i codul de aici, altfel rămâne logo-ul.
+    var PRODUSE_FARA_POZA = {};
+    [
+        // Cafea & Ceai
+        'espresso', 'espresso-lungo', 'espresso-doppio', 'espresso-macchiato', 'cappuccino', 'cafe-latte', 'hot-chocolate', 'tea',
+        // Coffee Delights
+        'coffee-mojito', 'caramel-punch', 'irish-coffee', 'french-delight', 'coffee-frappe',
+        // Soft Drinks
+        'evervess-tonic',
+        // Fresh & Lemonade
+        'fresh-orange', 'fresh-grapefruit', 'mango-lemonade', 'classic-lemonade', 'wild-lemonade', 'pineapple-lemonade', 'black-lemonade',
+        'spicy-lemonade', 'mint-basil-lemonade',
+        // Mocktails
+        'blueberry-mojito', 'hawaiian-ginger-cooler', 'sangrines', 'strawberry-coco-mojito', 'green-apple',
+        // Milkshakes
+        'snickers-milkshake', 'bounty-milkshake', 'strawberry-milkshake', 'oreo-milkshake',
+        // Bere
+        'carlsberg-draft-400', 'carlsberg-draft-250', 'bucur-draft-400', 'bucur-draft-250', 'tuborg-draft-400', 'tuborg-draft-250',
+        // Vin
+        'terra-romana-alb-pahar', 'scaia-bianco-pahar', 'terra-romana-roze-pahar', 'bacanta-roze-pahar', 'averesti-roze',
+        'terra-romana-rosu-pahar', 'primitivo-salento-pahar', 'la-marca-prosecco-pahar', 'la-marca-prosecco', 'martini-rose',
+        'moet-chandon-brut', 'laurent-perrier-brut',
+        // Cocktailuri
+        'bloody-mary', 'pink-rum', 'mojito', 'poker-face', 'guilty-pleasure', 'mai-tai', 'red-spritz', 'summer-spritz', 'gin-spritz',
+        'aperol-spritz', 'hugo', 'summer-gin', 'mango-gin', 'passion-gin', 'quince-tonic', 'british-choice', 'pink-grapefruit-tonic',
+        'colorado-bulldog', 'negroni', 'rusty-nail',
+        // Spirtoase
+        'jack-daniels', 'famous-grouse', 'jameson', 'gentleman-jack', 'johnnie-walker-black', 'chivas-regal-12', 'jim-beam',
+        'glenfiddich-12', 'jack-daniels-single-barrel', 'finlandia', 'grey-goose', 'bacardi-superior', 'bacardi-oakheart', 'beefeater',
+        'jose-cuervo-silver', 'jose-cuervo-gold', 'remy-martin-vsop', 'remy-martin-xo', 'hennessy', 'cointreau', 'amaretto-disaronno',
+        'chambord', 'limoncello', 'baileys', 'passoa', 'kahlua', 'martini-rosso', 'martini-bianco', 'campari', 'jagermeister', 'aperol',
+        'fernet-branca', 'limoncello-bitter',
+        // Supe & Salate
+        'daily-soup',
+        // Platouri
+        'combo-supreme',
+        // Kids (evenimente 10+ copii)
+        'kids-maxi-clasic', 'kids-maxi-cheese', 'kids-maxi-strips', 'kids-mini-clasic', 'kids-mini-cheese', 'kids-mini-strips'
+    ].forEach(function (id) { PRODUSE_FARA_POZA[id] = true; });
+    function puneLogo(img) { img.onerror = null; img.src = FARA_POZA; }
     function punePoza(img, p) {
+        if (PRODUSE_FARA_POZA.hasOwnProperty(p.id)) return puneLogo(img);
         img.onerror = function () { img.onerror = null; img.src = FARA_POZA; };
         img.src = poza(p);
     }
@@ -919,6 +961,7 @@
     // „refa-poze-mici.command”). Întâi .webp (cea mai mică), apoi .jpg (telefoane vechi), apoi poza mare, apoi logo-ul.
     // Când se înlocuiește o poză: se rulează din nou refa-poze-mici.command (și se trece în POZE_NOI, ca până acum).
     function punePozaMica(img, p) {
+        if (PRODUSE_FARA_POZA.hasOwnProperty(p.id)) return puneLogo(img);
         var mare = poza(p);
         if (mare.indexOf('img/menu/mancare/') !== 0 && mare.indexOf('img/menu/bauturi/') !== 0) return punePoza(img, p);
         var v = POZE_NOI.hasOwnProperty(p.id) ? '?v=' + POZE_NOI[p.id] : '';

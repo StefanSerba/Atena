@@ -26,6 +26,12 @@
 // Pe orice altă pagină (Acasă, Contact, Termeni…), adică unde nu există butonul „Comanda mea”, lista se golește.
 try { if (!document.getElementById('md-bar')) localStorage.removeItem('black-lista-mea'); } catch (e) {}
 
+// Owl Carousel și Waypoints se încarcă doar pe paginile de start (index.html, index-en.html), singurele care le folosesc.
+// Pe celelalte pagini, apelurile de mai jos către ele nu fac nimic (fără rândurile acestea, scriptul s-ar opri cu eroare).
+// Dacă pui un carusel sau efectul .animate-box pe altă pagină, adaugă acolo și js/owl.carousel.min.js / js/jquery.waypoints.min.js.
+if (!$.fn.owlCarousel) $.fn.owlCarousel = function () { return this; };
+if (!$.fn.waypoint) $.fn.waypoint = function () { return []; };
+
 $(function () {
     "use strict";
     var wind = $(window);
@@ -45,10 +51,13 @@ $(function () {
     });
 
     // Sections background image from data background
+    // (pe telefon se ia varianta mai mică din data-background-telefon, dacă există)
+    var eTelefon = window.matchMedia && window.matchMedia("(max-width: 480px)").matches;
     var pageSection = $(".bg-img, section");
     pageSection.each(function (indx) {
-        if ($(this).attr("data-background")) {
-            $(this).css("background-image", "url(" + $(this).data("background") + ")");
+        var fundal = (eTelefon && $(this).attr("data-background-telefon")) || $(this).attr("data-background");
+        if (fundal) {
+            $(this).css("background-image", "url(" + fundal + ")");
         }
     });
     
