@@ -196,3 +196,12 @@ Flaticon icon font: Flaticon
 .flaticon-home:before {
 	content: '\f157';
 }
+
+/* Doar iconițele folosite pe site (flaticon-call, flaticon-clock, flaticon-envelope, flaticon-location-pin). Fontul întreg, de mai sus, se descarcă numai dacă apare o iconiță nouă. */
+@font-face {
+	font-family: 'Flaticon';
+	src: url('../../fonts/Flaticon-folosite.woff2') format('woff2');
+	font-weight: normal;
+	font-style: normal;
+	unicode-range: U+F101, U+F103, U+F11F, U+F12E;
+}

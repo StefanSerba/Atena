@@ -10,7 +10,9 @@
     <meta name="robots" content="index, follow">
     <link rel="icon" href="img/brand/Black-By-doncafe-Logo.png" type="image/png" sizes="32x32">
     <link rel="stylesheet" href="css/fonts.css">
-    <link rel="stylesheet" href="css/plugins.css" />
+    <link rel="stylesheet" href="css/plugins/bootstrap.min.css">
+    <link rel="stylesheet" href="css/plugins/themify-icons.css">
+    <link rel="stylesheet" href="css/plugins/flaticon.css">
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/meniu-categorie.css?v=38" />
     <style>
@@ -57,7 +59,7 @@
             <div class="row justify-content-center meniu-casete">
                 <div class="col-md-6">
                     <div class="item">
-                        <div class="position-re o-hidden"> <a href="bauturi-fara-alcool.html"><img src="img/menu/categories/bauturi-fresh.jpg" width="740" height="504" style="width:100%;height:auto;aspect-ratio:3/2;object-fit:cover" fetchpriority="high" alt="Băuturi fără alcool"></a> </div>
+                        <div class="position-re o-hidden"> <a href="bauturi-fara-alcool.html"><picture><source type="image/avif" srcset="img/menu/categories/bauturi-fresh.avif"><img src="img/menu/categories/bauturi-fresh.jpg" width="740" height="504" style="width:100%;height:auto;aspect-ratio:3/2;object-fit:cover" fetchpriority="high" alt="Băuturi fără alcool"></picture></a> </div>
                         <div class="con" style="bottom: 0;">
                             <h5><a href="bauturi-fara-alcool.html">Băuturi fără alcool</a></h5>
                         </div>
@@ -66,7 +68,7 @@
                 </div>
                 <div class="col-md-6">
                     <div class="item">
-                        <div class="position-re o-hidden"> <a href="bauturi-alcoolice.html"><img src="img/menu/categories/bauturi-cocktailuri.jpg" width="740" height="504" style="width:100%;height:auto;aspect-ratio:3/2;object-fit:cover" loading="lazy" alt="Băuturi alcoolice"></a> </div>
+                        <div class="position-re o-hidden"> <a href="bauturi-alcoolice.html"><picture><source type="image/avif" srcset="img/menu/categories/drinks.avif"><img src="img/menu/categories/drinks.jpg" width="740" height="504" style="width:100%;height:auto;aspect-ratio:3/2;object-fit:cover" loading="lazy" alt="Băuturi alcoolice"></picture></a> </div>
                         <div class="con" style="bottom: 0;">
                             <h5><a href="bauturi-alcoolice.html">Băuturi alcoolice</a></h5>
                         </div>
@@ -153,9 +155,9 @@
             </div>
     </footer>
     <!-- jQuery -->
-    <script src="js/jquery-3.7.1.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/custom.js?v=5"></script>
+    <script src="js/jquery-3.7.1.min.js" defer></script>
+    <script src="js/bootstrap.min.js" defer></script>
+    <script src="js/custom.js?v=5" defer></script>
 
     <!-- „Comanda mea”: codul se încarcă doar dacă ai deja produse în listă, ca pagina să se deschidă repede la prima vizită (QR) -->
     <script>
@@ -175,7 +177,7 @@
                 l.rel = 'stylesheet'; l.href = "css/meniu-categorie.css?v=38"; l.onload = arata;
                 document.head.appendChild(l);
             }
-            ["js/meniu-categorie.js?v=64"].forEach(function (src) {
+            ["js/meniu-categorie.js?v=65"].forEach(function (src) {
                 var j = document.createElement('script');
                 j.src = src; j.async = false;   // în ordine
                 document.body.appendChild(j);

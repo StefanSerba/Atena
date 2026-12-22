@@ -10,7 +10,9 @@
     <meta name="robots" content="index, follow">
     <link rel="icon" href="img/brand/Black-By-doncafe-Logo.png" type="image/png" sizes="32x32">
     <link rel="stylesheet" href="css/fonts.css">
-    <link rel="stylesheet" href="css/plugins.css" />
+    <link rel="stylesheet" href="css/plugins/bootstrap.min.css">
+    <link rel="stylesheet" href="css/plugins/themify-icons.css">
+    <link rel="stylesheet" href="css/plugins/flaticon.css">
     <link rel="stylesheet" href="css/style.css" />
     <style>
         /* săgeata aurie din colțul casetelor „Meniu băuturi” / „Meniu mâncare”: arată că se poate apăsa */
@@ -57,13 +59,13 @@
             </div>
             <!-- Bannere promoții (se schimbă din js/promotii.js) -->
             <div id="promotii"></div>
-            <script src="js/promotii.js?v=3"></script>
+            <script src="js/promotii.js?v=4"></script>
             <script src="js/promotii-afisare.js?v=1"></script>
             <!-- Meniuri PDF (casete) -->
             <div class="row justify-content-center meniu-casete">
                 <div class="col-md-6">
                     <div class="item">
-                        <div class="position-re o-hidden"> <a href="bauturi.html"><img src="img/menu/categories/drinks.jpg" width="740" height="504" style="width:100%;height:auto;aspect-ratio:3/2;object-fit:cover" fetchpriority="high" alt="Meniu băuturi"></a> </div>
+                        <div class="position-re o-hidden"> <a href="bauturi.html"><picture><source type="image/avif" srcset="img/menu/categories/drinks.avif"><img src="img/menu/categories/drinks.jpg" width="740" height="504" style="width:100%;height:auto;aspect-ratio:3/2;object-fit:cover" fetchpriority="high" alt="Meniu băuturi"></picture></a> </div>
                         <div class="con" style="bottom: 0;">
                             <h5><a href="bauturi.html">Meniu băuturi</a></h5>
                         </div>
@@ -72,7 +74,7 @@
                 </div>
                 <div class="col-md-6">
                     <div class="item">
-                        <div class="position-re o-hidden"> <a href="mancare.html"><img src="img/menu/categories/mancare.jpg?v=20261219b" width="1200" height="800" style="width:100%;height:auto;aspect-ratio:3/2;object-fit:cover" loading="lazy" alt="Meniu mâncare"></a> </div>
+                        <div class="position-re o-hidden"> <a href="mancare.html"><picture><source type="image/avif" srcset="img/menu/categories/mancare.avif"><img src="img/menu/categories/mancare.jpg?v=20261219b" width="800" height="533" style="width:100%;height:auto;aspect-ratio:3/2;object-fit:cover" loading="lazy" alt="Meniu mâncare"></picture></a> </div>
                         <div class="con" style="bottom: 0;">
                             <h5><a href="mancare.html">Meniu mâncare</a></h5>
                         </div>
@@ -159,9 +161,9 @@
             </div>
     </footer>
     <!-- jQuery -->
-    <script src="js/jquery-3.7.1.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/custom.js?v=5"></script>
+    <script src="js/jquery-3.7.1.min.js" defer></script>
+    <script src="js/bootstrap.min.js" defer></script>
+    <script src="js/custom.js?v=5" defer></script>
 
     <!-- „Comanda mea”: codul se încarcă doar dacă ai deja produse în listă, ca pagina să se deschidă repede la prima vizită (QR) -->
     <script>
@@ -181,7 +183,7 @@
                 l.rel = 'stylesheet'; l.href = "css/meniu-categorie.css?v=38"; l.onload = arata;
                 document.head.appendChild(l);
             }
-            ["js/meniu-categorie.js?v=64"].forEach(function (src) {
+            ["js/meniu-categorie.js?v=65"].forEach(function (src) {
                 var j = document.createElement('script');
                 j.src = src; j.async = false;   // în ordine
                 document.body.appendChild(j);
@@ -190,6 +192,16 @@
         incarca();
         // revenit cu „înapoi” după ce ai adăugat produse: pagina vine din memoria browserului, verificăm din nou
         window.addEventListener('pageshow', function (e) { if (e.persisted) incarca(); });
+        // după ce pagina e gata, aduce din timp fișierele paginilor cu produse, ca Mâncare și Băuturi să se deschidă repede la apăsare
+        // (aceleași adrese ca în paginile respective, cu tot cu ?v=…; nu se face dacă telefonul e pe „economisire date”)
+        window.addEventListener('load', function () {
+            if (!/^https?:$/.test(location.protocol) || !window.fetch || (navigator.connection && navigator.connection.saveData)) return;
+            // aceeași variantă de poză pe care a ales-o telefonul pentru casetele de mai sus
+            var avif = /\.avif/.test((document.querySelector('.meniu-casete img') || {}).currentSrc || '');
+            setTimeout(function () {
+                ["css/meniu-categorie.css?v=38", "js/meniu-categorie.js?v=65", "img/menu/fara-poza.jpg", "img/menu/categories/bauturi-fresh." + (avif ? "avif" : "jpg")].forEach(function (u) { fetch(u).catch(function () {}); });
+            }, 300);
+        });
     })();
     </script>
 </body>

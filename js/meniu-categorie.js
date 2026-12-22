@@ -952,26 +952,68 @@
         'kids-maxi-clasic', 'kids-maxi-cheese', 'kids-maxi-strips', 'kids-mini-clasic', 'kids-mini-cheese', 'kids-mini-strips'
     ].forEach(function (id) { PRODUSE_FARA_POZA[id] = true; });
     function puneLogo(img) { img.onerror = null; img.src = FARA_POZA; }
+    // Pozele produselor (22.12.2026) au variante ușoare, făcute din poza mare .jpg cu „refa-poze-mici.command”:
+    //   – în listă: mini/<produs>.avif, apoi .webp și .jpg (telefoane mai vechi), apoi poza mare, apoi logo-ul (427×320)
+    //   – în fereastra produsului: <produs>.avif, apoi .jpg-ul mare, apoi logo-ul
+    // Când se înlocuiește o poză .jpg: se rulează din nou refa-poze-mici.command, altfel rămâne poza veche
+    // (și se trece în POZE_NOI, ca până acum).
+    var faraAvif = false;   // telefon vechi, care nu știe .avif: după prima încercare, restul pozelor cer direct varianta următoare
+    function incearcaPoze(img, rand) {
+        if (faraAvif) rand = rand.filter(function (u) { return u.indexOf('.avif') < 0; });
+        var i = 0;
+        img.onerror = function () {
+            if (rand[i].indexOf('.avif') > 0) faraAvif = true;
+            i++;
+            if (i >= rand.length - 1) img.onerror = null;
+            img.src = rand[i];
+        };
+        img.src = rand[0];
+    }
+    function arePozeUsoare(adresa) { return adresa.indexOf('img/menu/mancare/') === 0 || adresa.indexOf('img/menu/bauturi/') === 0; }
     function punePoza(img, p) {
         if (PRODUSE_FARA_POZA.hasOwnProperty(p.id)) return puneLogo(img);
-        img.onerror = function () { img.onerror = null; img.src = FARA_POZA; };
-        img.src = poza(p);
+        var mare = poza(p);
+        incearcaPoze(img, arePozeUsoare(mare) ? [mare.replace('.jpg', '.avif'), mare, FARA_POZA] : [mare, FARA_POZA]);
     }
-    // Poze mici pentru listă (22.12.2026): la mâncare și la băuturi, în folderul mini/ de lângă poza mare (427×320, făcute cu
-    // „refa-poze-mici.command”). Întâi .webp (cea mai mică), apoi .jpg (telefoane vechi), apoi poza mare, apoi logo-ul.
-    // Când se înlocuiește o poză: se rulează din nou refa-poze-mici.command (și se trece în POZE_NOI, ca până acum).
     function punePozaMica(img, p) {
         if (PRODUSE_FARA_POZA.hasOwnProperty(p.id)) return puneLogo(img);
         var mare = poza(p);
-        if (mare.indexOf('img/menu/mancare/') !== 0 && mare.indexOf('img/menu/bauturi/') !== 0) return punePoza(img, p);
+        if (!arePozeUsoare(mare)) return punePoza(img, p);
         var v = POZE_NOI.hasOwnProperty(p.id) ? '?v=' + POZE_NOI[p.id] : '';
         var baza = CATEGORII[p.cat].poze + 'mini/' + p.id;
-        var rand = [baza + '.webp' + v, baza + '.jpg' + v, mare, FARA_POZA], i = 0;
-        img.onerror = function () { i++; if (i >= rand.length - 1) img.onerror = null; img.src = rand[i]; };
-        img.src = rand[0];
+        incearcaPoze(img, [baza + '.avif' + v, baza + '.webp' + v, baza + '.jpg' + v, mare, FARA_POZA]);
+    }
+    // Fereastra produsului: pe loc se vede poza mică din listă (e deja în telefon), apoi, când a venit, poza mare.
+    // (înainte, până se încărca poza, rămânea pe ecran poza produsului deschis mai devreme)
+    var pozeLista = {};   // { id: imaginea din casetă }
+    var POZA_GOALA = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+    function punePozaDetaliu(img, p) {
+        var mica = pozeLista[p.id], mare = new Image();
+        img.onerror = null;
+        img.src = mica && mica.complete && mica.naturalWidth > 0 ? mica.currentSrc || mica.src : POZA_GOALA;
+        mare.onload = function () {
+            function arata() { if (produsDetaliu === p.id) img.src = mare.src; }   // doar dacă fereastra e tot la acest produs
+            if (mare.decode) mare.decode().then(arata, arata); else arata();
+        };
+        punePoza(mare, p);
     }
     // primele poze de sus se încarcă imediat și înaintea restului; celelalte doar când derulezi spre ele
     var pozePrioritare = 4;
+    // pe telefon, de la a 7-a casetă în jos, pozele așteaptă până s-au încărcat cele de sus (sau până derulezi), ca pe semnal slab primul ecran să se umple repede
+    var peTelefon = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;   // pe tabletă și calculator nu așteaptă nimic
+    var pozeImediate = peTelefon ? 6 : Infinity, pozeInAsteptare = [];
+    function pornestePozele() {
+        if (!pozeInAsteptare) return;
+        var coada = pozeInAsteptare;
+        pozeInAsteptare = null;
+        coada.forEach(function (pune) { pune(); });
+    }
+    if (document.readyState === 'complete') pornestePozele();
+    else {
+        window.addEventListener('load', pornestePozele);
+        window.addEventListener('scroll', pornestePozele, { passive: true });
+        setTimeout(pornestePozele, 3000);
+    }
 
     // ---- lista (comună, salvată pe telefon câteva ore) ----
     var lista = {};
@@ -1083,7 +1125,9 @@
         if (pozePrioritare > 0) { pozePrioritare--; img.loading = 'eager'; img.setAttribute('fetchpriority', 'high'); }
         else img.loading = 'lazy';
         img.width = 800; img.height = 600;
-        punePozaMica(img, p);
+        pozeLista[p.id] = img;
+        if (pozeImediate > 0 || !pozeInAsteptare) { pozeImediate--; punePozaMica(img, p); }
+        else pozeInAsteptare.push(function () { punePozaMica(img, p); });
         var body = el('div', 'md-body');
         body.appendChild(el('h2', 'md-name', p.nume));
         var meta = el('div', 'md-meta');
@@ -1459,7 +1503,7 @@
         } else {
             img.onload = null;
             img.style.display = '';
-            punePoza(img, p);
+            punePozaDetaliu(img, p);
         }
         img.alt = p.nume;
         var metaD = document.getElementById('md-detail-meta');

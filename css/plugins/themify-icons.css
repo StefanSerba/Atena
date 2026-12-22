@@ -1079,3 +1079,12 @@
 .ti-rss-alt:before {
 	content: "\e75f";
 }
+
+/* Doar iconițele folosite pe site (ti-angle-left, ti-angle-right, ti-instagram, ti-menu). Fontul întreg, de mai sus, se descarcă numai dacă apare o iconiță nouă. */
+@font-face {
+	font-family: 'themify';
+	src: url('../../fonts/themify-folosite.woff2') format('woff2');
+	font-weight: normal;
+	font-style: normal;
+	unicode-range: U+E61A, U+E645, U+E648, U+E649, U+E64A, U+E64B, U+E68E, U+E6B6, U+E73D;
+}
