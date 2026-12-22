@@ -24,7 +24,8 @@
     // În pagină, fiecare grupă își păstrează titlul mic (ex. „Vin” → Vinuri albe, Vinuri roze…).
     // Grupele se scriu mai jos în aceeași ordine.
     var SECTIUNI_BAUTURI = {
-        'Cafea & Ceai': ['Clasice', 'Coffee Delights'],
+        'Cafea & Ceai': ['Clasice'],
+        'Coffee Delights': ['Coffee Delights'],   // categorie separată din 22.12.2026 (înainte era subgrupă la Cafea & Ceai)
         'Soft Drinks':  ['Soft Drinks'],
         'Fresh & Lemonade': ['Fresh & Lemonade'],
         'Mocktails':    ['Mocktails'],
@@ -760,6 +761,7 @@
     // Butoanele de sus din fiecare pagină sunt tipurile din secțiunea respectivă (la Vin: albe, roze, roșii, spumante).
     var MENIURI_BAUTURI = {
         'bauturi-cafea':       { nume: 'Cafea & Ceai',          pagina: 'bauturi-cafea.html',       sectiuni: ['Cafea & Ceai'] },
+        'bauturi-coffee-delights': { nume: 'Coffee Delights',   pagina: 'bauturi-coffee-delights.html', sectiuni: ['Coffee Delights'] },   // poze: img/menu/bauturi/coffee-delights/
         'bauturi-racoritoare': { nume: 'Soft Drinks',           pagina: 'bauturi-soft-drinks.html', sectiuni: ['Soft Drinks'] },
         'bauturi-fresh':       { nume: 'Fresh & Lemonade',      pagina: 'bauturi-fresh.html',       sectiuni: ['Fresh & Lemonade'] },
         'bauturi-mocktails':   { nume: 'Mocktails',             pagina: 'bauturi-mocktails.html',   sectiuni: ['Mocktails'] },

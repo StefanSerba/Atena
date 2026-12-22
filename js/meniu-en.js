@@ -11,6 +11,7 @@ window.MENIU_EN = {
         'desert': 'Desserts',
         'burgeri': 'Burgers',
         'bauturi-cafea': 'Coffee & Tea',
+        'bauturi-coffee-delights': 'Coffee Delights',
         'bauturi-racoritoare': 'Soft Drinks',
         'bauturi-fresh': 'Fresh & Lemonade',
         'bauturi-mocktails': 'Mocktails',
