@@ -311,3 +311,9 @@ html[lang="en"] .mo-pagina .md-eur { margin-left: 2px; }
 /* Descrierile și prețul în euro puțin mai deschise, ca să se citească ușor și la lumină puternică (erau 0.72 și 0.55) */
 .mo-pagina .md-desc { color: rgba(255,255,255,0.86); }
 .mo-pagina .md-eur { color: rgba(255,255,255,0.72); }
+/* ===== Butoanele aurii mai discrete: „+” și categoria aleasă au fundal auriu stins și semnul/textul auriu, în loc de auriu plin.
+   „Comanda mea” rămâne aurie, ca să fie singurul buton care iese în evidență ===== */
+.mo-pagina .md-add { background: #40382d; color: #e3c79c; }
+.mo-pagina .md-add button, .mo-pagina .md-add .md-qty { color: #e3c79c; }
+.mo-pagina .md-chips button.activ { background: #40382d; border-color: #aa8453; color: #e3c79c; }
+.md-tab.on { background: #40382d; border-color: #aa8453; color: #e3c79c; }
