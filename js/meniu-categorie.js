@@ -913,12 +913,12 @@
         img.onerror = function () { img.onerror = null; img.src = FARA_POZA; };
         img.src = poza(p);
     }
-    // Poze mici pentru listă (22.12.2026): la mâncare, în folderul mini/ de lângă poza mare (427×320, făcute cu
+    // Poze mici pentru listă (22.12.2026): la mâncare și la băuturi, în folderul mini/ de lângă poza mare (427×320, făcute cu
     // „refa-poze-mici.command”). Întâi .webp (cea mai mică), apoi .jpg (telefoane vechi), apoi poza mare, apoi logo-ul.
     // Când se înlocuiește o poză: se rulează din nou refa-poze-mici.command (și se trece în POZE_NOI, ca până acum).
     function punePozaMica(img, p) {
         var mare = poza(p);
-        if (mare.indexOf('img/menu/mancare/') !== 0) return punePoza(img, p);
+        if (mare.indexOf('img/menu/mancare/') !== 0 && mare.indexOf('img/menu/bauturi/') !== 0) return punePoza(img, p);
         var v = POZE_NOI.hasOwnProperty(p.id) ? '?v=' + POZE_NOI[p.id] : '';
         var baza = CATEGORII[p.cat].poze + 'mini/' + p.id;
         var rand = [baza + '.webp' + v, baza + '.jpg' + v, mare, FARA_POZA], i = 0;

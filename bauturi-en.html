@@ -13,6 +13,14 @@
     <link rel="stylesheet" href="css/plugins.css" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/meniu-categorie.css?v=38" />
+    <style>
+        /* săgeata aurie din colțul casetelor „Băuturi fără alcool” / „Băuturi alcoolice” (la fel ca pe pagina Meniu): arată că se poate apăsa */
+        .meniu-sageata { position: absolute; right: 16px; bottom: 16px; z-index: 25;   /* peste banda întunecată cu titlul (z-index 20) */ width: 44px; height: 44px; border-radius: 50%; background: #aa8453; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,.6); pointer-events: none; transition: transform .3s; }
+        .item:hover .meniu-sageata { transform: translateX(4px); }
+        /* toată caseta se poate apăsa: banda cu titlul lasă apăsarea să treacă la poza de dedesubt (care e link) */
+        .meniu-casete .item .con { pointer-events: none; }
+        .meniu-casete .item .con a { pointer-events: auto; }
+    </style>
 </head>
 <body>
     <!-- Progress scroll totop -->
@@ -41,87 +49,28 @@
         </div>
     </nav>
     <!-- Restaurant Menu -->
-    <section id="menu" class="rooms1 section-padding bg-darkblack md-tiles" style="padding-top: 130px;">
+    <section id="menu" class="rooms1 section-padding bg-darkblack" style="padding-top: 130px;">
         <div class="container">
             <a class="md-back" href="restaurant-en.html">← Menus</a>
             <h1 class="md-title">Drinks</h1>
-            <!-- Meniurile de băuturi (casete ca pe pagina de meniuri). Poza: img/menu/categories/bauturi-<cod>.jpg -->
-            <!-- Băuturile, în două grupe: fără alcool / cu alcool -->
-            <h2 class="md-group">Alcohol-free</h2>
-            <div class="row justify-content-center">
-                <div class="col-md-3">
+            <!-- Două casete (22.12.2026), ca pe pagina Meniu: fiecare duce la o pagină cu toate băuturile ei, una sub alta -->
+            <div class="row justify-content-center meniu-casete">
+                <div class="col-md-6">
                     <div class="item">
-                        <div class="position-re o-hidden"> <a href="bauturi-cafea-en.html"><img src="img/menu/categories/bauturi-cafea.jpg" width="740" height="504" fetchpriority="high" alt="Coffee & Tea"></a> </div>
+                        <div class="position-re o-hidden"> <a href="bauturi-fara-alcool-en.html"><img src="img/menu/categories/bauturi-fresh.jpg" width="740" height="504" style="width:100%;height:auto;aspect-ratio:3/2;object-fit:cover" fetchpriority="high" alt="Non-alcoholic drinks"></a> </div>
                         <div class="con" style="bottom: 0;">
-                            <h5><a href="bauturi-cafea-en.html">Coffee & Tea</a></h5>
+                            <h5><a href="bauturi-fara-alcool-en.html">Non-alcoholic drinks</a></h5>
                         </div>
+                        <span class="meniu-sageata" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
                     </div>
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-6">
                     <div class="item">
-                        <div class="position-re o-hidden"> <a href="bauturi-soft-drinks-en.html"><img src="img/menu/categories/bauturi-racoritoare.jpg" width="740" height="504" alt="Soft Drinks"></a> </div>
+                        <div class="position-re o-hidden"> <a href="bauturi-alcoolice-en.html"><img src="img/menu/categories/bauturi-cocktailuri.jpg" width="740" height="504" style="width:100%;height:auto;aspect-ratio:3/2;object-fit:cover" loading="lazy" alt="Alcoholic drinks"></a> </div>
                         <div class="con" style="bottom: 0;">
-                            <h5><a href="bauturi-soft-drinks-en.html">Soft Drinks</a></h5>
+                            <h5><a href="bauturi-alcoolice-en.html">Alcoholic drinks</a></h5>
                         </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="bauturi-fresh-en.html"><img src="img/menu/categories/bauturi-fresh.jpg" width="740" height="504" alt="Fresh & Lemonade"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="bauturi-fresh-en.html">Fresh & Lemonade</a></h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="bauturi-mocktails-en.html"><img src="img/menu/categories/bauturi-mocktails.jpg" width="740" height="504" alt="Mocktails"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="bauturi-mocktails-en.html">Mocktails</a></h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="bauturi-milkshake-en.html"><img src="img/menu/categories/bauturi-milkshake.jpg" width="740" height="504" alt="Milkshakes"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="bauturi-milkshake-en.html">Milkshakes</a></h5>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <h2 class="md-group">With alcohol</h2>
-            <div class="row justify-content-center">
-                <div class="col-md-3">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="bauturi-bere-en.html"><img src="img/menu/categories/bauturi-bere.jpg" width="740" height="504" loading="lazy" alt="Beer"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="bauturi-bere-en.html">Beer</a></h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="bauturi-vin-en.html"><img src="img/menu/categories/bauturi-vin.jpg" width="740" height="504" loading="lazy" alt="Wine"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="bauturi-vin-en.html">Wine</a></h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="bauturi-cocktailuri-en.html"><img src="img/menu/categories/bauturi-cocktailuri.jpg" width="740" height="504" loading="lazy" alt="Cocktails"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="bauturi-cocktailuri-en.html">Cocktails</a></h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="item">
-                        <div class="position-re o-hidden"> <a href="bauturi-spirtoase-en.html"><img src="img/menu/categories/bauturi-spirtoase.jpg" width="740" height="504" loading="lazy" alt="Spirits"></a> </div>
-                        <div class="con" style="bottom: 0;">
-                            <h5><a href="bauturi-spirtoase-en.html">Spirits</a></h5>
-                        </div>
+                        <span class="meniu-sageata" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
                     </div>
                 </div>
             </div>
@@ -229,7 +178,7 @@
                 l.rel = 'stylesheet'; l.href = "css/meniu-categorie.css?v=38"; l.onload = arata;
                 document.head.appendChild(l);
             }
-            ["js/meniu-en.js?v=13", "js/meniu-categorie.js?v=61"].forEach(function (src) {
+            ["js/meniu-en.js?v=13", "js/meniu-categorie.js?v=62"].forEach(function (src) {
                 var j = document.createElement('script');
                 j.src = src; j.async = false;   // în ordine
                 document.body.appendChild(j);
