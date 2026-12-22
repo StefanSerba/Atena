@@ -221,16 +221,16 @@ body.md-has-list .md-page { padding-bottom: 110px; }
 .md-group .md-group-nota { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 13px; line-height: 1.3; letter-spacing: 0; color: #d9b98a; white-space: nowrap; }
 /* Bara cu categorii de sus (varianta Y, 22.12.2026): butoane mari, pline, cu scris auriu, ușor de apăsat cu degetul */
 .mo-pagina .md-chips { padding-top: 12px; padding-bottom: 12px; gap: 10px; }
-.mo-pagina .md-chips button { padding: 12px 18px; font-size: 16px; background: #262626; border-color: #262626; color: #d9b98a; border-radius: 26px; }
+.mo-pagina .md-chips button { padding: 12px 18px; font-size: 16px; background: #2f2f2f; border-color: #2f2f2f; color: #d9b98a; border-radius: 26px; }
 .mo-pagina .md-chips button.activ { background: #aa8453; border-color: #aa8453; color: #fff; }
 /* pe telefon butonul apăsat nu rămâne colorat după ce se aprinde altă categorie */
-@media (hover: none) { .mo-pagina .md-chips button:not(.activ):hover { border-color: #262626; color: #d9b98a; } }
+@media (hover: none) { .mo-pagina .md-chips button:not(.activ):hover { border-color: #2f2f2f; color: #d9b98a; } }
 /* pe tabletă / calculator toate butoanele se văd: puțin mai înguste și, dacă tot nu încap, trec pe rândul următor */
 @media (min-width: 768px) { .mo-pagina .md-chips { flex-wrap: wrap; overflow: visible; gap: 8px; } .mo-pagina .md-chips button { padding: 11px 15px; } }
 .md-subgrup { grid-column: 1 / -1; margin: 10px 0 -2px; font-family: 'Inter', 'Segoe UI', Arial, sans-serif; text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 500; color: #aa8453; }
 /* rând cu poza mică în stânga, nume, descriere, preț și „+” rotund în dreapta */
 .mo-pagina .md-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-.mo-pagina .md-card { flex-direction: row; background: #262626; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 8px; }
+.mo-pagina .md-card { flex-direction: row; background: #2f2f2f; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 8px; }
 .mo-pagina .md-open { flex-direction: row; align-items: center; gap: 14px; }
 .mo-pagina .md-open img { flex: 0 0 104px; width: 104px; height: 104px; aspect-ratio: 1 / 1; border-radius: 10px; }
 .mo-pagina .md-open img[src*="fara-poza"] { mix-blend-mode: lighten; }   /* logo-ul nu mai are pătrat negru în jur */
@@ -252,8 +252,8 @@ body.md-has-list .md-page { padding-bottom: 110px; }
 @media (max-width: 339px) { .mo-pagina .md-open img { flex-basis: 72px; width: 72px; height: 72px; } .mo-pagina .md-body { min-height: 88px; } .mo-pagina .md-desc { font-size: 12.5px; } .mo-pagina .md-meta { font-size: 13px; } .mo-pagina .md-meta b { font-size: 16px; } .mo-pagina .md-eur { margin-left: 3px; font-size: 12px; } .mo-pagina .md-add.has-qty button { width: 32px; } }
 /* tabletă în picioare: casetele de pe 2 coloane sunt mai înguste */
 @media (min-width: 768px) and (max-width: 991px) { .mo-pagina .md-open { gap: 11px; } .mo-pagina .md-open img { flex-basis: 96px; width: 96px; height: 96px; } .mo-pagina .md-desc { font-size: 13.5px; } }
-/* fundalul paginilor cu produse (body are clasa pagina-produse): mai închis decât casetele, ca ele să iasă în evidență */
-body.pagina-produse, .mo-pagina.md-page, .mo-pagina .md-chips, .pagina-produse .nav-scroll { background-color: #151515; }
+/* fundalul paginilor cu produse (body are clasa pagina-produse) și al paginii Băuturi: griul de pe pagina Contact */
+body.pagina-produse, .mo-pagina.md-page, .mo-pagina .md-chips, .pagina-produse .nav-scroll, #menu.bg-darkblack:has(> .container > .md-back) { background-color: #222; }
 /* tabletă / calculator: casetele pe 2 coloane, pe ecrane mari pe 3 (ca pe roufys.com) */
 @media (min-width: 768px) {
     .mo-pagina .md-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
