@@ -55,7 +55,24 @@
         });
         return produse;
     }
-    // Descrierea scurtă de pe casetă (UN singur rând, cel mult ~33 de litere), după codul produsului.
+    // Descrierea de pe casetă: cel mult DOUĂ rânduri. Apare descrierea întreagă a produsului; dacă nu încape,
+    // se oprește după un ingredient întreg, cu „…” (lista completă e în fereastra produsului).
+    // „Vegetarian”, „Vegan”, „Picant” trec la final, ca să înceapă cu ce e în farfurie.
+    var DOUA_RANDURI = 60;   // câte litere încap sigur pe două rânduri
+    function descriereCaseta(p) {
+        var parti = (p.descriere || '').split(' · '), semne = [];
+        while (parti.length > 1 && /^(vegetarian|vegan|picant|spicy)$/i.test(parti[0].trim())) semne.push(parti.shift().trim().toLowerCase());
+        var text = parti.join(' · '), coada = semne.length ? ' · ' + semne.join(' · ') : '';
+        if (!text) return SCURT[p.id] || '';
+        text = text.charAt(0).toUpperCase() + text.slice(1);
+        if ((text + coada).length <= DOUA_RANDURI) return text + coada;
+        var bucati = text.split(', '), rez = bucati.shift();
+        while (bucati.length && (rez + ', ' + bucati[0] + '…' + coada).length <= DOUA_RANDURI) rez += ', ' + bucati.shift();
+        // prea lung din primul ingredient sau rămâne prea puțin: descrierea scurtă, scrisă de mână
+        if (SCURT[p.id] && ((rez + '…' + coada).length > DOUA_RANDURI || rez.length < 34)) return SCURT[p.id];
+        return rez + (bucati.length ? '…' : '') + coada;
+    }
+    // Descrierea scurtă, de rezervă (UN singur rând, cel mult ~33 de litere), după codul produsului.
     // Ingredientele complete rămân în fereastra produsului. Produs fără rând aici → pe casetă apare descrierea lui întreagă, tăiată cu „…”.
     // Textele în engleză: „scurt” din js/meniu-en.js.
     var SCURT = {
@@ -1306,7 +1323,7 @@
             et.appendChild(document.createTextNode(textEticheta));
             body.appendChild(et);
         }
-        body.appendChild(el('p', 'md-desc', SCURT[p.id] || p.descriere));
+        body.appendChild(el('p', 'md-desc', descriereCaseta(p)));
         open.appendChild(img);
         open.appendChild(body);
         open.addEventListener('click', function () { deschideDetalii(p.id); });
