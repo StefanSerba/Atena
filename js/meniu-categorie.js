@@ -55,6 +55,159 @@
         });
         return produse;
     }
+    // Descrierea scurtă de pe casetă (UN singur rând, cel mult ~33 de litere), după codul produsului.
+    // Ingredientele complete rămân în fereastra produsului. Produs fără rând aici → pe casetă apare descrierea lui întreagă, tăiată cu „…”.
+    // Textele în engleză: „scurt” din js/meniu-en.js.
+    var SCURT = {
+        'hash-brown-benedict': 'Ouă poșate pe cartofi, sos olandez',
+        'eggs-florentine': 'Ouă, spanac, parmezan, smântână',
+        'london-morning': 'Ouă ochiuri, bacon, cartofi, toast',
+        'western-omelet': 'Omletă cu șuncă, cheddar, ardei',
+        'shakshouka': 'Ouă, roșii, ardei, condimente',
+        'apple-tart': 'Mere, migdale, înghețată vanilie',
+        'chocolate-souffle': 'Ciocolată neagră și înghețată',
+        'turkish-knafeh': 'Fidea, brânză, fistic, înghețată',
+        'ice-cream': 'Vanilie, rom cu stafide, ciocolată',
+        'mango-tiramisu': 'Mascarpone, mango, pișcoturi',
+        'mille-feuille': 'Foietaj, lapte condensat, caramel',
+        'smash-black-burger': 'Black Angus, cheddar, aioli BBQ',
+        'the-black': 'Vită, bacon crocant, cheddar',
+        'dallas-cowboy': 'Vită, cheddar, salsa, BBQ, chili',
+        'double-black': 'Dublă vită, dublu cheddar',
+        'the-cheese-burger': 'Vită, cheddar, roșii, castraveți',
+        'the-spicy': 'Vită, cheddar, chili iute · picant',
+        'the-truffle-burger': 'Vită, trufe, ciuperci, brânză',
+        'st-tropez': 'Vită, camembert, gem de ceapă',
+        'the-italian': 'Vită, mozzarella, parmezan, rucola',
+        'chicken': 'Pui, salată de varză, sos cocktail',
+        'japanese': 'Vită, teriyaki, wasabi · picant',
+        'the-clasic': 'Vită, roșii, castraveți, maioneză',
+        'hot-chocolate': 'Neagră, cu lapte sau albă',
+        'tea': 'Chai, Jasmin, Berry, Mint, Orange',
+        'coffee-mojito': 'Espresso, miere, mentă, lapte',
+        'caramel-punch': 'Espresso, Nutella, caramel sărat',
+        'irish-coffee': 'Whiskey, cafea, zahăr brun, frișcă',
+        'french-delight': 'Cointreau, espresso, ciocolată',
+        'coffee-frappe': 'Espresso, înghețată, lapte, frișcă',
+        'mango-lemonade': 'Lămâie, piure de mango, miere',
+        'classic-lemonade': 'Lămâie, miere, apă',
+        'snickers-milkshake': 'Snickers, lapte, frișcă, vanilie',
+        'strawberry-milkshake': 'Piure de căpșuni, lapte, frișcă',
+        'wild-lemonade': 'Lămâie, fructe de pădure, miere',
+        'pineapple-lemonade': 'Lămâie, piure de ananas, miere',
+        'black-lemonade': 'Lămâie, miere, cărbune activ',
+        'spicy-lemonade': 'Lămâie, ghimbir, scorțișoară',
+        'mint-basil-lemonade': 'Lămâie, mentă, busuioc, miere',
+        'blueberry-mojito': 'Afine, mentă, lime, apă minerală',
+        'hawaiian-ginger-cooler': 'Mango, mentă, lămâie',
+        'strawberry-coco-mojito': 'Căpșuni, lime, mentă, cocos',
+        'green-apple': 'Mere, lime, Blue Curaçao',
+        'terra-romana-alb': 'Sauvignon / Fetească Albă · 13%',
+        'davino-iacob-alb': 'Sauvignon / Fetească Albă · 12,7%',
+        'scaia-bianco': 'Garganega / Chardonnay · 12,5%',
+        'ana-jidvei': 'Sauvignon Blanc · 12,5%',
+        'terra-romana-alb-pahar': 'Sauvignon / Fetească Albă · 13,5%',
+        'scaia-bianco-pahar': 'Garganega / Chardonnay · 12,5%',
+        'terra-romana-roze': 'Fetească Neagră / Merlot · 13,5%',
+        'bacanta-roze': 'Fetească Neagră · 12,5%',
+        'misterium-jidvei': 'Pinot, Cabernet, Syrah · 12,5%',
+        'averesti-roze': 'Busuioacă de Averești · 13%',
+        'terra-romana-roze-pahar': 'Fetească Neagră / Merlot · 13%',
+        'bacanta-roze-pahar': 'Fetească Neagră · 12,5%',
+        'terra-romana-rosu': 'Cabernet Sauvignon · 14%',
+        'davino-iacob-rosu': 'Cabernet / Fetească Neagră · 14%',
+        'terra-romana-rosu-pahar': 'Cabernet Sauvignon · 14%',
+        'la-marca-prosecco': 'Glera · 11%',
+        'la-marca-prosecco-pahar': 'Glera · 11%',
+        'bloody-mary': 'Vodka, suc de roșii, Tabasco · 9%',
+        'pink-rum': 'Rom alb, merișoare, sifon · 9%',
+        'mojito': 'Rom alb, lime, mentă, sifon · 9%',
+        'poker-face': 'Tequila, Cointreau, ananas · 9%',
+        'guilty-pleasure': 'Aperol, vodka, Passoã, măr · 9%',
+        'mai-tai': 'Rom alb și negru, Amaretto · 9%',
+        'colorado-bulldog': 'Vodka, cafea, lapte, Pepsi · 12%',
+        'negroni': 'Gin, vermut dulce, Campari · 12%',
+        'rusty-nail': 'Scotch, Drambuie · 12%',
+        'red-spritz': 'Martini, zmeură, prosecco · 13%',
+        'summer-spritz': 'Limoncello, mentă, prosecco · 13%',
+        'gin-spritz': 'Gin, lavandă, prosecco · 13%',
+        'aperol-spritz': 'Aperol, portocală, prosecco · 13%',
+        'hugo': 'Soc, mentă, prosecco · 13%',
+        'summer-gin': 'Gin, soc, lămâie, mentă · 12%',
+        'mango-gin': 'Gin, mango, piper roșu · 12%',
+        'passion-gin': 'Gin, maracuja, ginger beer · 12%',
+        'quince-tonic': 'Gin de gutui, portocală · 12%',
+        'british-choice': 'Gin cu rubarbă și ghimbir · 12%',
+        'pink-grapefruit-tonic': 'Gin de grapefruit, rozmarin · 12%',
+        'somersby': 'Măr, pară, fructe de pădure · 4,5%',
+        'platou-antreu': 'Aripi, calamar, halloumi · picant',
+        'platou-burgeri': '4 burgeri, cartofi, sos · picant',
+        'platou-fel-principal': 'Porc, pui, șnițel de vită, cartofi',
+        'combo-supreme': 'Burgeri, aripi, băuturi · picant',
+        'kids-maxi-clasic': 'Black Angus, roșii, cartofi',
+        'kids-maxi-cheese': 'Black Angus, cheddar, cartofi',
+        'kids-maxi-strips': 'Pui crocant, ketchup',
+        'kids-mini-clasic': 'Burger de vită, cartofi prăjiți',
+        'kids-mini-cheese': 'Black Angus, cheddar, cartofi',
+        'kids-mini-strips': 'Pui crocant, ketchup, cartofi',
+        'crunch-batata-chips': 'Cartofi dulci, sos sweet chilli',
+        'crispy-cauliflower': 'Conopidă picantă · vegetarian',
+        'edamame': 'Edamame, lămâie, sare · vegan',
+        'chicken-wings-6': 'Aripi picante, teriyaki, chilli',
+        'chicken-wings-10': 'Aripi picante, teriyaki, chilli',
+        'el-chapo-tacos': 'Porc gătit lent, salsa, cheddar',
+        'spring-rolls': 'Pui, creveți, sos dulce-acrișor',
+        'crunchy-calamari': 'Calamar crocant, sweet chilli',
+        'halloumi-skewers': 'Frigărui de halloumi cu legume',
+        'mediterranean-eggplant': 'Vânătă coaptă, tahina · vegetarian',
+        'feta-saganaki': 'Feta în crustă de susan, miere',
+        'falafel-hummus': 'Falafel, hummus, chips · vegetarian',
+        'meat-hummus': 'Hummus cu vită și semințe de pin',
+        'quinoa-salad': 'Quinoa, rodie, nuci · vegan',
+        'caesar-chicken-salad': 'Pui, parmezan, crutoane, anșoa',
+        'roast-beef-salad': 'Vită, salată, muștar cu miere',
+        'mexican-taco-salad': 'Pui, avocado, tortilla · picant',
+        'halloumi-salad': 'Halloumi, feta, legume, măsline',
+        'crispy-calamari-salad': 'Calamar, salată, dressing picant',
+        'black-caesar-bacon': 'Bacon, iceberg, parmezan, anșoa',
+        'black-tiger-pasta': 'Creveți, smântână, sparanghel',
+        'mac-cheese': 'Cheddar, bacon afumat, parmezan',
+        'rigatoni-arrabbiata': 'Roșii, parmezan, pesto · picant',
+        'creamy-chicken-rigatoni': 'Pui, smântână, spanac · picant',
+        'daily-soup': 'Supa zilei, proaspăt pregătită',
+        'pad-thai': 'Tăiței de orez, pui, ou, alune',
+        'butter-chicken': 'Pui, sos cremos de curry, orez',
+        'saigon-spicy-beef': 'Vită, orez, praz, soia · picant',
+        'tokyo-beef-noodles': 'Vită, spaghete, ciuperci, teriyaki',
+        'tandoori-chicken': 'Frigărui de pui, orez · picant',
+        'cote-de-boeuf-schnitzel': 'Șnițel de vită în pesmet panko',
+        'chicken-schnitzel': 'Piept de pui, crustă de parmezan',
+        'chicken-shawarma': 'Pui, lipie, rucola, ardei iute',
+        'greek-souvlaki': 'Pui, lipie, iaurt grecesc, cartofi',
+        'crispy-chicken-buns': 'Chiflă, pui crocant, sos chilli',
+        'jerusalem-mixt': 'Pui și ficat de pui, pita, tahina',
+        'entrecote': 'Antricot cu os, unt, sare de mare',
+        'beef-buns': 'Chiflă, vită, salată, sos chilli',
+        'asian-chicken-pullet': 'Pulpă de pui teriyaki, sos chilli',
+        'tomahawk-porc': 'La grill, cu cartofi la cuptor',
+        'quesadilla': 'Pui, fasole, guacamole · picant',
+        'muschi-vita-piper-verde': 'Cu sparanghel și cartofi Pont Neuf',
+        'piept-pui-lamaie': 'Piept de pui, sos de lămâie',
+        'mediterranean-dorada': 'Doradă, cartofi, sparanghel, roșii',
+        'fish-chips': 'Doradă crocantă, cartofi wedges',
+        'salmon-teriyaki': 'Somon, paste de orez, teriyaki',
+        'somon-grill': 'File de somon la grătar, lămâie',
+        'fritto-misto': 'Calamar, creveți, doradă · picant',
+        'green-salad': 'Salate verzi, roșii cherry · vegan',
+        'baked-potatoes': 'La cuptor, usturoi și rozmarin',
+        'spicy-home-fries': 'Cartofi, maioneză, chili · picant',
+        'asian-pickles': 'Legume murate · vegetarian',
+        'cartofi-prajiti': 'Cartofi, sare · vegetarian',
+        'wok-vegetables': 'Broccoli, ardei, susan · vegetarian',
+        'teriyaki-home-fries': 'Cartofi, sos teriyaki · vegetarian',
+        'dutch-fries-cheddar': 'Cartofi, sos cheddar, ceapă verde',
+        'dutch-fries-garlic-parmezan': 'Cartofi, unt, usturoi, parmezan'
+    };
     // Mâncare: fiecare produs primește grupa (euro se calculează singur din lei, cu LEU_IN_EUR).
     function cuGrup(grup, lista) {
         lista.forEach(function (p) {
@@ -835,7 +988,7 @@
         oraMicDejun: 'până la ora 12:00'
     };
     // pe paginile în engleză, textele produselor se înlocuiesc cu cele din js/meniu-en.js (prețurile rămân aceleași)
-    if (EN && window.MENIU_EN) traduce(window.MENIU_EN);
+    if (EN && window.MENIU_EN) { traduce(window.MENIU_EN); SCURT = window.MENIU_EN.scurt || {}; }
 
     function traduce(M) {
         Object.keys(CATEGORII).forEach(function (k) {
@@ -1131,7 +1284,8 @@
         var body = el('div', 'md-body');
         body.appendChild(el('h2', 'md-name', p.nume));
         var meta = el('div', 'md-meta');
-        meta.appendChild(document.createTextNode(p.gramaj + ' · '));
+        meta.appendChild(el('span', 'md-gramaj', p.gramaj));
+        meta.appendChild(document.createTextNode(' · '));
         meta.appendChild(el('b', null, lei(p.lei)));
         meta.appendChild(el('div', 'md-eur', eur(p.eur)));
         body.appendChild(meta);
@@ -1142,7 +1296,7 @@
             et.appendChild(document.createTextNode(textEticheta));
             body.appendChild(et);
         }
-        body.appendChild(el('p', 'md-desc', p.descriere));
+        body.appendChild(el('p', 'md-desc', SCURT[p.id] || p.descriere));
         open.appendChild(img);
         open.appendChild(body);
         open.addEventListener('click', function () { deschideDetalii(p.id); });
@@ -1656,6 +1810,7 @@
             var n = lista[p.id] || 0, c = controale[p.id];
             c.qty.textContent = String(n);
             c.add.classList.toggle('has-qty', n > 0);
+            c.add.parentNode.classList.toggle('in-lista', n > 0);
         });
         var t = totaluri();
         var areLista = t.buc > 0;
