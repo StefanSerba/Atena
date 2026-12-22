@@ -310,5 +310,3 @@ html[lang="en"] .mo-pagina .md-eur { margin-left: 2px; }
 .mo-pagina .md-bara .md-chips { position: relative; top: auto; flex: 1; min-width: 0; margin: 0; padding: 10px 12px 10px 14px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px); mask-image: linear-gradient(90deg, transparent 0, #000 14px); }
 @media (min-width: 375px) and (max-width: 767px) { .mo-pagina .md-bara { margin-left: -20px; margin-right: -20px; padding-left: 20px; } }
 @media (min-width: 768px) { .mo-pagina .md-bara { margin: 0 0 28px; padding-left: 0; } }
-/* ===== Titlurile categoriilor (Mic dejun, Antreuri…): fără fundal, titlu mai mare și o linie aurie care se stinge spre dreapta ===== */
-.mo-pagina .md-group { padding: 8px 0 12px; border: 0; border-radius: 0; background: linear-gradient(90deg, #d9b98a, #aa8453 35%, rgba(170,132,83,0)) left bottom / 100% 2px no-repeat; font-size: 26px; }
