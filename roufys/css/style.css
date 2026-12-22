@@ -83,8 +83,8 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.025em;;
-    font-weight: 900;
+    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em;;
+    font-weight: 500;
     line-height: 1.25em;
     margin: 0 0 20px 0;
     color: #fff;
@@ -190,7 +190,7 @@ input[type="checkbox"] {
     display: inline;
 }
 input[type="submit"] {
-    font-weight: 900;
+    font-weight: 500;
     font-family: 'Outfit', 'Inter', sans-serif;;
     text-transform: none;
     background: #aa8453;
@@ -199,7 +199,7 @@ input[type="submit"] {
     margin: 0;
     position: relative;
     font-size: 15px;
-    letter-spacing: -.025em;
+    letter-spacing: -.01em;
 }
 .alert-success {
     background: transparent;
@@ -352,7 +352,7 @@ blockquote cite:before {
     font-weight: 600;
 }
 .count {
-    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.025em; font-weight: 900;;
+    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em; font-weight: 500;;
 }
 .valign {
     display: -webkit-box;
@@ -810,8 +810,8 @@ color: #aa8453;
 }
 .section-title {
     font-size: 46px;
-    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.025em;
-    font-weight: 900;
+    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em;
+    font-weight: 500;
     color: #fff;
     position: relative;
     margin-bottom: 20px;
@@ -908,14 +908,14 @@ color: #aa8453;
 .nav-scroll .logo-wrapper .logo h2 {
     font-family: 'Outfit', 'Inter', sans-serif;
     font-size: 27px;
-    font-weight: 900;
+    font-weight: 500;
     display: block;
     width: 100%;
     position: relative;
     color: #aa8453;
     margin-bottom: 0;
     padding: 20px 0;
-    letter-spacing: -.025em;
+    letter-spacing: -.01em;
     text-align: center;
 }
 .nav-scroll .logo-wrapper .logo span {
@@ -938,14 +938,14 @@ color: #aa8453;
 .logo-wrapper .logo h2 {
     font-family: 'Outfit', 'Inter', sans-serif;
     font-size: 27px;
-    font-weight: 900;
+    font-weight: 500;
     display: block;
     width: 100%;
     position: relative;
     color: #aa8453;
     margin-bottom: 0;
     padding: 20px 0;
-    letter-spacing: -.025em;
+    letter-spacing: -.01em;
     text-align: center;
 }
 .logo-wrapper .logo h2 a i {
@@ -1224,8 +1224,8 @@ color: #aa8453;
     -webkit-animation-delay: .6s;
     animation-delay: .6s;
     color: #fff;
-    font-weight: 900;
-    letter-spacing: -.025em;
+    font-weight: 500;
+    letter-spacing: -.01em;
 }
 
 .header .caption h3 {
@@ -1238,8 +1238,8 @@ color: #aa8453;
     -webkit-animation-delay: .6s;
     animation-delay: .6s;
     color: #fff;
-    font-weight: 900;
-    letter-spacing: -.025em;
+    font-weight: 500;
+    letter-spacing: -.01em;
 }
 .header .caption p {
     font-size: 18px;
@@ -1412,10 +1412,10 @@ hr {
 } 
 
 .header div.reservation .call span {
-       font-family: 'Outfit', 'Inter', sans-serif; font-weight: 900;
+       font-family: 'Outfit', 'Inter', sans-serif; font-weight: 500;
     font-size: 24px;
     color: #aa8453;
-    letter-spacing: -.025em;
+    letter-spacing: -.01em;
 } 
 
 .header div.reservation .icon {
@@ -1574,8 +1574,8 @@ hr {
     -webkit-animation-delay: .6s;
     animation-delay: .6s;
     color: #fff;
-    font-weight: 900;
-    letter-spacing: -.025em;
+    font-weight: 500;
+    letter-spacing: -.01em;
 }
 
 .kenburns-inner .caption h3 {
@@ -1588,8 +1588,8 @@ hr {
     -webkit-animation-delay: .6s;
     animation-delay: .6s;
     color: #fff;
-    font-weight: 900;
-    letter-spacing: -.025em;
+    font-weight: 500;
+    letter-spacing: -.01em;
 }
 #kenburnsSliderContainer .vegas-overlay {}
 @media screen and (max-width: 767px) {
@@ -1641,10 +1641,10 @@ hr {
     margin-top: 15px;
 } 
 .kenburns-section div.reservation .call span {
-       font-family: 'Outfit', 'Inter', sans-serif; font-weight: 900;
+       font-family: 'Outfit', 'Inter', sans-serif; font-weight: 500;
     font-size: 24px;
     color: #aa8453;
-    letter-spacing: -.025em;
+    letter-spacing: -.01em;
 } 
 .kenburns-section div.reservation .icon {
     position: absolute;
@@ -1837,10 +1837,10 @@ hr {
 }
 .slider-grid-bg .title {
     display: block;
-    font-family: 'Outfit', 'Inter', sans-serif; font-weight: 900;
+    font-family: 'Outfit', 'Inter', sans-serif; font-weight: 500;
     font-size: 27px;
     line-height: 1.25em;
-    letter-spacing: -.025em;
+    letter-spacing: -.01em;
     color: #fff;
     margin-top: 5px;
     margin-bottom: 0px;
@@ -1933,8 +1933,8 @@ hr {
     text-transform: none;
     line-height: 1.35em;
     color: #fff;
-    font-weight: 900;
-    letter-spacing: -.025em;
+    font-weight: 500;
+    letter-spacing: -.01em;
 }
 .banner-header h1 {
     font-size: 60px;
@@ -1950,8 +1950,8 @@ hr {
     text-transform: none;
     line-height: 1.35em;
     color: #fff;
-    font-weight: 900;
-    letter-spacing: -.025em;
+    font-weight: 500;
+    letter-spacing: -.01em;
 }
 
 .banner-header .caption {
@@ -2086,11 +2086,11 @@ hr {
 }
 .video-fullscreen-wrap h3 {
     position: relative;
-    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.025em;
+    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em;
     font-size: 60px;
     line-height: 1em;
     color: #fff;
-    font-weight: 900;
+    font-weight: 500;
 }
 .video-fullscreen-wrap h3 span {
     display: block;
@@ -2841,7 +2841,7 @@ hr.border-2 {
 /* ======= Rooms Page style ======= */
 .rooms-page h6 {
     position: relative;
-    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.025em; font-weight: 900;
+    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em; font-weight: 500;
     font-size: 24px;
     color: #fff;
 }
@@ -3898,7 +3898,7 @@ button.mfp-arrow {
 .booking-box .head-box h4 {
     font-family: 'Outfit', 'Inter', sans-serif;
     font-size: 27px;
-    font-weight: 900;
+    font-weight: 500;
     color: #fff;
     border-bottom: 1px solid #2b2b2b;
     padding-bottom: 15px;
@@ -3928,7 +3928,7 @@ button.mfp-arrow {
 .pricing-card .name {
     line-height: 1;
     margin: 0;
-    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.025em; font-weight: 900;
+    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em; font-weight: 500;
     font-size: 24px;
     color: #fff;
     margin-bottom: 20px;
@@ -3945,7 +3945,7 @@ button.mfp-arrow {
 .pricing-card .amount {
   margin: 0;
   line-height: 1;
- font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.025em; font-weight: 900;
+ font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em; font-weight: 500;
   font-size: 40px;
   margin-bottom: 20px;
     color: #aa8453;
@@ -4016,9 +4016,9 @@ button.mfp-arrow {
     height: 100%
 }
 .position-title {
-    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.025em;
+    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em;
     font-size: 24px;
-    font-weight: 900;
+    font-weight: 500;
     position: relative;
     -webkit-transition: color .3s;
     transition: color .3s;
@@ -4149,13 +4149,13 @@ button.mfp-arrow {
     position: relative;
     font-size: 20px;
     line-height: 27px;
-    font-weight: 900;
+    font-weight: 500;
     cursor: pointer;
     padding: 20px 40px;
     padding-right: 60px;
     color: #fff;
     transition: all 500ms ease;
-    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.025em;;
+    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em;;
 }
 .accordion-box .block .acc-btn .count {
   color: #aa8453;
@@ -4293,8 +4293,8 @@ button.mfp-arrow {
 .news .item .con h5 a {
     color: #fff;
     font-size: 24px;
-    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.025em;;
-    font-weight: 900;
+    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em;;
+    font-weight: 500;
     margin-bottom: 0px;
 }
 .news .item .con h5:hover,
@@ -4556,7 +4556,7 @@ button.mfp-arrow {
 .post-comment-section h3 {
     font-size: 20px;
     color: #fff;
-    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.025em; font-weight: 900;
+    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em; font-weight: 500;
     margin-bottom: 15px;
 }
 .post-comment-section h3 span {
@@ -5518,6 +5518,8 @@ select {
   object-fit: contain;   /* pictograma SAL la 250 × 50 px (Ordinul ANPC 449/2022, modificat 2026) */
 }
 
-/* ====== Varianta „roufys”: greutatea titlurilor ====== */
-h1, h2, h3, h4, h5, h6, .section-title, .section-title span, .footer-title { font-weight: 900; letter-spacing: -.025em; }
-.services h4, .item .con h5, .item .con h5 a { font-weight: 900 !important; letter-spacing: -.025em; }
+/* ====== Varianta „roufys”: greutatea titlurilor; margini fine la litere, ca la ei ====== */
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+h1, h2, h3, h4, h5, h6, .section-title, .section-title span, .footer-title { font-weight: 500; letter-spacing: -.01em; }
+.services h4, .item .con h5, .item .con h5 a { font-weight: 500 !important; letter-spacing: -.01em; }
+@media (max-width: 767px) { .section-title { font-size: 34px; } }
