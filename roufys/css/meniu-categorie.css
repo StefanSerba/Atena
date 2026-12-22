@@ -312,5 +312,6 @@ html[lang="en"] .mo-pagina .md-eur { margin-left: 2px; }
 .mo-pagina .md-desc { color: rgba(255,255,255,0.86); }
 .mo-pagina .md-eur { color: rgba(255,255,255,0.72); }
 /* ===== Scrisul puțin mai subțire pe paginile cu produse: numele, titlurile și categoriile erau 500, prețul era 600 ===== */
-.mo-pagina .md-name, .mo-pagina .md-group, .mo-pagina .md-chips button { font-weight: 450; }
+.mo-pagina .md-name { font-weight: 450 !important; }   /* !important: și regula generală a numelor are */
+.mo-pagina .md-group, .mo-pagina .md-chips button { font-weight: 450; }
 .mo-pagina .md-meta b { font-weight: 500; }
