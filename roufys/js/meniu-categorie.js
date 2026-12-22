@@ -1212,7 +1212,7 @@
     // dacă produsele au grupe (băuturi, mâncare): bară cu secțiuni lipită sus + filtru pe secțiune.
     // Secțiunea = butonul de sus (la mâncare e chiar grupa). Dacă o secțiune are mai multe grupe
     // (la băuturi: „Vin” → Vinuri albe, roze…), fiecare grupă primește propria bandă cu titlu.
-    var nav = null, bara = null, grupaActiva = null;   // bara = ce rămâne lipit sus: săgeata înapoi + categoriile
+    var nav = null, bara = null, grupaActiva = null;   // bara = ce rămâne lipit sus: categoriile
     // butonul de sus al produsului: la meniurile de băuturi = tipul (Vinuri albe…), altfel secțiunea
     function sectiunea(p) { return catCurenta.butoaneDupaTip ? p.grup : (p.sectiune || p.grup); }
     var grupeInSectiune = {};
@@ -1229,17 +1229,14 @@
         nav.setAttribute('aria-label', T.sectiuni);
         grid.parentNode.insertBefore(nav, grid);
         bara = nav;
-        // săgeata înapoi stă fixă în stânga, pe același rând; categoriile derulează pe lângă ea
+        // săgeata înapoi: buton rotund fix în stânga jos (css: .md-back-fix), în dreapta jos e „Comanda mea”
         var inapoi = oPagina && document.querySelector('.md-back');
         if (inapoi) {
             var unde = (EN ? 'Back to ' : 'Înapoi la ') + inapoi.textContent.replace('←', '').trim().toLowerCase();
             inapoi.setAttribute('aria-label', unde);
             inapoi.title = unde;
             inapoi.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>';
-            bara = el('div', 'md-bara');
-            grid.parentNode.insertBefore(bara, grid);
-            bara.appendChild(inapoi);
-            bara.appendChild(nav);
+            inapoi.classList.add('md-back-fix');
         }
     }
     function adaugaChip(text, grupa) {

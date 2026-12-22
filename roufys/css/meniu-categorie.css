@@ -62,7 +62,6 @@
 .md-bar small { display: block; font-size: 12px; opacity: .85; }
 .md-bar .md-bar-total { font-size: 18px; white-space: nowrap; }
 @media (min-width: 768px) { .md-bar { left: auto; right: 24px; bottom: 24px; min-width: 340px; } }
-body.md-has-list .progress-wrap { bottom: 96px; }
 body.md-has-list .md-page { padding-bottom: 110px; }
 
 /* Panouri (detalii produs + lista) */
@@ -302,11 +301,8 @@ html[lang="en"] .mo-pagina .md-eur { margin-left: 2px; }
 .md-back:hover { color: #aa8453; }
 .md-title + .md-chips { margin-top: 0; padding-top: 6px; }
 .md-title + .meniu-casete { margin-top: 6px; }
-/* ===== Săgeata înapoi pe rândul categoriilor (paginile cu produse): cerc auriu fix în stânga, categoriile derulează pe lângă el.
-   Tot rândul rămâne lipit sus când derulezi pagina. Rândul .md-bara e făcut în js/meniu-categorie.js ===== */
-.mo-pagina .md-bara { position: -webkit-sticky; position: sticky; top: 90px; z-index: 50; display: flex; align-items: flex-start; margin: 0 -12px 20px; padding-left: 12px; background: #151515; }
-.md-bara .md-back { display: flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; margin: 10px 0; padding: 0; border: 1.5px solid #aa8453; border-radius: 50%; color: #d9b98a; }
-.md-bara .md-back:hover, .md-bara .md-back:focus-visible { background: #aa8453; color: #fff; }
-.mo-pagina .md-bara .md-chips { position: relative; top: auto; flex: 1; min-width: 0; margin: 0; padding: 10px 12px 10px 14px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px); mask-image: linear-gradient(90deg, transparent 0, #000 14px); }
-@media (min-width: 375px) and (max-width: 767px) { .mo-pagina .md-bara { margin-left: -20px; margin-right: -20px; padding-left: 20px; } }
-@media (min-width: 768px) { .mo-pagina .md-bara { margin: 0 0 28px; padding-left: 0; } }
+/* ===== Săgeata înapoi pe paginile cu produse: buton rotund fix în stânga jos, la aceeași înălțime cu „Comanda mea” din dreapta.
+   Clasa .md-back-fix e pusă în js/meniu-categorie.js ===== */
+.md-back.md-back-fix { position: fixed; left: 14px; bottom: 16px; z-index: 90; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 1.5px solid #aa8453; border-radius: 50%; background: #151515; color: #d9b98a; box-shadow: 0 6px 20px rgba(0,0,0,.6); }
+.md-back.md-back-fix:hover, .md-back.md-back-fix:focus-visible { background: #aa8453; color: #fff; }
+@media (min-width: 768px) { .md-back.md-back-fix { left: 24px; bottom: 24px; } }
