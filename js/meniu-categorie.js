@@ -1287,7 +1287,7 @@
         meta.appendChild(el('span', 'md-gramaj', p.gramaj));
         meta.appendChild(document.createTextNode(' · '));
         meta.appendChild(el('b', null, lei(p.lei)));
-        meta.appendChild(el('div', 'md-eur', eur(p.eur)));
+        if (EN) meta.appendChild(el('div', 'md-eur', eur(p.eur)));   // prețul în euro pe casetă: doar la engleză (în română se vede în fereastra produsului)
         body.appendChild(meta);
         var textEticheta = CATEGORII[p.cat].eticheta;
         if (textEticheta) {
