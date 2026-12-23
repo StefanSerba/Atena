@@ -1435,6 +1435,22 @@
         CATEGORII[k].produse.forEach(function (p) { if (p.grup) g[p.grup] = true; });
         return Object.keys(g).length > 1;
     }
+    // Poza lată din spatele numelui categoriei (23.12.2026): img/menu/titluri/<codul categoriei>.jpg + .avif, 800 x 290 px.
+    // Categoriile care nu sunt aici (nu au încă poze) primesc o bandă neagră. Când ai poza: pui fișierele în folder și adaugi codul în listă.
+    var POZE_TITLU = ['mic-dejun', 'mancare-antreuri', 'mancare-supe-salate', 'burgeri', 'mancare-carne', 'mancare-peste', 'mancare-paste-wok', 'mancare-garnituri',
+        'mancare-platouri', 'mancare-kids', 'desert', 'bauturi-bere', 'bauturi-vin', 'bauturi-cocktailuri', 'bauturi-racoritoare', 'bauturi-fresh'];
+    function punePozaTitlu(h, cat) {
+        if (POZE_TITLU.indexOf(cat) < 0) return;
+        var img = el('img', 'md-group-poza'), adresa = 'img/menu/titluri/' + cat;
+        img.alt = '';
+        img.width = 800;
+        img.height = 290;
+        img.decoding = 'async';
+        img.loading = sectiuniPagina.length ? 'lazy' : 'eager';   // prima se vede imediat, restul când derulezi spre ele
+        incearcaPoze(img, [adresa + '.avif', adresa + '.jpg']);
+        h.classList.add('cu-poza');
+        h.appendChild(img);
+    }
     function deseneazaOPagina() {
         grid.textContent = '';
         nav.textContent = '';
@@ -1447,9 +1463,12 @@
             if (p.cat !== catCur) {
                 catCur = p.cat;
                 grupCur = null;
-                var h = el('h2', 'md-group', c.nume);
+                var parti = /^(.+?)\s*\((.+)\)$/.exec(c.nume);   // „Kids (evenimente 10+ copii)”: ce e în paranteză se scrie mic, sub nume
+                var h = el('h2', 'md-group', parti ? parti[1] : c.nume);
+                if (parti) h.appendChild(el('span', 'md-group-nota', parti[2]));
                 h.id = p.cat;
                 if (p.cat === 'mic-dejun') h.appendChild(el('span', 'md-group-nota', T.oraMicDejun));
+                punePozaTitlu(h, p.cat);
                 grid.appendChild(h);
                 var chip = el('button', null, c.nume.replace(/\s*\(.*\)$/, ''));   // „Kids (evenimente 10+ copii)” → „Kids”
                 chip.type = 'button';
