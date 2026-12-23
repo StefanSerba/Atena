@@ -1080,7 +1080,8 @@
         'mediterranean-eggplant': '20261217', 'quinoa-salad': '20261217',
         'piept-pui-lamaie': '20261217', 'quesadilla': '20261217', 'muschi-vita-piper-verde': '20261217', 'tomahawk-porc': '20261217',
         'creamy-chicken-rigatoni': '20261217', 'fritto-misto': '20261217', 'spicy-home-fries': '20261217',
-        'platou-antreu': '20261217', 'platou-burgeri': '20261217', 'platou-fel-principal': '20261217'
+        'platou-antreu': '20261217', 'platou-burgeri': '20261217', 'platou-fel-principal': '20261217',
+        'chocolate-souffle': '20261223', 'apple-tart': '20261223', 'turkish-knafeh': '20261223'
     };
     function poza(p) {
         var v = POZE_NOI.hasOwnProperty(p.id) ? '?v=' + POZE_NOI[p.id] : '';
@@ -1303,6 +1304,41 @@
     }
 
     // caseta cu poză
+    // Pozele la care preparatul sau sticla nu stă la mijloc (23.12.2026): pe casetă se vede doar partea asta din poză, mărită cât caseta.
+    // codul produsului: [de unde începe, din stânga; de unde începe, de sus; cât din lățime se vede], în procente. Poza din „Detalii” rămâne întreagă.
+    var CADRU = {
+        'bucur-black': [0, 12, 84],
+        'carlsberg-fara-alcool': [0, 6.3, 87.3],
+        'somersby': [0, 3, 94],
+        'tuborg-fara-alcool': [0, 7.4, 91.3],
+        'weihenstephaner': [0, 6.9, 91.3],
+        'aqua-carpatica-minerala': [0, 8, 84],
+        'aqua-carpatica-plata': [0, 3.3, 93.3],
+        'lipton-lemon': [0, 5.7, 88.7],
+        'lipton-peach': [0, 4.7, 90.7],
+        'mirinda': [10, 5, 90],
+        'pepsi-max': [4.7, 0, 95.3],
+        'pepsi-vintage': [4, 1.2, 96],
+        'prigat-nectar': [0, 4.7, 90.7],
+        'rockstar': [0, 5, 83.3],
+        'ana-jidvei': [16.7, 8.3, 83.3],
+        'davino-iacob-rosu': [8.7, 2.6, 91.3],
+        'misterium-jidvei': [5.3, 2.7, 94.7],
+        'primitivo-salento': [16.7, 6.7, 83.3],
+        'terra-romana-alb': [0, 2.7, 93.3],
+        'terra-romana-rosu': [12.7, 6.3, 87.3],
+        'terra-romana-roze': [8, 4, 92],
+        'green-salad': [8.3, 16.9, 80],
+        'asian-pickles': [0, 1.8, 85.3],
+        'mille-feuille': [6, 0, 90]
+    };
+    function centreaza(img, id) {
+        if (!CADRU.hasOwnProperty(id)) return;
+        var x = CADRU[id][0], y = CADRU[id][1], l = CADRU[id][2];
+        img.style.clipPath = 'inset(' + y + '% ' + (100 - x - l) + '% ' + (100 - y - l) + '% ' + x + '%)';
+        img.style.transformOrigin = '0 0';
+        img.style.transform = 'scale(' + 100 / l + ') translate(' + -x + '%, ' + -y + '%)';
+    }
     function caseta(p) {
         var card = el('article', 'md-card');
         var open = el('button', 'md-open');
@@ -1313,6 +1349,7 @@
         if (pozePrioritare > 0) { pozePrioritare--; img.loading = 'eager'; img.setAttribute('fetchpriority', 'high'); }
         else img.loading = 'lazy';
         img.width = 800; img.height = 600;
+        centreaza(img, p.id);
         pozeLista[p.id] = img;
         if (pozeImediate > 0 || !pozeInAsteptare) { pozeImediate--; punePozaMica(img, p); }
         else pozeInAsteptare.push(function () { punePozaMica(img, p); });
@@ -1435,16 +1472,16 @@
         CATEGORII[k].produse.forEach(function (p) { if (p.grup) g[p.grup] = true; });
         return Object.keys(g).length > 1;
     }
-    // Poza lată din spatele numelui categoriei (23.12.2026): img/menu/titluri/<codul categoriei>.jpg + .avif, 800 x 290 px.
+    // Poza lată din spatele numelui categoriei (23.12.2026): img/menu/titluri/<codul categoriei>-lat.jpg + .avif, 2320 x 400 px, cu farfuria întreagă la mijloc.
     // Categoriile care nu sunt aici (nu au încă poze) primesc o bandă neagră. Când ai poza: pui fișierele în folder și adaugi codul în listă.
     var POZE_TITLU = ['mic-dejun', 'mancare-antreuri', 'mancare-supe-salate', 'burgeri', 'mancare-carne', 'mancare-peste', 'mancare-paste-wok', 'mancare-garnituri',
         'mancare-platouri', 'mancare-kids', 'desert', 'bauturi-bere', 'bauturi-vin', 'bauturi-cocktailuri', 'bauturi-racoritoare', 'bauturi-fresh'];
     function punePozaTitlu(h, cat) {
         if (POZE_TITLU.indexOf(cat) < 0) return;
-        var img = el('img', 'md-group-poza'), adresa = 'img/menu/titluri/' + cat;
+        var img = el('img', 'md-group-poza'), adresa = 'img/menu/titluri/' + cat + '-lat';
         img.alt = '';
-        img.width = 800;
-        img.height = 290;
+        img.width = 2320;
+        img.height = 400;
         img.decoding = 'async';
         img.loading = sectiuniPagina.length ? 'lazy' : 'eager';   // prima se vede imediat, restul când derulezi spre ele
         incearcaPoze(img, [adresa + '.avif', adresa + '.jpg']);
