@@ -1081,7 +1081,8 @@
         'piept-pui-lamaie': '20261217', 'quesadilla': '20261217', 'muschi-vita-piper-verde': '20261217', 'tomahawk-porc': '20261217',
         'creamy-chicken-rigatoni': '20261217', 'fritto-misto': '20261217', 'spicy-home-fries': '20261217',
         'platou-antreu': '20261217', 'platou-burgeri': '20261217', 'platou-fel-principal': '20261217',
-        'chocolate-souffle': '20261223', 'apple-tart': '20261223', 'turkish-knafeh': '20261223'
+        'chocolate-souffle': '20261223', 'apple-tart': '20261223', 'turkish-knafeh': '20261223',
+        'mic-dejun': '20261223b'   // poza de la titlul categoriei (img/menu/titluri/), nu a unui produs
     };
     function poza(p) {
         var v = POZE_NOI.hasOwnProperty(p.id) ? '?v=' + POZE_NOI[p.id] : '';
@@ -1478,13 +1479,13 @@
         'mancare-platouri', 'mancare-kids', 'desert', 'bauturi-bere', 'bauturi-vin', 'bauturi-cocktailuri', 'bauturi-racoritoare', 'bauturi-fresh'];
     function punePozaTitlu(h, cat) {
         if (POZE_TITLU.indexOf(cat) < 0) return;
-        var img = el('img', 'md-group-poza'), adresa = 'img/menu/titluri/' + cat + '-mare';
+        var img = el('img', 'md-group-poza'), adresa = 'img/menu/titluri/' + cat + '-mare', v = POZE_NOI.hasOwnProperty(cat) ? '?v=' + POZE_NOI[cat] : '';
         img.alt = '';
         img.width = 960;
         img.height = 394;
         img.decoding = 'async';
         img.loading = sectiuniPagina.length ? 'lazy' : 'eager';   // prima se vede imediat, restul când derulezi spre ele
-        incearcaPoze(img, [adresa + '.avif', adresa + '.jpg']);
+        incearcaPoze(img, [adresa + '.avif' + v, adresa + '.jpg' + v]);
         h.classList.add('cu-poza');
         h.appendChild(img);
     }
