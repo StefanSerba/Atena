@@ -55,6 +55,7 @@
         });
         return produse;
     }
+    // (din 23.12.2026 descrierea scurtă nu mai apare nici pe casetă, nici în „Detalii”; textele rămân aici, dacă mai e nevoie de ele)
     // Descrierea de pe casetă: cel mult DOUĂ rânduri. Apare descrierea întreagă a produsului; dacă nu încape,
     // se oprește după un ingredient întreg, cu „…” (lista completă e în fereastra produsului).
     // „Vegetarian”, „Vegan”, „Picant” trec la final, ca să înceapă cu ce e în farfurie.
@@ -1005,9 +1006,9 @@
         btnDetalii: 'Detalii', btnAdauga: 'Adaugă', toate: 'Toate', sectiuni: 'Secțiuni', detalii: ' – detalii', scoate: 'Scoate un ', adauga: 'Adaugă ', inLista: ' în listă',
         inclus: ' · inclus · ', lista: 'Comanda mea · ', produs: ' produs', produse: ' produse',
         alergeni: ALERGENI_IMPLICIT,
-        tva: 'Preț în lei (RON), TVA inclus · valoarea în euro este orientativă.',
+        tva: 'Preț în lei (RON), TVA inclus.',
         tvaTotal: 'TVA inclus',
-        grBauturi: 'Băuturi', grMancare: 'Mâncare', inclusScurt: ' · inclus', tvaNota: 'Prețurile includ TVA · valoarea în euro este orientativă.',
+        grBauturi: 'Băuturi', grMancare: 'Mâncare', inclusScurt: ' · inclus', tvaNota: 'Prețurile includ TVA.',
         nutri: ['Energie', 'Grăsimi', 'din care saturate', 'Glucide', 'din care zaharuri', 'Fibre', 'Proteine', 'Sare'], zecimal: ',',
         oraMicDejun: 'până la ora 12:00'
     };
@@ -1389,7 +1390,7 @@
         var suma = el('div', 'md-suma');
         pret.appendChild(suma);
         suma.appendChild(el('b', null, lei(p.lei)));
-        if (EN) suma.appendChild(el('span', 'md-eur', eur(p.eur)));   // prețul în euro pe casetă: doar la engleză (în română se vede în fereastra produsului)
+        if (EN) suma.appendChild(el('span', 'md-eur', eur(p.eur)));   // prețul în euro pe casetă: doar la engleză
         jos.appendChild(det); jos.appendChild(add); jos.appendChild(pret);
 
         card.appendChild(open);
@@ -1701,17 +1702,8 @@
         var metaD = document.getElementById('md-detail-meta');
         metaD.textContent = '';
         metaD.appendChild(el('b', 'md-pret-lei', lei(p.lei)));
-        metaD.appendChild(el('span', 'md-pret-eur', eur(p.eur)));
+        if (EN) metaD.appendChild(el('span', 'md-pret-eur', eur(p.eur)));   // euro: doar pe paginile în engleză (23.12.2026)
         if (p.gramaj) metaD.appendChild(el('span', 'md-pret-gramaj', p.gramaj));
-        // deasupra prețului: ce este felul, într-o propoziție (DESPRE)
-        var despreEl = document.getElementById('md-detail-despre');
-        if (!despreEl) {
-            despreEl = el('p', 'md-detail-despre');
-            despreEl.id = 'md-detail-despre';
-            metaD.parentNode.insertBefore(despreEl, metaD);
-        }
-        despreEl.textContent = DESPRE[p.id] ? descriereCaseta(p) : '';
-        despreEl.style.display = DESPRE[p.id] ? '' : 'none';
         // la fiecare produs deschis: mențiunea că prețul conține TVA
         var tvaEl = document.getElementById('md-detail-tva');
         if (!tvaEl) {
@@ -1806,7 +1798,7 @@
         if (randTotal) randTotal.parentNode.removeChild(randTotal);
         // jos, fix: „Prețurile includ TVA” + butonul „Golește lista”
         var listFoot = el('div', 'md-list-foot');
-        listCnt = el('div', 'md-list-cnt', T.tvaNota);   // „Prețurile includ TVA · valoarea în euro este orientativă.”, fără numărul de produse
+        listCnt = el('div', 'md-list-cnt', T.tvaNota);   // „Prețurile includ TVA.”, fără numărul de produse
         listFoot.appendChild(listCnt);
         var btnGol = document.getElementById('md-clear');
         if (btnGol) listFoot.appendChild(btnGol);
@@ -1836,7 +1828,7 @@
             var pret = el('div', 'md-row-price');
             if (subtitlu(p)) pret.appendChild(document.createTextNode(subtitlu(p) + ' · '));
             pret.appendChild(el('span', 'md-lpret', lei(p.lei)));   // prețul, mai mare, să se citească ușor
-            pret.appendChild(el('span', 'md-leur', eur(p.eur)));    // și în euro, mai mic: valoare orientativă
+            if (EN) pret.appendChild(el('span', 'md-leur', eur(p.eur)));    // și în euro, mai mic: doar la engleză
             info.appendChild(pret);
             if (inclus) info.appendChild(el('div', 'md-row-inclus', '+ ' + inclus + T.inclusScurt));
             card.appendChild(info);
