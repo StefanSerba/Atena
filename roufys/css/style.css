@@ -5451,10 +5451,10 @@ h1, h2, h3, h4, h5, h6, .section-title, .section-title span, .footer-title { fon
 .services h4, .item .con h5, .item .con h5 a { font-weight: 500 !important; letter-spacing: -.01em; }
 @media (max-width: 767px) { .section-title { font-size: 34px; } }
 
-/* ===== Fundalul site-ului: același gri pe toate paginile (23.12.2026). Paginile cu produse îl au în css/meniu-categorie.css, tot #222 ===== */
-html, body, .bg-darkblack, .footer .footer-top, .navbar.nav-scroll { background-color: #222; }
-.footer .footer-bottom { background-color: #1b1b1b; }
-@media (max-width: 991px) { .navbar .navbar-collapse { background-color: #222; } }
+/* ===== Fundalul site-ului: același gri pe toate paginile (23.12.2026). Paginile cu produse îl au în css/meniu-categorie.css, tot #151515 ===== */
+html, body, .bg-darkblack, .footer .footer-top, .navbar.nav-scroll { background-color: #151515; }
+.footer .footer-bottom { background-color: #151515; border-top: 1px solid rgba(255,255,255,0.1); }
+@media (max-width: 991px) { .navbar .navbar-collapse { background-color: #151515; } }
 
 /* ===== Pagina Meniu: casete mari cu poză, numele și butonul în mijloc (23.12.2026) ===== */
 .mc-lista { display: grid; gap: 14px; }
