@@ -168,7 +168,7 @@
             if (document.querySelector('link[href^="css/meniu-categorie.css"]')) arata();
             else {
                 var l = document.createElement('link');
-                l.rel = 'stylesheet'; l.href = "css/meniu-categorie.css?v=88"; l.onload = arata;
+                l.rel = 'stylesheet'; l.href = "css/meniu-categorie.css?v=90"; l.onload = arata;
                 document.head.appendChild(l);
             }
             ["js/meniu-en.js?v=16", "js/meniu-categorie.js?v=90"].forEach(function (src) {
@@ -187,7 +187,7 @@
             // aceeași variantă de poză pe care a ales-o telefonul pentru casetele de mai sus
             var avif = /\.avif/.test((document.querySelector('.meniu-casete img') || {}).currentSrc || '');
             setTimeout(function () {
-                ["css/meniu-categorie.css?v=88", "js/meniu-en.js?v=16", "js/meniu-categorie.js?v=90", "img/menu/fara-poza.jpg", "img/menu/categories/bauturi-fresh." + (avif ? "avif" : "jpg")].forEach(function (u) { fetch(u).catch(function () {}); });
+                ["css/meniu-categorie.css?v=90", "js/meniu-en.js?v=16", "js/meniu-categorie.js?v=90", "img/menu/fara-poza.jpg", "img/menu/categories/bauturi-fresh." + (avif ? "avif" : "jpg")].forEach(function (u) { fetch(u).catch(function () {}); });
             }, 300);
         });
     })();
