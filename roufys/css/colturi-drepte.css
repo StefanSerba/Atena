@@ -1,4 +1,0 @@
-/* ===== Varianta cu colțuri drepte (23.12.2026) =====
-   Un singur loc pentru tot site-ul: casete, poze, butoane, categorii, ferestre, „Comanda mea”.
-   Ca să revii la colțurile rotunde, șterge din pagini rândul care încarcă acest fișier. */
-*, *::before, *::after { border-radius: 0 !important; }
