@@ -328,7 +328,7 @@
             pagina: 'burgeri.html',
             poze: 'img/menu/mancare/burgeri/',
             inclus: 'Cartofi prăjiți proaspeți',   // apare în „Lista mea” sub fiecare burger, câte o porție la fiecare, 0 lei
-            eticheta: 'cu cartofi prăjiți incluși',       // apare pe fiecare casetă, sub preț (cu iconiță de cartofi)
+            eticheta: 'cu cartofi prăjiți incluși',       // scris mic pe poza de titlu a categoriei, sub nume (ca ora la Mic dejun)
             produse: [
                 { id: 'smash-black-burger', nume: 'Smash Black Burger', gramaj: '320 g', lei: 5900,
                   descriere: 'Carne Black Angus, cheddar, salată iceberg, ceapă albă, castraveți murați, sos aioli barbeque, cartofi prăjiți proaspeți',
@@ -1366,14 +1366,6 @@
         meta.appendChild(vezi);
         if (EN) meta.appendChild(el('span', 'md-meta-eur', eur(p.eur)));   // euro pe casetă: doar la engleză
         body.appendChild(meta);
-        var textEticheta = CATEGORII[p.cat].eticheta;
-        if (textEticheta) {
-            var et = el('div', 'md-eticheta');
-            et.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 2h2v7H7zM11 1h2v8h-2zM15 2h2v7h-2zM4.5 9h15l-2 13h-11z"/></svg>';
-            et.appendChild(document.createTextNode(textEticheta));
-            meta.appendChild(et);   // lângă gramaj
-            meta.classList.add('are-eticheta');
-        }
         // descrierea nu se pune pe casetă: se vede în fereastra produsului, la „Detalii”
         open.appendChild(img);
         open.appendChild(body);
@@ -1510,6 +1502,7 @@
                 if (parti) h.appendChild(el('span', 'md-group-nota', parti[2]));
                 h.id = p.cat;
                 if (p.cat === 'mic-dejun') h.appendChild(el('span', 'md-group-nota', T.oraMicDejun));
+                if (c.eticheta) h.appendChild(el('span', 'md-group-nota', c.eticheta));
                 punePozaTitlu(h, p.cat);
                 grid.appendChild(h);
                 var chip = el('button', null, c.nume.replace(/\s*\(.*\)$/, ''));   // „Kids (evenimente 10+ copii)” → „Kids”
@@ -1699,15 +1692,17 @@
         [T.nutri[5], 'fibre'], [T.nutri[6], 'proteine'], [T.nutri[7], 'sare']
     ];
     // ---- fereastra produsului (23.12.2026): poza sus cu × peste ea, apoi categoria · gramajul, numele și prețul pe un rând,
-    // Ingrediente, Alergeni, valorile nutriționale care se desfac la apăsare și jos bara cu − 1 + și „Adaugă”.
+    // Ingrediente, Alergeni, valorile nutriționale care se desfac la apăsare și jos bara cu − 1 +.
     // Piesele vin din pagină (aceleași pe toate paginile); aici sunt doar așezate în ordinea nouă, o singură dată.
-    var dCant = 1, dNutriWrap = null, dNutriBtn = null, dCantNr = null, dMinus = null;
+    var dNutriWrap = null, dNutriBtn = null, dCantNr = null, dMinus = null, dPlus = null;
+    // − și + din fereastră schimbă direct „Comanda mea”, la fel ca butonul + de pe casetă
     function deseneazaCantitatea() {
-        var p = dupaId[produsDetaliu], b = document.getElementById('md-detail-add');
-        if (!p || !b) return;
-        dCantNr.textContent = dCant;
-        dMinus.disabled = dCant <= 1;
-        b.textContent = T.btnAdauga + ' · ' + lei(p.lei * dCant);
+        var p = dupaId[produsDetaliu], n = lista[produsDetaliu] || 0;
+        if (!p || !dCantNr) return;
+        dCantNr.textContent = n;
+        dMinus.disabled = n < 1;
+        dMinus.setAttribute('aria-label', T.scoate + p.nume);
+        dPlus.setAttribute('aria-label', T.adauga + p.nume + T.inLista);
     }
     function desfaNutri(da) {
         dNutriWrap.classList.toggle('deschis', da);
@@ -1746,20 +1741,17 @@
         eticheta.parentNode.removeChild(eticheta);
         [dNutriBtn, tabel, fara].forEach(function (e) { if (e) dNutriWrap.appendChild(e); });
         dNutriBtn.addEventListener('click', function () { desfaNutri(!dNutriWrap.classList.contains('deschis')); });
-        // jos, mereu la vedere: − 1 + și „Adaugă · prețul”
+        // jos, mereu la vedere: − 1 +
         var bara = el('div', 'md-d-bara'), cant = el('div', 'md-d-cant');
         dMinus = el('button', null, '−');
-        dCantNr = el('span', null, '1');
+        dCantNr = el('span');
         dCantNr.setAttribute('aria-live', 'polite');
-        var plus = el('button', null, '+');
-        dMinus.type = plus.type = 'button';
-        dMinus.setAttribute('aria-label', EN ? 'One less' : 'Mai puțin');
-        plus.setAttribute('aria-label', EN ? 'One more' : 'Mai mult');
-        dMinus.addEventListener('click', function () { if (dCant > 1) { dCant--; deseneazaCantitatea(); } });
-        plus.addEventListener('click', function () { if (dCant < 99) { dCant++; deseneazaCantitatea(); } });
-        [dMinus, dCantNr, plus].forEach(function (e) { cant.appendChild(e); });
+        dPlus = el('button', null, '+');
+        dMinus.type = dPlus.type = 'button';
+        dMinus.addEventListener('click', function () { schimba(produsDetaliu, -1); });
+        dPlus.addEventListener('click', function () { schimba(produsDetaliu, 1); });
+        [dMinus, dCantNr, dPlus].forEach(function (e) { cant.appendChild(e); });
         bara.appendChild(cant);
-        bara.appendChild(document.getElementById('md-detail-add'));
         detail.appendChild(bara);
     }
     if (detail) asazaFereastra();
@@ -1790,7 +1782,6 @@
         document.getElementById('md-detail-cat').appendChild(el('span', null, CATEGORII[p.cat].nume));
         if (p.gramaj) document.getElementById('md-detail-cat').appendChild(document.createTextNode(' · ' + p.gramaj));
         detail.classList.toggle('fara-foto', !!p.randScris);
-        dCant = 1;
         deseneazaCantitatea();
         var ingr = document.getElementById('md-detail-ingr');
         ingr.textContent = p.ingrediente || '';
@@ -1819,11 +1810,6 @@
         if (none) none.style.display = p.nutri ? 'none' : '';
         deschide(detail);
     }
-    var btnDetaliuAdauga = document.getElementById('md-detail-add');
-    if (btnDetaliuAdauga) btnDetaliuAdauga.addEventListener('click', function () {
-        if (produsDetaliu) schimba(produsDetaliu, dCant);
-        inchide();
-    });
 
     // ---- lista mea ----
     var bar = document.getElementById('md-bar');
@@ -1938,6 +1924,7 @@
         document.getElementById('md-bar-count').textContent = T.lista + t.buc + (t.buc === 1 ? T.produs : T.produse);
         document.getElementById('md-bar-total').textContent = titluLista;   // pe pastilă: „Comanda mea”, nu totalul
         barNr.textContent = String(t.buc);
+        if (deschis === detail) deseneazaCantitatea();
         if (deschis === listPanel) {
             if (areLista) deseneazaLista(); else inchide();
         }
