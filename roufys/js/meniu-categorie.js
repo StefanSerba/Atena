@@ -1084,7 +1084,7 @@
         'platou-antreu': '20261217', 'platou-burgeri': '20261217', 'platou-fel-principal': '20261217',
         'chocolate-souffle': '20261223', 'apple-tart': '20261223', 'turkish-knafeh': '20261223',
         'hash-brown-benedict': '20261223b',
-        'mic-dejun': '20261223b', 'mancare-antreuri': '20261223b', 'mancare-supe-salate': '20261223c'   // pozele de la titlurile categoriilor (img/menu/titluri/), nu ale unor produse
+        'mic-dejun': '20261223b', 'mancare-antreuri': '20261223b', 'mancare-supe-salate': '20261223c', 'mancare-carne': '20261223b'   // pozele de la titlurile categoriilor (img/menu/titluri/), nu ale unor produse
     };
     function poza(p) {
         var v = POZE_NOI.hasOwnProperty(p.id) ? '?v=' + POZE_NOI[p.id] : '';
