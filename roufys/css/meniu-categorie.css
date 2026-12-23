@@ -438,12 +438,12 @@ html:root .casete-foto.mo-pagina .md-group .md-group-nota { color: #fff; font-si
     .casete-foto.mo-pagina .md-group { min-height: 100px; margin: 28px 0 4px; padding: 24px 32px; justify-content: center; font-size: 40px; }
     .casete-foto.mo-pagina .md-group.cu-poza { min-height: 230px; }
 }
-@media (min-width: 768px) and (max-width: 991px) { .casete-foto.mo-pagina .md-group.cu-poza { justify-content: flex-end; } }
+@media (min-width: 768px) and (max-width: 991px) { .casete-foto.mo-pagina .md-group.cu-poza { min-height: 240px; justify-content: flex-end; } }
 @media (min-width: 560px) and (max-width: 767px) { .casete-foto.mo-pagina .md-group.cu-poza { min-height: 230px; } }
-@media (min-width: 768px) {   /* ecran lat: poza stă la mijloc, cât e de mare fără să se vadă neclar, și se topește în negru pe margini */
-    .casete-foto.mo-pagina .md-group-poza { inset: 0 auto 0 50%; width: auto; aspect-ratio: 390 / 160; transform: translateX(-50%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); }
+@media (min-width: 992px) {   /* calculator: poza pe toată lățimea, mai înaltă, ca să nu se taie farfuria; întunecată jos în stânga, sub nume */
+    .casete-foto.mo-pagina .md-group.cu-poza { min-height: 320px; justify-content: flex-end; }
+    .casete-foto.mo-pagina .md-group.cu-poza::before { background: linear-gradient(0deg, rgba(0,0,0,.7) 0, rgba(0,0,0,0) 62%), linear-gradient(90deg, rgba(0,0,0,.55) 0, rgba(0,0,0,0) 50%); }
 }
-@media (min-width: 992px) { .casete-foto.mo-pagina .md-group.cu-poza::before { background: linear-gradient(90deg, #0d0d0f 24%, rgba(13,13,15,0) 42%); } }
 /* poza mărită din casetă (js: CADRU) nu are voie să lățească pagina */
 .casete-foto.mo-pagina .md-open { overflow: hidden; }
 /* ===== Bara de categorii stă de la început lipită sub antet, exact ca atunci când derulezi (fără golul de 40px) ===== */

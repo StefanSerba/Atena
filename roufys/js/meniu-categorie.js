@@ -1082,7 +1082,7 @@
         'creamy-chicken-rigatoni': '20261217', 'fritto-misto': '20261217', 'spicy-home-fries': '20261217',
         'platou-antreu': '20261217', 'platou-burgeri': '20261217', 'platou-fel-principal': '20261217',
         'chocolate-souffle': '20261223', 'apple-tart': '20261223', 'turkish-knafeh': '20261223',
-        'mic-dejun': '20261223b'   // poza de la titlul categoriei (img/menu/titluri/), nu a unui produs
+        'mic-dejun': '20261223b', 'mancare-antreuri': '20261223b'   // pozele de la titlurile categoriilor (img/menu/titluri/), nu ale unor produse
     };
     function poza(p) {
         var v = POZE_NOI.hasOwnProperty(p.id) ? '?v=' + POZE_NOI[p.id] : '';
@@ -1473,13 +1473,14 @@
         CATEGORII[k].produse.forEach(function (p) { if (p.grup) g[p.grup] = true; });
         return Object.keys(g).length > 1;
     }
-    // Poza lată din spatele numelui categoriei (23.12.2026): img/menu/titluri/<codul categoriei>-mare.jpg + .avif, 960 x 394 px, cu mâncarea la mijloc.
+    // Poza lată din spatele numelui categoriei (23.12.2026): img/menu/titluri/<codul categoriei>-mare (telefon, 960 x 394 px) și -calculator
+    // (tabletă și calculator, cel puțin 1200 x 344 px), fiecare .jpg + .avif, cu mâncarea la mijloc.
     // Categoriile care nu sunt aici (nu au încă poze) primesc o bandă neagră. Când ai poza: pui fișierele în folder și adaugi codul în listă.
     var POZE_TITLU = ['mic-dejun', 'mancare-antreuri', 'mancare-supe-salate', 'burgeri', 'mancare-carne', 'mancare-peste', 'mancare-paste-wok', 'mancare-garnituri',
         'mancare-platouri', 'mancare-kids', 'desert', 'bauturi-bere', 'bauturi-vin', 'bauturi-cocktailuri', 'bauturi-racoritoare', 'bauturi-fresh'];
     function punePozaTitlu(h, cat) {
         if (POZE_TITLU.indexOf(cat) < 0) return;
-        var img = el('img', 'md-group-poza'), adresa = 'img/menu/titluri/' + cat + '-mare', v = POZE_NOI.hasOwnProperty(cat) ? '?v=' + POZE_NOI[cat] : '';
+        var img = el('img', 'md-group-poza'), adresa = 'img/menu/titluri/' + cat + (peTelefon ? '-mare' : '-calculator'), v = POZE_NOI.hasOwnProperty(cat) ? '?v=' + POZE_NOI[cat] : '';
         img.alt = '';
         img.width = 960;
         img.height = 394;
