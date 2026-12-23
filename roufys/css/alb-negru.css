@@ -1,0 +1,102 @@
+/* ===== Culorile site-ului: alb și negru, fără auriu, cu antetul negru (23.12.2026) =====
+   Fișierul se încarcă ultimul și schimbă doar culori. Ca să revii la negru cu auriu, scoate din pagini linkul către el.
+   Culorile se schimbă doar aici, sus. */
+:root {
+    --fundal: #fff;         /* fundalul paginilor */
+    --negru: #1b1b1b;       /* antetul, butoanele, titlurile */
+    --scris: #595959;       /* textele obișnuite */
+    --gri: #f1f1f1;         /* butoanele nealese, titlul de categorie */
+    --linie: #dcdcdc;       /* chenare și linii */
+}
+
+/* ----- pagina ----- */
+html:root body { color: var(--scris); }
+html:root body :is(h1, h2, h3, h4, h5, h6, .section-title, .section-title span, .footer-title) { color: var(--negru); }
+html:root body :is(p, .section-subtitle) { color: var(--scris); }
+html:root ::selection { background: var(--negru); color: #fff; }
+
+/* ----- antetul: negru peste tot, cu logo-ul și meniul albe ----- */
+html:root .navbar, html:root .navbar.nav-scroll { background-color: var(--negru); }
+html:root .navbar .nav-link, html:root .navbar .navbar-toggler-icon, html:root .navbar .icon-bar { color: #fff !important; }
+html:root .navbar .navbar-nav .nav-link.active { color: #fff !important; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
+html:root .navbar .navbar-nav .nav-link:hover { color: #cfcfcf; }
+@media (max-width: 991px) { html:root .navbar .navbar-collapse { background-color: var(--negru); } }
+
+/* ----- prima pagină ----- */
+html:root .services .content .cont h4 { color: var(--negru) !important; }
+html:root .header :is(p, h1, h2, h3, .call, .call span, .icon i) { color: #fff; }
+html:root .reservations .icon span { color: var(--negru); }
+html:root .reservations .text a { color: var(--negru); }
+html:root .butn-light a { color: var(--negru); border-color: var(--negru); }
+html:root .butn-light a:hover, html:root .butn-light a:hover span { color: #fff; }
+html:root .butn-light a::after { background-color: var(--negru); }
+html:root .header .butn-light a { color: #fff; border-color: #fff; }
+
+/* ----- pagina Meniu și pagina Băuturi ----- */
+html:root #menu .limbi .butn-light a { background: var(--gri); border-color: var(--gri); color: var(--negru); }
+html:root #menu .limbi .butn-light a.activ { background: var(--negru); border-color: var(--negru); color: #fff; }
+html:root :is(.mc-nume, .pr-t, .pr-s, .meniu-casete .item .con h5, .meniu-casete .item .con h5 a) { color: #fff; }
+html:root :is(.mc-buton, .mc:hover .mc-buton, .pr-tag, .meniu-sageata) { background: var(--negru); color: #fff; }
+html:root .pr-go { color: #fff; }
+
+/* ----- contact și paginile legale ----- */
+html:root .contact-firma { border-top-color: var(--linie); color: var(--scris); }
+html:root .contact-firma p { color: var(--negru); }
+html:root .legal :is(p, li, .legal-data) { color: var(--scris); }
+html:root .legal strong { color: var(--negru); }
+html:root .legal a { color: var(--negru); text-decoration: underline; text-underline-offset: 3px; }
+html:root .legal a:hover { color: var(--scris); }
+
+/* ----- subsolul ----- */
+html:root .footer .footer-top { border-top: 1px solid var(--linie); }
+html:root .footer .footer-bottom { border-top-color: var(--linie); }
+html:root .footer, html:root .footer :is(p, .footer-about-text, .footer-contact-text, .footer-bottom-copy-right) { color: var(--scris); }
+html:root .footer :is(a, .footer-contact-phone, .footer-contact-phone a, .footer-about-social-list a, .footer-explore-list li a, .footer-contact-mail a) { color: var(--negru); }
+html:root .footer a:hover { color: var(--scris); }
+html:root .footer .icon-tiktok { fill: currentColor; }
+html:root .footer .footer-contact-mail::before, html:root .footer .footer-explore-list li a::before { background-color: var(--negru); }
+
+/* ----- paginile cu produse ----- */
+html:root .md-page, html:root .md-chips { background-color: var(--fundal); }
+html:root .md-back, html:root .md-back::first-letter, html:root .md-back:hover { color: var(--negru); }
+html:root .md-foot { color: var(--scris); }
+html:root .mo-pagina .md-chips button { background: var(--gri); border-color: var(--gri); color: var(--negru); }
+html:root .mo-pagina .md-chips button.activ { background: var(--negru); border-color: var(--negru); color: #fff; }
+@media (hover: hover) { html:root .mo-pagina .md-chips button:not(.activ):hover { border-color: var(--negru); color: var(--negru); } }
+html:root .md-group { background: linear-gradient(90deg, var(--gri), #fff 80%); border-left-color: var(--negru); color: var(--negru); }
+html:root .md-group .md-group-nota, html:root .md-subgrup { color: var(--negru); }
+html:root .casete-foto.mo-pagina .md-card { background: #fff; box-shadow: 0 0 0 1px var(--linie); }   /* linie în jur, fără să împingă poza */
+@media (hover: hover) { html:root .casete-foto.mo-pagina .md-card:hover { box-shadow: 0 0 0 1px var(--negru); } }
+html:root .md-name { color: var(--negru); }
+html:root .casete-foto.mo-pagina .md-meta, html:root .casete-foto .md-meta-eur { color: var(--scris); }
+html:root .casete-foto.mo-pagina .md-meta .md-meta-pret b { color: var(--negru); }
+html:root .md-eticheta { background: var(--gri); color: var(--negru); }
+html:root .mo-pagina .md-detalii { border-color: var(--negru); color: var(--negru); }
+@media (hover: hover) { html:root .mo-pagina .md-detalii:hover { background: var(--gri); color: var(--negru); } }
+html:root .md-add { background: var(--negru); }
+/* produsele fără poză: logo negru pe alb */
+html:root .md-open img[src*="fara-poza"] { mix-blend-mode: normal; filter: invert(1); }
+
+/* ----- fereastra Detalii și Comanda mea ----- */
+html:root .md-sheet, html:root .md-sheet-head { background: #fff; }
+html:root .md-sheet-head { border-bottom-color: var(--linie); }
+html:root .md-close { border-color: var(--linie); color: var(--negru); }
+html:root .md-sheet p { color: var(--scris); }
+html:root .md-label { color: var(--negru); }
+html:root #md-detail .md-detail-despre, html:root #md-detail-meta .md-pret-lei { color: var(--negru); }
+html:root :is(#md-detail-meta .md-pret-eur, #md-detail-meta .md-pret-gramaj, #md-detail .md-detail-tva) { color: var(--scris); }
+html:root .md-nutri td { border-bottom-color: var(--linie); color: var(--scris); }
+html:root .md-nutri td:last-child { color: var(--negru); }
+html:root .md-nutri tr.sub td:first-child { color: var(--scris); }
+html:root .md-cta { background: var(--negru); color: #fff; }
+html:root .md-cta.ghost { background: transparent; border-color: var(--linie); color: var(--negru); }
+html:root .md-warn { border-left-color: var(--negru); background: var(--gri); color: var(--negru) !important; }
+html:root :is(.md-lgrp, .md-row-name, .md-lcard .md-lpret, .md-step span, .md-total, .md-row-cat, .md-row-inclus) { color: var(--negru); }
+html:root .md-lgrp::after { background: var(--linie); }
+html:root :is(.md-row-price, .md-lcard .md-leur, .md-list-cnt, .md-total small) { color: var(--scris); }
+html:root .md-lcard { background: #fff; box-shadow: 0 0 0 1px var(--linie); }
+html:root .md-step button { border-color: var(--negru); color: var(--negru); }
+html:root .md-list-foot { background: #fff; border-top-color: var(--linie); box-shadow: 0 -6px 16px rgba(0,0,0,.08); }
+html:root .md-list-foot #md-clear { background: var(--negru); color: #fff; }
+html:root .md-bar { background: var(--negru); box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+html:root .md-bar-nr { color: var(--negru); }
