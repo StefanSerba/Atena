@@ -5473,3 +5473,12 @@ html, body, .bg-darkblack, .footer .footer-top, .navbar.nav-scroll { background-
 #menu .limbi .butn-light a { padding: 10px 20px; border: 1px solid #2f2f2f; border-radius: 26px; background: #2f2f2f; color: #d9b98a; }
 #menu .limbi .butn-light a.activ { background: #aa8453; border-color: #aa8453; color: #fff; }
 #menu .limbi .butn-light a::before, #menu .limbi .butn-light a::after { display: none; }
+
+/* ===== Antetul: logo în centru, săgeata înapoi în stânga, în oglindă cu butonul de meniu din dreapta (23.12.2026) ===== */
+.navbar .container { position: relative; }
+.navbar .logo-wrapper { position: relative; left: 50%; transform: translateX(-50%); }
+.inapoi { position: absolute; z-index: 1; left: 0; top: 15px; display: flex; align-items: center; width: 60px; height: 60px; padding-left: 17px; color: #fff; }
+.nav-scroll .inapoi, .inapoi:hover, .inapoi:focus-visible { color: #aa8453; }
+.inapoi svg { display: block; }
+@media (max-width: 991px) { .navbar .logo-wrapper, .nav-scroll .logo-wrapper { padding: 15px; } }
+@media (min-width: 992px) { .inapoi { left: 12px; top: 50%; margin-top: -30px; padding-left: 0; } }
