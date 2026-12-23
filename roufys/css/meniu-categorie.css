@@ -167,13 +167,13 @@ body.md-has-list .md-page { padding-bottom: 110px; }
 @media (min-width: 768px) { .md-bar { right: 24px; bottom: 24px; min-width: 0; } }
 
 /* ===== Fereastra produsului (23.12.2026), în stilul casetelor: poza sus cu × peste ea, categoria · gramajul, numele și prețul pe un rând,
-   linii fine, valorile nutriționale se desfac la apăsare, iar jos rămâne la vedere bara cu − 1 + ===== */
+   linii fine, valorile nutriționale se desfac la apăsare ===== */
 #md-detail { max-height: 92vh; max-height: 92dvh; padding: 0; }
 #md-detail .md-sheet-head { height: 0; padding: 0; border: 0; background: none; }
 html:root #md-detail .md-close { position: absolute; top: 12px; right: 12px; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50% !important; background: #fff; color: #1b1b1b; font-size: 24px; box-shadow: 0 1px 6px rgba(0,0,0,.18); }
 #md-detail #md-detail-img { height: auto; aspect-ratio: auto; }   /* poza se vede întreagă, netăiată; textul e sub ea, la derulare */
 html:root #md-detail #md-detail-img[src*="fara-poza"] { height: 170px; object-fit: cover; filter: invert(1); }   /* fără poză: logo negru pe alb, ca pe casete */
-#md-detail .md-sheet-pad { padding: 20px 18px 22px; }
+#md-detail .md-sheet-pad { padding: 20px 18px calc(26px + env(safe-area-inset-bottom, 0px)); }
 #md-detail.fara-foto .md-sheet-pad { padding-top: 26px; }
 html:root #md-detail .md-d-cat { color: #595959; font-size: 14px; line-height: 1.4; }
 #md-detail.fara-foto .md-d-cat { padding-right: 48px; }
@@ -196,11 +196,6 @@ html:root #md-detail .md-d-desfa b { color: #1b1b1b; font-weight: 600; }
 #md-detail .md-d-nutri p { padding-bottom: 16px; }
 #md-detail .md-nutri td { padding: 6px 0; }
 #md-detail .md-nutri tr:last-child td { border-bottom: 0; }
-#md-detail .md-d-bara { position: sticky; bottom: 0; z-index: 2; display: flex; gap: 10px; padding: 12px 18px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid #e2e2e2; background: #fff; }
-html:root #md-detail .md-d-cant { flex: 1; justify-content: space-between; display: flex; align-items: center; height: 50px; border-radius: 5px !important; background: #ececec; color: #1b1b1b; }
-#md-detail .md-d-cant button { width: 84px; height: 50px; padding: 0; border: 0; background: none; color: #1b1b1b; font-family: var(--text); font-size: 22px; line-height: 1; cursor: pointer; touch-action: manipulation; }
-#md-detail .md-d-cant button:disabled { color: #8a8a8a; cursor: default; }
-#md-detail .md-d-cant span { min-width: 24px; font-size: 17px; font-weight: 600; text-align: center; }
 @media (max-width: 359px) { #md-detail #md-detail-title { font-size: 25px; } }
 
 /* ===== Comanda mea (fostă „Lista mea”) – varianta 4 (20.12.2026): carduri cu poză, Băuturi / Mâncare, fără total; jos „Golește lista” ===== */

@@ -1692,18 +1692,9 @@
         [T.nutri[5], 'fibre'], [T.nutri[6], 'proteine'], [T.nutri[7], 'sare']
     ];
     // ---- fereastra produsului (23.12.2026): poza sus cu × peste ea, apoi categoria · gramajul, numele și prețul pe un rând,
-    // Ingrediente, Alergeni, valorile nutriționale care se desfac la apăsare și jos bara cu − 1 +.
+    // Ingrediente, Alergeni și valorile nutriționale care se desfac la apăsare. În listă se adaugă din butonul + de pe casetă.
     // Piesele vin din pagină (aceleași pe toate paginile); aici sunt doar așezate în ordinea nouă, o singură dată.
-    var dNutriWrap = null, dNutriBtn = null, dCantNr = null, dMinus = null, dPlus = null;
-    // − și + din fereastră schimbă direct „Comanda mea”, la fel ca butonul + de pe casetă
-    function deseneazaCantitatea() {
-        var p = dupaId[produsDetaliu], n = lista[produsDetaliu] || 0;
-        if (!p || !dCantNr) return;
-        dCantNr.textContent = n;
-        dMinus.disabled = n < 1;
-        dMinus.setAttribute('aria-label', T.scoate + p.nume);
-        dPlus.setAttribute('aria-label', T.adauga + p.nume + T.inLista);
-    }
+    var dNutriWrap = null, dNutriBtn = null;
     function desfaNutri(da) {
         dNutriWrap.classList.toggle('deschis', da);
         dNutriBtn.setAttribute('aria-expanded', da ? 'true' : 'false');
@@ -1741,18 +1732,6 @@
         eticheta.parentNode.removeChild(eticheta);
         [dNutriBtn, tabel, fara].forEach(function (e) { if (e) dNutriWrap.appendChild(e); });
         dNutriBtn.addEventListener('click', function () { desfaNutri(!dNutriWrap.classList.contains('deschis')); });
-        // jos, mereu la vedere: − 1 +
-        var bara = el('div', 'md-d-bara'), cant = el('div', 'md-d-cant');
-        dMinus = el('button', null, '−');
-        dCantNr = el('span');
-        dCantNr.setAttribute('aria-live', 'polite');
-        dPlus = el('button', null, '+');
-        dMinus.type = dPlus.type = 'button';
-        dMinus.addEventListener('click', function () { schimba(produsDetaliu, -1); });
-        dPlus.addEventListener('click', function () { schimba(produsDetaliu, 1); });
-        [dMinus, dCantNr, dPlus].forEach(function (e) { cant.appendChild(e); });
-        bara.appendChild(cant);
-        detail.appendChild(bara);
     }
     if (detail) asazaFereastra();
 
@@ -1782,7 +1761,6 @@
         document.getElementById('md-detail-cat').appendChild(el('span', null, CATEGORII[p.cat].nume));
         if (p.gramaj) document.getElementById('md-detail-cat').appendChild(document.createTextNode(' · ' + p.gramaj));
         detail.classList.toggle('fara-foto', !!p.randScris);
-        deseneazaCantitatea();
         var ingr = document.getElementById('md-detail-ingr');
         ingr.textContent = p.ingrediente || '';
         // fără ingrediente trecute: nu rămâne titlul „Ingrediente” singur
@@ -1924,7 +1902,6 @@
         document.getElementById('md-bar-count').textContent = T.lista + t.buc + (t.buc === 1 ? T.produs : T.produse);
         document.getElementById('md-bar-total').textContent = titluLista;   // pe pastilă: „Comanda mea”, nu totalul
         barNr.textContent = String(t.buc);
-        if (deschis === detail) deseneazaCantitatea();
         if (deschis === listPanel) {
             if (areLista) deseneazaLista(); else inchide();
         }
