@@ -452,3 +452,8 @@ html:root .casete-foto.mo-pagina .md-group .md-group-nota { color: #fff; font-si
 
 /* cu produse în listă, loc sub subsol ca „Comanda mea” să nu acopere textul de la capăt */
 @media (max-width: 991px) { .md-bar.show ~ .footer { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }
+
+/* Butonul „+” de pe casete (23.12.2026): gri deschis, ca poza și prețul să se vadă primele. Devine negru doar după ce ai ales produsul (− 1 +). */
+html:root .casete-foto.mo-pagina .md-add:not(.has-qty) { background: #ececec; }
+html:root .casete-foto.mo-pagina .md-add:not(.has-qty) .md-plus { color: #1b1b1b; }
+@media (hover: hover) { html:root .casete-foto.mo-pagina .md-add:not(.has-qty):hover { background: #dedede; } }

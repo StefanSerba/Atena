@@ -17,6 +17,11 @@
     <link rel="stylesheet" href="css/colturi.css?v=3" />
     <link rel="stylesheet" href="css/alb-negru.css?v=7" />
     <style>
+        /* limba aleasă: gri deschis, nu negru, ca să nu concureze cu bannerul; cealaltă e doar scris */
+        html:root .limbi .butn-light a { background: none !important; border-color: transparent !important; }
+        html:root .limbi .butn-light a, html:root .limbi .butn-light a span { color: #595959 !important; }
+        html:root .limbi .butn-light a.activ { background: #ececec !important; }
+        html:root .limbi .butn-light a.activ, html:root .limbi .butn-light a.activ span, html:root .limbi .butn-light a:hover span { color: #1b1b1b !important; }
         /* Meniurile ca două cercuri cu poză, cu numele dedesubt (23.12.2026), ca bannerul de sus să iasă în evidență. Mărimea se schimbă din --cerc.
            Ca să revii la casetele mari, șterge clasa mc-cercuri de pe .mc-lista. */
         .mc-cercuri { --cerc: min(43vw, 210px); grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; gap: 14px; padding-top: 16px; }
@@ -180,7 +185,7 @@
             if (document.querySelector('link[href^="css/meniu-categorie.css"]')) arata();
             else {
                 var l = document.createElement('link');
-                l.rel = 'stylesheet'; l.href = "css/meniu-categorie.css?v=96"; l.onload = arata;
+                l.rel = 'stylesheet'; l.href = "css/meniu-categorie.css?v=100"; l.onload = arata;
                 document.head.appendChild(l);
             }
             ["js/meniu-categorie.js?v=96"].forEach(function (src) {
@@ -197,7 +202,7 @@
         window.addEventListener('load', function () {
             if (!/^https?:$/.test(location.protocol) || !window.fetch || (navigator.connection && navigator.connection.saveData)) return;
             setTimeout(function () {
-                ["css/meniu-categorie.css?v=96", "js/meniu-categorie.js?v=96", "img/menu/fara-poza.jpg"].forEach(function (u) { fetch(u).catch(function () {}); });
+                ["css/meniu-categorie.css?v=100", "js/meniu-categorie.js?v=96", "img/menu/fara-poza.jpg"].forEach(function (u) { fetch(u).catch(function () {}); });
             }, 300);
         });
     })();
