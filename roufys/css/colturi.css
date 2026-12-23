@@ -8,8 +8,8 @@
 /* casetele și pozele rămân drepte; puțin rotunjite sunt butoanele și etichetele */
 .mc-buton, .pr-tag, .butn-light a, .md-chips button, .md-detalii, .md-add, .md-step button, .md-close, .md-cta, .md-bar, .md-bar-nr, .md-back-fix, .meniu-sageata, .navbar-toggler, .md-eticheta,
 .owl-nav button, .header .reservation .icon { border-radius: var(--colt) !important; }
-/* butonul + de pe casetele produselor e rotund */
-.casete-foto .md-add { border-radius: 20px !important; }
+/* butoanele de pe casetele produselor (Detalii și +) sunt rotunde */
+.casete-foto .md-detalii, .casete-foto .md-add { border-radius: 20px !important; }
 
 /* titlul categoriei: drept în stânga, unde e linia aurie */
 .md-group { border-radius: 0 var(--colt) var(--colt) 0 !important; }
