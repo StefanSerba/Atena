@@ -311,3 +311,5 @@ html[lang="en"] .mo-pagina .md-eur { margin-left: 2px; }
 /* ===== Descrierea de pe casetă pe cel mult două rânduri (textul se alege în js/meniu-categorie.js, descriereCaseta) ===== */
 .mo-pagina .md-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; text-overflow: clip; line-height: 1.4; padding-right: 4px; }
 .mo-pagina .md-meta { padding-top: 5px; }
+/* ===== Ce este felul, într-o propoziție, deasupra prețului din fereastra produsului (textele: DESPRE din js/meniu-categorie.js) ===== */
+#md-detail .md-detail-despre { margin: 0 0 12px; font-size: 17px; line-height: 1.45; color: #fff; }
