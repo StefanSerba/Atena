@@ -450,22 +450,13 @@ html:root .casete-foto.mo-pagina .md-group .md-group-nota { color: #fff; font-si
 .casete-foto.mo-pagina.md-page { padding-top: 90px; }
 .casete-foto.mo-pagina .md-chips { margin-bottom: 6px; }
 
-/* Bara de jos „Mâncare | Băuturi”, ca într-o aplicație (23.12.2026). Stă pe paginile de mâncare și de băuturi; linia albă arată unde ești.
-   Înălțimea se schimbă doar din --bara-jos. Ferestrele (detalii, Comanda mea) se deschid peste ea. */
-:root { --bara-jos: 56px; }
-.bara-jos { position: fixed; z-index: 95; left: 0; right: 0; bottom: 0; display: flex; padding-bottom: env(safe-area-inset-bottom, 0px); background: #1b1b1b; box-shadow: 0 -4px 18px rgba(0,0,0,.2); }
-.bara-jos a { flex: 1; display: flex; align-items: center; justify-content: center; height: var(--bara-jos); border-top: 3px solid transparent; padding-bottom: 3px; color: #bdbdbd; font-family: var(--text); font-size: 15px; font-weight: 500; line-height: 1; -webkit-tap-highlight-color: transparent; }
-.bara-jos a.activ { border-top-color: #fff; color: #fff; }
-.bara-jos a:focus-visible { outline: 2px solid #fff; outline-offset: -5px; color: #fff; }
-@media (hover: hover) { .bara-jos a:hover { color: #fff; } }
-/* pastila „Comanda mea” urcă deasupra barei, iar subsolul are loc sub el, ca să se vadă până la capăt */
-.bara-jos ~ .md-bar, .bara-jos ~ #md-comanda .md-bar { bottom: calc(var(--bara-jos) + 14px + env(safe-area-inset-bottom, 0px)); }
-.bara-jos ~ .footer { padding-bottom: calc(var(--bara-jos) + env(safe-area-inset-bottom, 0px)); }
-@media (min-width: 768px) {
-    .bara-jos { left: 50%; right: auto; bottom: 20px; width: 420px; margin-left: -210px; padding-bottom: 0; }
-    .bara-jos ~ .md-bar, .bara-jos ~ #md-comanda .md-bar { bottom: 24px; }
-    .bara-jos ~ .footer { padding-bottom: calc(var(--bara-jos) + 30px); }
-}
-@media (min-width: 768px) and (max-width: 991px) { .bara-jos ~ .md-bar, .bara-jos ~ #md-comanda .md-bar { bottom: calc(var(--bara-jos) + 34px); } }
-/* cu produse în listă, subsolul lasă loc și pentru pastilă */
-@media (max-width: 991px) { .bara-jos ~ .md-bar.show ~ .footer, .bara-jos ~ #md-comanda:not([hidden]) ~ .footer { padding-bottom: calc(var(--bara-jos) + 70px + env(safe-area-inset-bottom, 0px)); } }
+/* Iconița din stânga jos (23.12.2026): pe pagina de mâncare duce la băuturi, pe cea de băuturi duce la mâncare. În dreapta stă „Comanda mea”.
+   Ferestrele (detalii, Comanda mea) se deschid peste ea. */
+.iconita-jos { position: fixed; z-index: 95; left: 14px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 64px; height: 56px; border: 1px solid rgba(255,255,255,.22); border-radius: var(--colt) !important; background: #1b1b1b; color: #fff; font-family: var(--text); font-size: 12px; font-weight: 500; line-height: 1; box-shadow: 0 6px 20px rgba(0,0,0,.35); -webkit-tap-highlight-color: transparent; }
+.iconita-jos svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+a.iconita-jos:hover, a.iconita-jos:focus, a.iconita-jos:active { display: flex; color: #fff; }
+.iconita-jos:focus-visible { outline: 2px solid #1b1b1b; outline-offset: 2px; }
+@media (hover: hover) { .iconita-jos:hover { background: #333; } }
+@media (min-width: 768px) { .iconita-jos { left: 24px; bottom: 20px; } }
+/* loc sub subsol, ca iconița și „Comanda mea” să nu acopere textul de la capăt */
+@media (max-width: 991px) { .iconita-jos ~ .footer { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }
