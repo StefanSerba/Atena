@@ -1692,7 +1692,7 @@
         [T.nutri[5], 'fibre'], [T.nutri[6], 'proteine'], [T.nutri[7], 'sare']
     ];
     // ---- fereastra produsului (23.12.2026): poza sus cu × peste ea, apoi categoria · gramajul, numele și prețul pe un rând,
-    // Ingrediente, Alergeni și valorile nutriționale care se desfac la apăsare. În listă se adaugă din butonul + de pe casetă.
+    // Ingrediente, Alergeni și valorile nutriționale (deschise; se strâng din săgeată). În listă se adaugă din butonul + de pe casetă.
     // Piesele vin din pagină (aceleași pe toate paginile); aici sunt doar așezate în ordinea nouă, o singură dată.
     var dNutriWrap = null, dNutriBtn = null;
     function desfaNutri(da) {
@@ -1766,7 +1766,7 @@
         // fără ingrediente trecute: nu rămâne titlul „Ingrediente” singur
         [ingr, ingr.previousElementSibling].forEach(function (e) { if (e) e.style.display = p.ingrediente ? '' : 'none'; });
         document.getElementById('md-detail-alerg').textContent = p.alergeni || CATEGORII[p.cat].alergeni || T.alergeni;
-        desfaNutri(!p.nutri);   // fără valori trecute: „Detalii la personal” se vede direct
+        desfaNutri(true);   // mereu deschise când intri; se pot strânge din săgeată
         dNutriWrap.style.display = CATEGORII[p.cat].faraNutri ? 'none' : '';
         var adWrap = document.getElementById('md-detail-aditivi-wrap');
         if (adWrap) {

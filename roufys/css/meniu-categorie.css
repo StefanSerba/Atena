@@ -167,7 +167,7 @@ body.md-has-list .md-page { padding-bottom: 110px; }
 @media (min-width: 768px) { .md-bar { right: 24px; bottom: 24px; min-width: 0; } }
 
 /* ===== Fereastra produsului (23.12.2026), în stilul casetelor: poza sus cu × peste ea, categoria · gramajul, numele și prețul pe un rând,
-   linii fine, valorile nutriționale se desfac la apăsare ===== */
+   linii fine, valorile nutriționale deschise (se strâng din săgeată) ===== */
 #md-detail { max-height: 92vh; max-height: 92dvh; padding: 0; }
 #md-detail .md-sheet-head { height: 0; padding: 0; border: 0; background: none; }
 html:root #md-detail .md-close { position: absolute; top: 12px; right: 12px; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50% !important; background: #fff; color: #1b1b1b; font-size: 24px; box-shadow: 0 1px 6px rgba(0,0,0,.18); }
