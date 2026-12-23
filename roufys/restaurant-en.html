@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="css/plugins/bootstrap.min.css">
     <link rel="stylesheet" href="css/plugins/themify-icons.css">
     <link rel="stylesheet" href="css/plugins/flaticon.css">
-    <link rel="stylesheet" href="css/style.css?v=10" />
+    <link rel="stylesheet" href="css/style.css?v=11" />
     <link rel="stylesheet" href="css/colturi.css?v=3" />
     <link rel="stylesheet" href="css/alb-negru.css?v=2" />
     <style>
@@ -168,7 +168,7 @@
             if (document.querySelector('link[href^="css/meniu-categorie.css"]')) arata();
             else {
                 var l = document.createElement('link');
-                l.rel = 'stylesheet'; l.href = "css/meniu-categorie.css?v=79"; l.onload = arata;
+                l.rel = 'stylesheet'; l.href = "css/meniu-categorie.css?v=81"; l.onload = arata;
                 document.head.appendChild(l);
             }
             ["js/meniu-en.js?v=16", "js/meniu-categorie.js?v=77"].forEach(function (src) {
@@ -187,7 +187,7 @@
             // aceeași variantă de poză pe care a ales-o telefonul pentru casetele de mai sus
             var avif = /\.avif/.test((document.querySelector('.meniu-casete img') || {}).currentSrc || '');
             setTimeout(function () {
-                ["css/meniu-categorie.css?v=79", "js/meniu-en.js?v=16", "js/meniu-categorie.js?v=77", "img/menu/fara-poza.jpg", "img/menu/categories/bauturi-fresh." + (avif ? "avif" : "jpg")].forEach(function (u) { fetch(u).catch(function () {}); });
+                ["css/meniu-categorie.css?v=81", "js/meniu-en.js?v=16", "js/meniu-categorie.js?v=77", "img/menu/fara-poza.jpg", "img/menu/categories/bauturi-fresh." + (avif ? "avif" : "jpg")].forEach(function (u) { fetch(u).catch(function () {}); });
             }, 300);
         });
     })();
