@@ -17,8 +17,20 @@
     <link rel="stylesheet" href="css/colturi.css?v=3" />
     <link rel="stylesheet" href="css/alb-negru.css?v=7" />
     <style>
-        /* săgeata aurie din colțul casetelor „Meniu băuturi” / „Meniu mâncare”: arată că se poate apăsa */
-        /* toată caseta se poate apăsa: banda cu titlul lasă apăsarea să treacă la poza de dedesubt (care e link) */
+        /* Meniurile ca două cercuri cu poză, cu numele dedesubt (23.12.2026), ca bannerul de sus să iasă în evidență. Mărimea se schimbă din --cerc.
+           Ca să revii la casetele mari, șterge clasa mc-cercuri de pe .mc-lista. */
+        .mc-cercuri { --cerc: min(43vw, 210px); grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; gap: 14px; padding-top: 16px; }
+        .mc-cercuri .mc { height: auto; width: 100%; overflow: visible; background: none; }
+        .mc-cercuri .mc::after { display: none; }
+        .mc-cercuri .mc picture { position: relative; display: block; width: var(--cerc); max-width: 100%; aspect-ratio: 1; margin: 0 auto; overflow: hidden; border-radius: 50% !important; box-shadow: 0 8px 22px rgba(0,0,0,.2); }
+        .mc-cercuri .mc-text { position: static; padding-top: 16px; }
+        html:root .mc-cercuri .mc-nume { margin-bottom: 4px; color: #1b1b1b !important; text-shadow: none; font-size: 23px; }
+        html:root .mc-cercuri .mc .mc-buton { height: 32px; padding: 0; background: none; color: #595959; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+        html:root .mc-cercuri .mc:hover .mc-buton { color: #1b1b1b; }
+        .mc-cercuri .mc:focus-visible { outline-color: #1b1b1b; }
+        @media (max-width: 389px) { html:root .mc-cercuri .mc-nume { font-size: 21px; } }
+        @media (max-width: 359px) { html:root .mc-cercuri .mc-nume { font-size: 18px; } }
+        @media (min-width: 768px) { .mc-cercuri { --cerc: 300px; max-width: 860px; margin: 0 auto; gap: 40px; padding-top: 28px; } html:root .mc-cercuri .mc-nume { font-size: 32px; } html:root .mc-cercuri .mc .mc-buton { font-size: 16px; } }
     </style>
 </head>
 <body>
@@ -54,7 +66,7 @@
             <script src="js/promotii.js?v=5"></script>
             <script src="js/promotii-afisare.js?v=5"></script>
             <!-- Meniurile: poză mare, cu numele și butonul în mijloc -->
-            <div class="meniu-casete mc-lista">
+            <div class="meniu-casete mc-lista mc-cercuri">
                 <a class="mc" href="bauturi-en.html">
                     <picture><source type="image/avif" srcset="img/menu/categories/drinks.avif"><img src="img/menu/categories/drinks.jpg" width="740" height="504" fetchpriority="high" alt=""></picture>
                     <span class="mc-text">
@@ -63,7 +75,7 @@
                     </span>
                 </a>
                 <a class="mc" href="mancare-en.html">
-                    <picture><source type="image/avif" srcset="img/menu/mancare/carne/jerusalem-mixt.avif"><img src="img/menu/mancare/carne/jerusalem-mixt.jpg" width="800" height="600" loading="lazy" alt=""></picture>
+                    <picture><source type="image/avif" srcset="img/menu/mancare/carne/jerusalem-mixt.avif"><img src="img/menu/mancare/carne/jerusalem-mixt.jpg" width="800" height="600" style="object-position: 72% 50%" alt=""></picture>
                     <span class="mc-text">
                         <span class="mc-nume">Food menu</span>
                         <span class="mc-buton">See menu</span>
