@@ -1155,8 +1155,8 @@
     function punePozaMica(img, p) {
         if (PRODUSE_FARA_POZA.hasOwnProperty(p.id)) return puneLogo(img);
         var mare = poza(p);
-        // casetele mari (pagina Mâncare) au nevoie de poza mare: cea mică s-ar vedea neclar
-        if (!arePozeUsoare(mare) || document.querySelector('.casete-mari')) return punePoza(img, p);
+        // casetele mari și cele de pe tabletă / calculator au nevoie de poza mare: cea mică s-ar vedea neclar
+        if (!arePozeUsoare(mare) || document.querySelector(peTelefon ? '.casete-mari' : '.casete-mari, .casete-doua')) return punePoza(img, p);
         var v = POZE_NOI.hasOwnProperty(p.id) ? '?v=' + POZE_NOI[p.id] : '';
         var baza = CATEGORII[p.cat].poze + 'mini/' + p.id;
         incearcaPoze(img, [baza + '.avif' + v, baza + '.webp' + v, baza + '.jpg' + v, mare, FARA_POZA]);
