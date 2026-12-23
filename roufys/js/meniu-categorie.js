@@ -1155,8 +1155,8 @@
     function punePozaMica(img, p) {
         if (PRODUSE_FARA_POZA.hasOwnProperty(p.id)) return puneLogo(img);
         var mare = poza(p);
-        // casetele mari și cele de pe tabletă / calculator au nevoie de poza mare: cea mică s-ar vedea neclar
-        if (!arePozeUsoare(mare) || document.querySelector(peTelefon ? '.casete-mari' : '.casete-mari, .casete-doua')) return punePoza(img, p);
+        // pe tabletă și calculator caseta are nevoie de poza mare: cea mică s-ar vedea neclar
+        if (!arePozeUsoare(mare) || !peTelefon) return punePoza(img, p);
         var v = POZE_NOI.hasOwnProperty(p.id) ? '?v=' + POZE_NOI[p.id] : '';
         var baza = CATEGORII[p.cat].poze + 'mini/' + p.id;
         incearcaPoze(img, [baza + '.avif' + v, baza + '.webp' + v, baza + '.jpg' + v, mare, FARA_POZA]);
@@ -1320,6 +1320,10 @@
         body.appendChild(el('h2', 'md-name', p.nume));
         var meta = el('div', 'md-meta');
         meta.appendChild(el('span', 'md-gramaj', p.gramaj));
+        var metaPret = el('span', 'md-meta-pret', ' · ');   // „320 g · 59 lei”, sub nume (casete-foto în CSS)
+        metaPret.appendChild(el('b', null, lei(p.lei)));
+        meta.appendChild(metaPret);
+        if (EN) meta.appendChild(el('span', 'md-meta-eur', eur(p.eur)));   // euro pe casetă: doar la engleză
         body.appendChild(meta);
         var textEticheta = CATEGORII[p.cat].eticheta;
         if (textEticheta) {

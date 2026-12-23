@@ -5451,10 +5451,11 @@ h1, h2, h3, h4, h5, h6, .section-title, .section-title span, .footer-title { fon
 .services h4, .item .con h5, .item .con h5 a { font-weight: 500 !important; letter-spacing: -.01em; }
 @media (max-width: 767px) { .section-title { font-size: 34px; } }
 
-/* ===== Fundalul site-ului: același gri pe toate paginile (23.12.2026). Paginile cu produse îl au în css/meniu-categorie.css, tot #151515 ===== */
-html, body, .bg-darkblack, .footer .footer-top, .navbar.nav-scroll { background-color: #151515; }
-.footer .footer-bottom { background-color: #151515; border-top: 1px solid rgba(255,255,255,0.1); }
-@media (max-width: 991px) { .navbar .navbar-collapse { background-color: #151515; } }
+/* ===== Fundalul site-ului, pe toate paginile (23.12.2026). Culoarea se schimbă doar aici, la --fundal ===== */
+:root { --fundal: #1b1b1b; }
+html, body, .bg-darkblack, .footer .footer-top, .navbar.nav-scroll { background-color: var(--fundal); }
+.footer .footer-bottom { background-color: var(--fundal); border-top: 1px solid rgba(255,255,255,0.1); }
+@media (max-width: 991px) { .navbar .navbar-collapse { background-color: var(--fundal); } }
 
 /* ===== Pagina Meniu: casete mari cu poză, numele și butonul în mijloc (23.12.2026) ===== */
 .mc-lista { display: grid; gap: 14px; }
@@ -5474,11 +5475,7 @@ html, body, .bg-darkblack, .footer .footer-top, .navbar.nav-scroll { background-
 #menu .limbi .butn-light a.activ { background: #aa8453; border-color: #aa8453; color: #fff; }
 #menu .limbi .butn-light a::before, #menu .limbi .butn-light a::after { display: none; }
 
-/* ===== Antetul: logo în centru, săgeata înapoi în stânga, în oglindă cu butonul de meniu din dreapta (23.12.2026) ===== */
-.navbar .container { position: relative; }
-.navbar .logo-wrapper { position: relative; left: 50%; transform: translateX(-50%); }
-.inapoi { position: absolute; z-index: 1; left: 0; top: 15px; display: flex; align-items: center; width: 60px; height: 60px; padding-left: 17px; color: #fff; }
-.nav-scroll .inapoi, .inapoi:hover, .inapoi:focus-visible { color: #aa8453; }
-.inapoi svg { display: block; }
-@media (max-width: 991px) { .navbar .logo-wrapper, .nav-scroll .logo-wrapper { padding: 15px; } }
-@media (min-width: 992px) { .inapoi { left: 12px; top: 50%; margin-top: -30px; padding-left: 0; } }
+/* ===== Casetele de pe pagina Meniu și de pe pagina Băuturi: colțuri drepte și numele cu fontul casetelor (23.12.2026).
+   Fontul numelor se schimbă doar aici, la --nume, pentru toate casetele ===== */
+:root { --nume: 'Gilda Display', 'Outfit', serif; }
+.mc-nume, .meniu-casete .item .con h5, .meniu-casete .item .con h5 a, .pr-ban .pr-t { font-family: var(--nume) !important; font-weight: 400 !important; letter-spacing: 0 !important; }

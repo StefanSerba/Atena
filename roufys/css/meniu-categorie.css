@@ -246,7 +246,7 @@ body.md-has-list .md-page { padding-bottom: 110px; }
 /* tabletă în picioare: casetele de pe 2 coloane sunt mai înguste */
 @media (min-width: 768px) and (max-width: 991px) { .mo-pagina .md-open { gap: 11px; } .mo-pagina .md-open img { flex-basis: 96px; width: 96px; height: 96px; } .mo-pagina .md-desc { font-size: 13.5px; } }
 /* fundalul paginilor cu produse (body are clasa pagina-produse) și al paginii Băuturi: același gri ca restul site-ului (css/style.css) */
-body.pagina-produse, .mo-pagina.md-page, .mo-pagina .md-chips, .pagina-produse .nav-scroll, #menu.bg-darkblack:has(> .container > .md-back) { background-color: #151515; }
+body.pagina-produse, .mo-pagina.md-page, .mo-pagina .md-chips, .pagina-produse .nav-scroll, #menu.bg-darkblack:has(> .container > .md-back) { background-color: var(--fundal); }
 /* tabletă / calculator: casetele pe 2 coloane, pe ecrane mari pe 3 (ca pe roufys.com) */
 @media (min-width: 768px) {
     .mo-pagina .md-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -299,8 +299,8 @@ html[lang="en"] .mo-pagina .md-eur { margin-left: 2px; }
 .md-back.md-back-fix { position: fixed; left: 14px; bottom: 16px; z-index: 90; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 1.5px solid #aa8453; border-radius: 50%; background: #151515; color: #d9b98a; box-shadow: 0 6px 20px rgba(0,0,0,.6); }
 .md-back.md-back-fix:hover, .md-back.md-back-fix:focus-visible { background: #aa8453; color: #fff; }
 @media (min-width: 768px) { .md-back.md-back-fix { left: 24px; bottom: 24px; } }
-/* Linkul „← Meniuri” și săgeata fixă de jos sunt ascunse: săgeata înapoi stă acum în antet (.inapoi din css/style.css) */
-.md-back, .md-back.md-back-fix { display: none; }
+/* Săgeata înapoi e ascunsă momentan. Ca să reapară, șterge rândul de mai jos. */
+.md-back.md-back-fix { display: none; }
 /* Descrierile și prețul în euro puțin mai deschise, ca să se citească ușor și la lumină puternică (erau 0.72 și 0.55) */
 .mo-pagina .md-desc { color: rgba(255,255,255,0.86); }
 .mo-pagina .md-eur { color: rgba(255,255,255,0.72); }
@@ -377,85 +377,35 @@ html[lang="en"] .mo-pagina .md-eur { margin-left: 2px; }
 @media (max-width: 339px) { .mo-pagina .md-card { --poza: 64px; } .mo-pagina .md-pret b { font-size: 15px; } }
 @media (min-width: 412px) and (max-width: 767px) { .mo-pagina .md-card { --poza: 96px; } }   /* telefoane mai late: poza la lățimea dinainte */
 
-/* ===== Pagina Mâncare: casete mari ca pe pagina Meniu – poza pe toată caseta, numele și butoanele în mijloc, gramajul în stânga, prețul în dreapta (23.12.2026).
-   Se aplică doar unde secțiunea are clasa casete-mari (mancare.html, mancare-en.html). Fără ea, casetele redevin cele mici. ===== */
-.casete-mari.mo-pagina .md-card { display: block; height: 246px; padding: 0; border: 0; border-radius: 18px; overflow: hidden; }
-.casete-mari.mo-pagina .md-open { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.casete-mari.mo-pagina .md-open img { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; border-radius: 0; object-fit: cover; }
-.casete-mari.mo-pagina .md-open::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.78), rgba(0,0,0,.42) 42%, rgba(0,0,0,0) 74%); }
-.casete-mari.mo-pagina .md-body { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 66px; min-height: 0; padding: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.casete-mari.mo-pagina .md-name { font-size: 25px; line-height: 1.15; text-shadow: 0 1px 10px rgba(0,0,0,.85); }
-.casete-mari.mo-pagina .md-meta .md-gramaj, .casete-mari.mo-pagina .md-meta:not(.are-eticheta) { display: none; }
-.casete-mari.mo-pagina .md-meta { padding: 6px 0 0; }
-.casete-mari.mo-pagina .md-eticheta { background: rgba(0,0,0,.6); color: #ecd6b3; border-radius: 11px; padding: 3px 10px; }
-.casete-mari.mo-pagina .md-jos { z-index: 1; left: 16px; right: 16px; bottom: 16px; height: 38px; display: grid; grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr); align-items: center; gap: 8px; }
-.casete-mari.mo-pagina .md-detalii, .casete-mari.mo-pagina .md-add-text, .casete-mari.mo-pagina .md-add-text button { height: 38px; }
-.casete-mari.mo-pagina .md-detalii, .casete-mari.mo-pagina .md-add-text { grid-row: 1; border-radius: 19px; }
-.casete-mari.mo-pagina .md-detalii { grid-column: 2; padding: 0 14px; background: rgba(0,0,0,.6); color: #ecd6b3; font-size: 13px; }
-.casete-mari.mo-pagina .md-add-text { grid-column: 3; }
-.casete-mari.mo-pagina .md-plus-text { font-size: 13px; }
-.casete-mari.mo-pagina .md-add-text:not(.has-qty) .md-plus { padding: 0 14px; }
-.casete-mari.mo-pagina .md-add-text.has-qty button { width: 32px; }
-.casete-mari.mo-pagina .md-pret { display: contents; }
-.casete-mari.mo-pagina .md-pret .md-gramaj { display: block; grid-column: 1; grid-row: 1; margin: 0; text-align: left; font-size: 14px; letter-spacing: 0; word-spacing: 0; white-space: nowrap; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.9); }
-.casete-mari.mo-pagina .md-suma { grid-column: 4; grid-row: 1; min-width: 0; text-align: right; white-space: nowrap; line-height: 1.15; text-shadow: 0 1px 6px rgba(0,0,0,.9); }
-.casete-mari.mo-pagina .md-pret b { font-size: 18px; }
-@media (hover: hover) { .casete-mari.mo-pagina .md-open img { transition: transform .5s; } .casete-mari.mo-pagina .md-card:hover .md-open img { transform: scale(1.04); } .casete-mari.mo-pagina .md-detalii:hover { background: #aa8453; color: #fff; } }
-/* telefoane înguste și tabletă în picioare: butoane mai strânse */
-@media (max-width: 389px), (min-width: 768px) and (max-width: 991px), (min-width: 1200px) and (max-width: 1399px) {
-    .casete-mari.mo-pagina .md-jos { left: 12px; right: 12px; gap: 6px; }
-    .casete-mari.mo-pagina .md-detalii, .casete-mari.mo-pagina .md-add-text:not(.has-qty) .md-plus { padding: 0 11px; }
-    .casete-mari.mo-pagina .md-add-text.has-qty button { width: 28px; }
-    .casete-mari.mo-pagina .md-pret b { font-size: 16.5px; }
-    .casete-mari.mo-pagina .md-pret .md-gramaj { font-size: 13px; }
-}
-@media (max-width: 339px) {
-    .casete-mari.mo-pagina .md-jos { left: 9px; right: 9px; gap: 5px; }
-    .casete-mari.mo-pagina .md-detalii, .casete-mari.mo-pagina .md-add-text:not(.has-qty) .md-plus { padding: 0 8px; }
-    .casete-mari.mo-pagina .md-detalii, .casete-mari.mo-pagina .md-plus-text { font-size: 12px; }
-    .casete-mari.mo-pagina .md-pret b { font-size: 15px; }
-    .casete-mari.mo-pagina .md-pret .md-gramaj { font-size: 12px; }
-}
-
-/* ===== Pagina Mâncare: două casete pe rând – poza sus, numele, gramajul în stânga și prețul în dreapta, apoi Detalii și + (23.12.2026).
-   Se aplică unde secțiunea are clasa casete-doua (mancare.html, mancare-en.html). Pentru casetele mari de dinainte, scrie acolo casete-mari. ===== */
-.casete-doua.mo-pagina .md-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.casete-doua.mo-pagina .md-card { display: flex; flex-direction: column; padding: 6px; border-radius: 18px; }
-.casete-doua.mo-pagina .md-open { flex: 1 1 auto; display: flex; flex-direction: column; align-items: stretch; gap: 0; width: 100%; }
-.casete-doua.mo-pagina .md-open img { flex: none; width: 100%; height: auto; min-height: 0; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 13px; }
-.casete-doua.mo-pagina .md-body { flex: 1 1 auto; min-height: 0; padding: 10px 5px 0; }
-.casete-doua.mo-pagina .md-name { font-size: 17px; line-height: 1.2; }
-.casete-doua.mo-pagina .md-body .md-gramaj, .casete-doua.mo-pagina .md-meta:not(.are-eticheta) { display: none; }
-.casete-doua.mo-pagina .md-meta { padding: 5px 0 0; }
-.casete-doua.mo-pagina .md-eticheta { padding: 0; background: none; font-size: 11.5px; line-height: 1.3; white-space: normal; }
-.casete-doua.mo-pagina .md-eticheta svg { display: none; }
-.casete-doua.mo-pagina .md-jos { position: static; height: auto; padding: 8px 5px 5px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 9px 6px; }
-.casete-doua.mo-pagina .md-pret { display: contents; }
-.casete-doua.mo-pagina .md-pret .md-gramaj { display: block; grid-column: 1; grid-row: 1; margin: 0; align-self: start; padding-top: 2px; line-height: 1.2; text-align: left; font-size: 13px; letter-spacing: 0; word-spacing: 0; white-space: nowrap; color: rgba(255,255,255,0.78); }
-.casete-doua.mo-pagina .md-suma { grid-column: 2; grid-row: 1; min-width: 0; text-align: right; white-space: nowrap; line-height: 1.15; }
-.casete-doua.mo-pagina .md-pret b { font-size: 17px; }
-.casete-doua.mo-pagina .md-detalii { grid-column: 1; grid-row: 2; height: 38px; padding: 0 12px; border-radius: 19px; font-size: 13px; }
-.casete-doua.mo-pagina .md-add-text { grid-column: 2; grid-row: 2; justify-self: end; height: 38px; border-radius: 19px; }
-.casete-doua.mo-pagina .md-add-text button { height: 38px; }
-.casete-doua.mo-pagina .md-plus-text { display: none; }   /* doar +, ca să încapă lângă Detalii */
-.casete-doua.mo-pagina .md-add-text:not(.has-qty) .md-plus { width: 38px; padding: 0; justify-content: center; font-size: 21px; }
-.casete-doua.mo-pagina .md-add-text.has-qty button { width: 26px; }
-@media (max-width: 374px) {
-    .casete-doua.mo-pagina .md-grid { gap: 10px; }
-    .casete-doua.mo-pagina .md-name { font-size: 16px; }
-    .casete-doua.mo-pagina .md-body { padding-left: 3px; padding-right: 3px; }
-    .casete-doua.mo-pagina .md-jos { padding-left: 3px; padding-right: 3px; gap: 8px 4px; }
-    .casete-doua.mo-pagina .md-detalii { padding: 0 9px; font-size: 12px; }
-    .casete-doua.mo-pagina .md-add-text.has-qty button { width: 22px; }
-}
-@media (min-width: 375px) and (max-width: 389px) { .casete-doua.mo-pagina .md-detalii { padding: 0 10px; } .casete-doua.mo-pagina .md-add-text.has-qty button { width: 24px; } }
-@media (max-width: 339px) { .casete-doua.mo-pagina .md-detalii { padding: 0 7px; } .casete-doua.mo-pagina .md-add-text.has-qty button { width: 20px; } }
+/* ===== Casetele produselor, două pe rând (23.12.2026): poza sus, lipită de margini, numele, „320 g · 59 lei”, eticheta și + rotund în colț.
+   Fereastra cu detalii se deschide când apeși pe casetă. Se aplică unde secțiunea are clasa casete-foto (mâncare și băuturi, română și engleză). ===== */
+.casete-foto.mo-pagina .md-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.casete-foto.mo-pagina .md-card { display: flex; flex-direction: column; padding: 0; border: 0; background: #262626; font-family: 'Barlow', 'Inter', sans-serif; }
+.casete-foto.mo-pagina .md-open { flex: 1 1 auto; display: flex; flex-direction: column; align-items: stretch; gap: 0; width: 100%; }
+.casete-foto.mo-pagina .md-open img { flex: none; width: 100%; height: auto; min-height: 0; aspect-ratio: 4 / 3; object-fit: cover; }
+.casete-foto.mo-pagina .md-body { flex: none; display: block; min-height: 0; padding: 11px 12px 58px; }
+.casete-foto.mo-pagina .md-name { margin: 0 0 5px; text-wrap: balance; font-family: var(--nume); font-size: 17px; line-height: 1.28; font-weight: 400 !important; letter-spacing: 0; }
+.casete-foto.mo-pagina .md-meta, .casete-foto.mo-pagina .md-meta:not(.are-eticheta) { display: block; margin: 0; padding: 0; font-family: inherit; font-size: 14px; line-height: 1.4; letter-spacing: 0; word-spacing: 0; color: rgba(255,255,255,0.72); }
+.casete-foto.mo-pagina .md-meta .md-gramaj { display: inline; margin: 0; font-size: inherit; font-weight: 400; color: inherit; }
+.md-meta-pret { display: none; }
+.casete-foto .md-meta-pret { display: inline; white-space: nowrap; }
+.casete-foto.mo-pagina .md-meta .md-meta-pret b { margin: 0; font-family: inherit; font-size: 16px; font-weight: 400; color: #fff; }
+.casete-foto .md-meta-eur { display: block; font-size: 12.5px; color: rgba(255,255,255,0.62); }
+.casete-foto.mo-pagina .md-meta .md-eticheta { display: flex; width: fit-content; max-width: calc(100% + 8px); margin: 7px -8px 0 0; padding: 3px 6px; gap: 4px; font-size: 11.5px; line-height: 1.3; letter-spacing: -.1px; white-space: normal; }
+/* rândul de jos: doar + (după adăugare: − 1 +) */
+.casete-foto.mo-pagina .md-jos { left: auto; right: 10px; bottom: 10px; height: 40px; }
+.casete-foto.mo-pagina .md-detalii, .casete-foto.mo-pagina .md-pret, .casete-foto.mo-pagina .md-plus-text { display: none; }
+.casete-foto.mo-pagina .md-add-text, .casete-foto.mo-pagina .md-add-text button { height: 40px; }
+.casete-foto.mo-pagina .md-add-text:not(.has-qty) .md-plus { justify-content: center; width: 40px; padding: 0; font-size: 22px; }
+.casete-foto.mo-pagina .md-add-text.has-qty button { width: 38px; }
+@media (max-width: 374px) { .casete-foto.mo-pagina .md-grid { gap: 10px; } .casete-foto.mo-pagina .md-body { padding-left: 10px; padding-right: 10px; } .casete-foto.mo-pagina .md-name { font-size: 16px; } .casete-foto.mo-pagina .md-meta .md-eticheta { padding: 3px 6px; font-size: 11px; } }
 @media (min-width: 768px) {
-    .casete-doua.mo-pagina .md-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .casete-doua.mo-pagina .md-card { padding: 7px; }
-    .casete-doua.mo-pagina .md-name { font-size: 19px; }
-    .casete-doua.mo-pagina .md-plus-text { display: inline; font-size: 13px; }
-    .casete-doua.mo-pagina .md-add-text:not(.has-qty) .md-plus { width: auto; padding: 0 14px; font-size: 17px; }
-    .casete-doua.mo-pagina .md-add-text.has-qty button { width: 32px; }
+    .casete-foto.mo-pagina .md-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .casete-foto.mo-pagina .md-body { padding: 15px 16px 62px; }
+    .casete-foto.mo-pagina .md-name { font-size: 20px; }
+    .casete-foto.mo-pagina .md-meta { font-size: 15px; }
+    .casete-foto.mo-pagina .md-meta .md-meta-pret b { font-size: 17px; }
 }
-@media (min-width: 992px) { .casete-doua.mo-pagina .md-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 992px) { .casete-foto.mo-pagina .md-grid { gap: 24px; } }
+/* același font la numele produsului în fereastra cu detalii și în „Comanda mea” */
+#md-detail-title, .md-row-name { font-family: var(--nume); font-weight: 400 !important; letter-spacing: 0; }

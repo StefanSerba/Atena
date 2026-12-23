@@ -1,16 +1,15 @@
-/* ===== Colțurile de pe tot site-ul: puțin rotunjite (23.12.2026) =====
+/* ===== Colțurile de pe tot site-ul (23.12.2026): casetele drepte, butoanele puțin rotunjite =====
    Mărimea se schimbă doar aici, la --colt: 0 = drepte, 4px = puțin rotunjite, 18px = rotunde. */
 :root { --colt: 4px; }
 
 /* benzile late cât ecranul rămân drepte */
 *, *::before, *::after { border-radius: 0 !important; }
 
-/* casete și poze */
-.mc, .pr-ban, .md-card, .md-card img, .md-lcard, .md-lcard-img, #menu .meniu-casete .item, .about img,
-/* butoane și etichete */
+/* casetele și pozele rămân drepte; puțin rotunjite sunt butoanele și etichetele */
 .mc-buton, .pr-tag, .butn-light a, .md-chips button, .md-detalii, .md-add, .md-step button, .md-close, .md-cta, .md-bar, .md-bar-nr, .md-back-fix, .meniu-sageata, .navbar-toggler, .md-eticheta,
 .owl-nav button, .header .reservation .icon { border-radius: var(--colt) !important; }
-#menu .meniu-casete .item { overflow: hidden; }
+/* butonul + de pe casetele produselor e rotund */
+.casete-foto .md-add { border-radius: 20px !important; }
 
 /* titlul categoriei: drept în stânga, unde e linia aurie */
 .md-group { border-radius: 0 var(--colt) var(--colt) 0 !important; }
