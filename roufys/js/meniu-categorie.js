@@ -1124,8 +1124,6 @@
         'jose-cuervo-silver', 'jose-cuervo-gold', 'remy-martin-vsop', 'remy-martin-xo', 'hennessy', 'cointreau', 'amaretto-disaronno',
         'chambord', 'limoncello', 'baileys', 'passoa', 'kahlua', 'martini-rosso', 'martini-bianco', 'campari', 'jagermeister', 'aperol',
         'fernet-branca', 'limoncello-bitter',
-        // Supe & Salate
-        'daily-soup',
         // Platouri
         'combo-supreme',
         // Kids (evenimente 10+ copii)
