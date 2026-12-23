@@ -995,7 +995,7 @@
     var EN = document.documentElement.lang === 'en';
     var T = EN ? {
         btnDetalii: 'Details', btnAdauga: 'Add', toate: 'All', sectiuni: 'Sections', detalii: ' – details', scoate: 'Remove one ', adauga: 'Add ', inLista: ' to your list',
-        inclus: ' · included · ', lista: 'My order · ', produs: ' item', produse: ' items',
+        inclus: ' · included · ', produs: ' item', produse: ' items',
         alergeni: 'Contains allergens – please ask our staff',
         tva: 'Price in lei (RON), VAT included · the euro amount is approximate.',
         tvaTotal: 'VAT included',
@@ -1004,7 +1004,7 @@
         oraMicDejun: 'until 12:00'
     } : {
         btnDetalii: 'Detalii', btnAdauga: 'Adaugă', toate: 'Toate', sectiuni: 'Secțiuni', detalii: ' – detalii', scoate: 'Scoate un ', adauga: 'Adaugă ', inLista: ' în listă',
-        inclus: ' · inclus · ', lista: 'Comanda mea · ', produs: ' produs', produse: ' produse',
+        inclus: ' · inclus · ', produs: ' produs', produse: ' produse',
         alergeni: ALERGENI_IMPLICIT,
         tva: 'Preț în lei (RON), TVA inclus.',
         tvaTotal: 'TVA inclus',
@@ -1040,8 +1040,8 @@
     }
 
     var grid = document.getElementById('md-grid');
-    // Paginile Meniu, Băuturi și Mâncare n-au produse, dar au pastila „Comanda mea” (dreapta jos) și lista
-    var doarLista = !grid && !!document.getElementById('md-bar');
+    // Pagina Meniu n-are produse, dar are „Comanda mea” (coșul din antet, când lista nu e goală)
+    var doarLista = !grid && !!document.getElementById('md-list');
     if (!grid && !doarLista) return;
     // Varianta 21.12.2026: toată mâncarea pe o singură pagină (mancare.html pe telefon, data-categorie="toata-mancarea"),
     // categoriile una sub alta, în ordinea de pe pagina Mâncare
@@ -1806,15 +1806,6 @@
     }
 
     // ---- lista mea ----
-    var bar = document.getElementById('md-bar');
-    // pastila din dreapta: iconiță de sacoșă cu numărul de produse
-    var barNr = el('i', 'md-bar-nr');
-    var barIc = el('span', 'md-bar-ic');
-    barIc.setAttribute('aria-hidden', 'true');
-    barIc.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>';
-    barIc.appendChild(barNr);
-    bar.firstElementChild.insertBefore(barIc, bar.firstElementChild.firstChild);
-    bar.addEventListener('click', function () { citesteLista(); deseneazaLista(); deschide(listPanel); });
     document.getElementById('md-clear').addEventListener('click', function () {
         lista = {};
         salveaza();
@@ -1908,7 +1899,7 @@
     }
 
     // ---- Lupa și coșul din antet + căutarea (23.12.2026) ----
-    // Apar pe paginile cu produse (Mâncare, Băuturi). Căutarea merge în toată mâncarea și toate băuturile, după nume, categorie și ingrediente;
+    // Lupa apare pe paginile cu produse (Mâncare, Băuturi); coșul și pe pagina Meniu, când lista nu e goală. Căutarea merge în toată mâncarea și toate băuturile, după nume, categorie și ingrediente;
     // nu contează diacriticele sau literele mari, iar dacă nu găsește nimic exact, încearcă și cu mici greșeli de scriere.
     var CT = EN ? { cauta: 'Search the menu', loc: 'Dish, drink or ingredient', inchide: 'Close', sterge: 'Clear', nimic: 'Nothing found for ', aproape: 'No exact match. Did you mean:',
         unul: ' result', multe: ' results', are: 'Contains: ', incearca: 'Try:', idei: ['chicken', 'burger', 'pasta', 'salad', 'coffee', 'wine'] }
@@ -2070,14 +2061,16 @@
         bLupa.setAttribute('aria-haspopup', 'dialog');
         bCos.setAttribute('aria-haspopup', 'dialog');
         bLupa.innerHTML = LUPA;
-        bCos.innerHTML = barIc.querySelector('svg').outerHTML;
+        bCos.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>';
         cosNr = el('i', 'md-sus-nr');
         bCos.appendChild(cosNr);
         bLupa.addEventListener('click', function () { deschideCautarea('', false); });
         bCos.addEventListener('click', function () { citesteLista(); deseneazaLista(); deschide(listPanel); });
-        sus.appendChild(bLupa);
+        if (!doarLista) sus.appendChild(bLupa);
         sus.appendChild(bCos);
+        if (doarLista) sus.style.visibility = 'hidden';   // pe pagina Meniu stilurile vin după: se vede abia când sunt gata (vezi .md-sus în css)
         toggler.parentNode.insertBefore(sus, toggler);
+        if (doarLista) return;   // căutarea are nevoie de fereastra produsului, care e doar pe Mâncare și Băuturi
 
         cautaPanel = el('div', 'md-sheet');
         cautaPanel.id = 'md-cauta';
@@ -2112,7 +2105,7 @@
         cautaSterge.addEventListener('click', function () { cautaCamp.value = ''; cauta(); cautaCamp.focus(); });
         gata.addEventListener('click', inchide);
     }
-    if (!doarLista && listPanel) faAntetul();
+    if (listPanel) faAntetul();
 
     function actualizeaza() {
         catCurenta.produse.forEach(function (p) {
@@ -2123,12 +2116,8 @@
         });
         var t = totaluri();
         var areLista = t.buc > 0;
-        bar.classList.toggle('show', areLista);
-        document.body.classList.toggle('md-has-list', areLista);
-        document.getElementById('md-bar-count').textContent = T.lista + t.buc + (t.buc === 1 ? T.produs : T.produse);
-        document.getElementById('md-bar-total').textContent = titluLista;   // pe pastilă: „Comanda mea”, nu totalul
-        barNr.textContent = String(t.buc);
         if (cosNr) {   // coșul din antet
+            if (doarLista) cosNr.parentNode.hidden = !areLista;   // pe pagina Meniu, coșul apare doar dacă ai adăugat ceva
             cosNr.textContent = areLista ? String(t.buc) : '';
             cosNr.parentNode.setAttribute('aria-label', titluLista + (areLista ? ' · ' + t.buc + (t.buc === 1 ? T.produs : T.produse) : ''));
         }

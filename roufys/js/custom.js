@@ -23,8 +23,8 @@
 ----------------------------------------------------- */
 
 // „Comanda mea” rămâne cât timp te plimbi prin meniu (Meniu, Băuturi, Mâncare și paginile cu produse).
-// Pe orice altă pagină (Acasă, Contact, Termeni…), adică unde nu există butonul „Comanda mea”, lista se golește.
-try { if (!document.getElementById('md-bar')) localStorage.removeItem('black-lista-mea'); } catch (e) {}
+// Pe orice altă pagină (Acasă, Contact, Termeni…), adică unde nu există fereastra „Comanda mea”, lista se golește.
+try { if (!document.getElementById('md-list')) localStorage.removeItem('black-lista-mea'); } catch (e) {}
 
 // Owl Carousel și Waypoints se încarcă doar pe paginile de start (index.html, index-en.html), singurele care le folosesc.
 // Pe celelalte pagini, apelurile de mai jos către ele nu fac nimic (fără rândurile acestea, scriptul s-ar opri cu eroare).

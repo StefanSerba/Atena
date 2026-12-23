@@ -91,10 +91,6 @@
     </section>
     <!-- My order: the button bottom right (only when the list has products) -->
     <div id="md-comanda" hidden>
-        <button type="button" class="md-bar" id="md-bar" aria-haspopup="dialog">
-            <span><span id="md-bar-count"></span><small>View list</small></span>
-            <span class="md-bar-total" id="md-bar-total"></span>
-        </button>
         <div class="md-backdrop" id="md-backdrop"></div>
         <div class="md-sheet" id="md-list" role="dialog" aria-modal="true" aria-labelledby="md-list-title">
             <div class="md-sheet-head">
@@ -168,7 +164,7 @@
     <!-- jQuery -->
     <script src="js/jquery-3.7.1.min.js" defer></script>
     <script src="js/bootstrap.min.js" defer></script>
-    <script src="js/custom.js?v=6" defer></script>
+    <script src="js/custom.js?v=7" defer></script>
 
     <!-- „Comanda mea”: codul se încarcă doar dacă ai deja produse în listă, ca pagina să se deschidă repede la prima vizită (QR) -->
     <script>
@@ -185,10 +181,10 @@
             if (document.querySelector('link[href^="css/meniu-categorie.css"]')) arata();
             else {
                 var l = document.createElement('link');
-                l.rel = 'stylesheet'; l.href = "css/meniu-categorie.css?v=108"; l.onload = arata;
+                l.rel = 'stylesheet'; l.href = "css/meniu-categorie.css?v=109"; l.onload = arata;
                 document.head.appendChild(l);
             }
-            ["js/meniu-en.js?v=16", "js/meniu-categorie.js?v=108"].forEach(function (src) {
+            ["js/meniu-en.js?v=16", "js/meniu-categorie.js?v=109"].forEach(function (src) {
                 var j = document.createElement('script');
                 j.src = src; j.async = false;   // în ordine
                 document.body.appendChild(j);
@@ -202,7 +198,7 @@
         window.addEventListener('load', function () {
             if (!/^https?:$/.test(location.protocol) || !window.fetch || (navigator.connection && navigator.connection.saveData)) return;
             setTimeout(function () {
-                ["css/meniu-categorie.css?v=108", "js/meniu-en.js?v=16", "js/meniu-categorie.js?v=108", "img/menu/fara-poza.jpg"].forEach(function (u) { fetch(u).catch(function () {}); });
+                ["css/meniu-categorie.css?v=109", "js/meniu-en.js?v=16", "js/meniu-categorie.js?v=109", "img/menu/fara-poza.jpg"].forEach(function (u) { fetch(u).catch(function () {}); });
             }, 300);
         });
     })();

@@ -57,12 +57,6 @@
 .md-add.has-qty .md-minus, .md-add.has-qty .md-qty { display: inline-block; }
 
 /* Bara de jos – Lista mea */
-.md-bar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 900; display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border: 0; border-radius: 10px; background: #aa8453; color: #fff; font-family: var(--text); font-size: 16px; box-shadow: 0 6px 24px rgba(0,0,0,0.5); cursor: pointer; text-align: left; }
-.md-bar.show { display: flex; }
-.md-bar small { display: block; font-size: 12px; opacity: .85; }
-.md-bar .md-bar-total { font-size: 18px; white-space: nowrap; }
-@media (min-width: 768px) { .md-bar { left: auto; right: 24px; bottom: 24px; min-width: 340px; } }
-body.md-has-list .md-page { padding-bottom: 110px; }
 
 /* Panouri (detalii produs + lista) */
 .md-backdrop { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.65); display: none; }
@@ -158,13 +152,6 @@ body.md-has-list .md-page { padding-bottom: 110px; }
 
 
 /* ===== Bara „Lista mea” ca pastilă mică în dreapta (variantă 19.12.2026) ===== */
-.md-bar { left: auto; right: 14px; bottom: 16px; min-width: 0; border-radius: 999px; padding: 10px 18px 10px 14px; gap: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.6); }
-.md-bar > span:first-child { display: flex; align-items: center; }
-.md-bar #md-bar-count, .md-bar > span:first-child small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* textul rămâne pentru cititoarele de ecran */
-.md-bar-ic { position: relative; display: flex; }
-.md-bar-nr { position: absolute; top: -9px; right: -13px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #fff; color: #aa8453; font-style: normal; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
-.md-bar .md-bar-total { font-size: 16px; }
-@media (min-width: 768px) { .md-bar { right: 24px; bottom: 24px; min-width: 0; } }
 
 /* ===== Fereastra produsului (23.12.2026), în stilul casetelor: poza sus cu × peste ea, categoria · gramajul, numele și prețul pe un rând,
    linii fine, valorile nutriționale deschise (se strâng din săgeată) ===== */
@@ -452,8 +439,6 @@ html:root .casete-foto.mo-pagina .md-group .md-group-nota { color: #fff; font-si
 .casete-foto.mo-pagina.md-page { padding-top: 90px; }
 .casete-foto.mo-pagina .md-chips { margin-bottom: 6px; }
 
-/* cu produse în listă, loc sub subsol ca „Comanda mea” să nu acopere textul de la capăt */
-@media (max-width: 991px) { .md-bar.show ~ .footer { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }
 
 /* ===== Casetele produselor (23.12.2026): contur fin gri cu colțuri puțin rotunjite, „200 g · Detalii” sub nume, prețul jos în stânga
    și butonul + gri deschis în dreapta. Mărimea casetei și a pozei e aceeași ca înainte ===== */
@@ -481,11 +466,11 @@ html:root .casete-foto.mo-pagina .md-add button, html:root .casete-foto.mo-pagin
 @media (hover: hover) { html:root .casete-foto.mo-pagina .md-add:not(.has-qty):hover { background: #dedede; } }
 
 /* ===== Lupa și coșul din antet + fereastra de căutare (23.12.2026) ===== */
-.md-sus { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.md-sus { visibility: visible !important; display: flex; align-items: center; gap: 2px; margin-left: auto; }
 html:root .navbar .md-sus-b { position: relative; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; margin: 0; padding: 0; border: 0; background: none; color: #fff !important; cursor: pointer; }
 .md-sus-b svg { width: 25px; height: 25px; }
 html:root .md-sus-nr { position: absolute; top: 3px; right: 2px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px !important; background: #fff; color: #1b1b1b; font: 600 11px/18px var(--text); text-align: center; }
-.md-sus-nr:empty { display: none; }
+.md-sus-nr:empty, html:root .navbar .md-sus-b[hidden] { display: none; }
 @media (min-width: 992px) { .md-sus { order: 3; margin-left: 18px; } }
 @media (hover: hover) { html:root .navbar .md-sus-b:hover { color: #cfcfcf !important; } }
 .md-sus-b:focus-visible, #md-cauta button:focus-visible { outline: 2px solid #8a8a8a !important; outline-offset: -2px; }
@@ -523,3 +508,11 @@ html:root #md-cauta .md-step button { width: 40px; height: 40px; border: 0; colo
 html:root .md-c-idei button { height: 40px; padding: 0 16px; border: 0; border-radius: var(--colt) !important; background: #f1f1f1; color: #1b1b1b; font: 500 15px/1 var(--text); cursor: pointer; }
 html:root #md-list .md-lista-goala { padding: 18px 0 26px; font-size: 16px; }
 @media (min-width: 768px) { #md-cauta { top: 50%; bottom: auto; width: 620px; height: min(680px, 86vh); border-radius: 5px !important; } .md-c-cap { padding: 18px 12px 12px 22px; } html:root #md-cauta .md-c-stare { padding: 0 22px 8px; } .md-c-rez { padding-left: 22px; padding-right: 22px; } }
+
+/* ===== Butonul de jos din dreapta: de la Mâncare la Băuturi și invers (23.12.2026) ===== */
+html:root .md-spre, html:root .md-spre:hover { position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 900; display: flex; align-items: center; gap: 9px; height: 48px; padding: 0 18px 0 14px; border-radius: var(--colt) !important; background: #1b1b1b; color: #fff; font: 500 16px/1 var(--text); text-decoration: none; box-shadow: 0 0 0 1px rgba(255,255,255,.22), 0 6px 20px rgba(0,0,0,.3); }
+.md-spre svg { flex: none; }
+.md-spre:focus-visible { outline: 2px solid #1b1b1b; outline-offset: 3px; }
+@media (hover: hover) { html:root .md-spre:hover { background: #333; } }
+@media (min-width: 768px) { html:root .md-spre, html:root .md-spre:hover { right: 24px; bottom: 24px; } }
+@media (max-width: 991px) { .md-spre ~ .footer { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }   /* loc sub subsol, ca butonul să nu acopere textul de la capăt */
