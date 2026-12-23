@@ -509,10 +509,8 @@ html:root .md-c-idei button { height: 40px; padding: 0 16px; border: 0; border-r
 html:root #md-list .md-lista-goala { padding: 18px 0 26px; font-size: 16px; }
 @media (min-width: 768px) { #md-cauta { top: 50%; bottom: auto; width: 620px; height: min(680px, 86vh); border-radius: 5px !important; } .md-c-cap { padding: 18px 12px 12px 22px; } html:root #md-cauta .md-c-stare { padding: 0 22px 8px; } .md-c-rez { padding-left: 22px; padding-right: 22px; } }
 
-/* ===== Butonul de jos din dreapta: de la Mâncare la Băuturi și invers (23.12.2026) ===== */
-html:root .md-spre, html:root .md-spre:hover { position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 900; display: flex; align-items: center; gap: 9px; height: 48px; padding: 0 18px 0 14px; border-radius: var(--colt) !important; background: #1b1b1b; color: #fff; font: 500 16px/1 var(--text); text-decoration: none; box-shadow: 0 0 0 1px rgba(255,255,255,.22), 0 6px 20px rgba(0,0,0,.3); }
-.md-spre svg { flex: none; }
+/* ===== Eticheta de pe marginea din dreapta: de la Mâncare la Băuturi și invers (23.12.2026) ===== */
+html:root .md-spre, html:root .md-spre:hover { position: fixed; right: 0; top: 52%; z-index: 900; display: flex; align-items: center; justify-content: center; width: 30px; padding: 14px 0; writing-mode: vertical-rl; transform: rotate(180deg); border-radius: 0 var(--colt) var(--colt) 0 !important; background: #1b1b1b; color: #fff; font: 500 14.5px/1 var(--text); letter-spacing: .3px; text-decoration: none; box-shadow: 0 0 0 1px rgba(255,255,255,.22), 0 2px 10px rgba(0,0,0,.2); }
 .md-spre:focus-visible { outline: 2px solid #1b1b1b; outline-offset: 3px; }
 @media (hover: hover) { html:root .md-spre:hover { background: #333; } }
-@media (min-width: 768px) { html:root .md-spre, html:root .md-spre:hover { right: 24px; bottom: 24px; } }
-@media (max-width: 991px) { .md-spre ~ .footer { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }   /* loc sub subsol, ca butonul să nu acopere textul de la capăt */
+@media (min-width: 768px) { html:root .md-spre, html:root .md-spre:hover { width: 38px; padding: 18px 0; font-size: 16px; } }
