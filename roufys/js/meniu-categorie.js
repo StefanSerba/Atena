@@ -73,7 +73,7 @@
         if (SCURT[p.id] && ((rez + '…' + coada).length > DOUA_RANDURI || rez.length < 34)) return SCURT[p.id];
         return rez + (bucati.length ? '…' : '') + coada;
     }
-    // MÂNCARE: ce fel de preparat este și cum e la gust, nu ce conține (pe casetă, sub nume, și în fereastra produsului, deasupra prețului).
+    // MÂNCARE: ce fel de preparat este și cum e la gust, nu ce conține (apare în fereastra produsului, deasupra prețului).
     // 'codul produsului': ['în română', 'în engleză'] – cel mult ~50 de litere; „picant” / „vegetarian” / „vegan” se adaugă singure la final.
     // Ingredientele complete rămân la „Ingrediente”, în fereastra produsului.
     var DESPRE = {
@@ -93,7 +93,7 @@
         'the-black': ['Burger de vită cu gust afumat, de la baconul crocant', 'Beef burger with a smoky taste from crispy bacon'],
         'dallas-cowboy': ['Burger de vită în stil texan, cu barbeque și ardei iute', 'Texas-style beef burger with barbecue sauce and a kick'],
         'double-black': ['Burger dublu de vită, pentru pofte mari', 'Double beef burger for a big appetite'],
-        'the-cheese-burger': ['Cheeseburgerul clasic american, cu vită și cheddar', 'The classic American cheeseburger with beef and cheddar'],
+        'the-cheese-burger': ['Cheeseburgerul clasic american, cu vită și cheddar', 'The classic American beef cheeseburger'],
         'the-spicy': ['Burger de vită iute, în stil mexican', 'Mexican-style beef burger with real heat'],
         'the-truffle-burger': ['Burger de vită cu aromă intensă de trufe și ciuperci', 'Beef burger with a rich truffle and mushroom flavour'],
         'st-tropez': ['Burger de vită în stil franțuzesc, dulce-sărat', 'French-style beef burger, sweet and savoury'],
@@ -993,7 +993,7 @@
     // ---- limba: paginile -en.html au <html lang="en"> și încarcă înainte js/meniu-en.js ----
     var EN = document.documentElement.lang === 'en';
     var T = EN ? {
-        toate: 'All', sectiuni: 'Sections', detalii: ' – details', scoate: 'Remove one ', adauga: 'Add ', inLista: ' to your list',
+        btnDetalii: 'Details', btnAdauga: 'Add', toate: 'All', sectiuni: 'Sections', detalii: ' – details', scoate: 'Remove one ', adauga: 'Add ', inLista: ' to your list',
         inclus: ' · included · ', lista: 'My order · ', produs: ' item', produse: ' items',
         alergeni: 'Contains allergens – please ask our staff',
         tva: 'Price in lei (RON), VAT included · the euro amount is approximate.',
@@ -1002,7 +1002,7 @@
         nutri: ['Energy', 'Fat', 'of which saturates', 'Carbohydrate', 'of which sugars', 'Fibre', 'Protein', 'Salt'], zecimal: '.',
         oraMicDejun: 'until 12:00'
     } : {
-        toate: 'Toate', sectiuni: 'Secțiuni', detalii: ' – detalii', scoate: 'Scoate un ', adauga: 'Adaugă ', inLista: ' în listă',
+        btnDetalii: 'Detalii', btnAdauga: 'Adaugă', toate: 'Toate', sectiuni: 'Secțiuni', detalii: ' – detalii', scoate: 'Scoate un ', adauga: 'Adaugă ', inLista: ' în listă',
         inclus: ' · inclus · ', lista: 'Comanda mea · ', produs: ' produs', produse: ' produse',
         alergeni: ALERGENI_IMPLICIT,
         tva: 'Preț în lei (RON), TVA inclus · valoarea în euro este orientativă.',
@@ -1319,24 +1319,39 @@
         body.appendChild(el('h2', 'md-name', p.nume));
         var meta = el('div', 'md-meta');
         meta.appendChild(el('span', 'md-gramaj', p.gramaj));
-        meta.appendChild(document.createTextNode(' · '));
-        meta.appendChild(el('b', null, lei(p.lei)));
-        if (EN) meta.appendChild(el('div', 'md-eur', eur(p.eur)));   // prețul în euro pe casetă: doar la engleză (în română se vede în fereastra produsului)
         body.appendChild(meta);
         var textEticheta = CATEGORII[p.cat].eticheta;
         if (textEticheta) {
             var et = el('div', 'md-eticheta');
             et.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 2h2v7H7zM11 1h2v8h-2zM15 2h2v7h-2zM4.5 9h15l-2 13h-11z"/></svg>';
             et.appendChild(document.createTextNode(textEticheta));
-            body.appendChild(et);
+            meta.appendChild(et);   // lângă gramaj
+            meta.classList.add('are-eticheta');
         }
-        body.appendChild(el('p', 'md-desc', descriereCaseta(p)));
+        // descrierea nu se pune pe casetă: se vede în fereastra produsului, la „Detalii”
         open.appendChild(img);
         open.appendChild(body);
         open.addEventListener('click', function () { deschideDetalii(p.id); });
 
+        // rândul de jos al casetei: Detalii · Adaugă + (după adăugare: − 1 +) · prețul în dreapta
+        var jos = el('div', 'md-jos');
+        var det = el('button', 'md-detalii', T.btnDetalii);
+        det.type = 'button';
+        det.setAttribute('aria-label', eticheta(p));
+        det.addEventListener('click', function () { deschideDetalii(p.id); });
+        var add = butoaneLista(p);
+        add.classList.add('md-add-text');
+        add.querySelector('.md-plus').insertBefore(el('span', 'md-plus-text', T.btnAdauga), add.querySelector('.md-plus').firstChild);
+        var pret = el('div', 'md-pret');
+        pret.appendChild(el('span', 'md-gramaj', p.gramaj));   // pe telefon gramajul stă aici, în stânga prețului; pe ecrane mari, sub descriere (vezi CSS)
+        var suma = el('div', 'md-suma');
+        pret.appendChild(suma);
+        suma.appendChild(el('b', null, lei(p.lei)));
+        if (EN) suma.appendChild(el('span', 'md-eur', eur(p.eur)));   // prețul în euro pe casetă: doar la engleză (în română se vede în fereastra produsului)
+        jos.appendChild(det); jos.appendChild(add); jos.appendChild(pret);
+
         card.appendChild(open);
-        card.appendChild(butoaneLista(p));
+        card.appendChild(jos);
         return card;
     }
 
