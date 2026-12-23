@@ -508,15 +508,3 @@ html:root #md-cauta .md-step button { width: 40px; height: 40px; border: 0; colo
 html:root .md-c-idei button { height: 40px; padding: 0 16px; border: 0; border-radius: var(--colt) !important; background: #f1f1f1; color: #1b1b1b; font: 500 15px/1 var(--text); cursor: pointer; }
 html:root #md-list .md-lista-goala { padding: 18px 0 26px; font-size: 16px; }
 @media (min-width: 768px) { #md-cauta { top: 50%; bottom: auto; width: 620px; height: min(680px, 86vh); border-radius: 5px !important; } .md-c-cap { padding: 18px 12px 12px 22px; } html:root #md-cauta .md-c-stare { padding: 0 22px 8px; } .md-c-rez { padding-left: 22px; padding-right: 22px; } }
-
-/* ===== Butonul din dreapta jos: de la Mâncare la Băuturi și invers (24.12.2026). Sus pe pagină are poză și text, la derulare rămâne doar poza ===== */
-html:root .md-spre, html:root .md-spre:hover { position: fixed; right: 14px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 900; display: flex; align-items: center; height: 54px; padding: 4px; border-radius: 27px !important; background: #1b1b1b; color: #fff; text-decoration: none; box-shadow: 0 0 0 2px #fff, 0 6px 20px rgba(0,0,0,.4); -webkit-tap-highlight-color: transparent; }
-.md-spre img { flex: none; display: block; width: 46px; height: 46px; object-fit: cover; border-radius: 50% !important; }
-html:root .md-spre span { overflow: hidden; max-width: 120px; padding: 0 14px 0 10px; color: #fff; font: 500 14px/1.3 var(--text); white-space: nowrap; transition: max-width .3s, padding .3s, opacity .2s; }
-html:root .md-spre.mic span { max-width: 0; padding: 0; opacity: 0; }
-.md-spre:active { transform: scale(.96); }
-.md-spre:focus-visible { outline: 3px solid #1b1b1b; outline-offset: 4px; }
-@media (hover: hover) { html:root .md-spre:hover { background: #333; } }
-@media (min-width: 768px) { html:root .md-spre, html:root .md-spre:hover { right: 24px; bottom: 24px; } }
-@media (max-width: 991px) { .md-spre ~ .footer { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); } }   /* loc sub subsol, ca butonul să nu acopere textul de la capăt */
-@media (prefers-reduced-motion: reduce) { html:root .md-spre span { transition: none; } }
