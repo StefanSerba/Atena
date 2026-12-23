@@ -1333,10 +1333,10 @@
         'asian-pickles': [0, 1.8, 85.3],
         'mille-feuille': [6, 0, 90]
     };
-    function centreaza(img, id) {
+    function centreaza(img, id, colt) {
         if (!CADRU.hasOwnProperty(id)) return;
         var x = CADRU[id][0], y = CADRU[id][1], l = CADRU[id][2];
-        img.style.clipPath = 'inset(' + y + '% ' + (100 - x - l) + '% ' + (100 - y - l) + '% ' + x + '%)';
+        img.style.clipPath = 'inset(' + y + '% ' + (100 - x - l) + '% ' + (100 - y - l) + '% ' + x + '%' + (colt ? ' round ' + (colt * l / 100) + 'px' : '') + ')';
         img.style.transformOrigin = '0 0';
         img.style.transform = 'scale(' + 100 / l + ') translate(' + -x + '%, ' + -y + '%)';
     }
@@ -1350,7 +1350,7 @@
         if (pozePrioritare > 0) { pozePrioritare--; img.loading = 'eager'; img.setAttribute('fetchpriority', 'high'); }
         else img.loading = 'lazy';
         img.width = 800; img.height = 600;
-        centreaza(img, p.id);
+        centreaza(img, p.id, 5);   // 5 = colțurile rotunjite ale pozei, ca în css (.md-open img)
         pozeLista[p.id] = img;
         if (pozeImediate > 0 || !pozeInAsteptare) { pozeImediate--; punePozaMica(img, p); }
         else pozeInAsteptare.push(function () { punePozaMica(img, p); });
@@ -1361,6 +1361,9 @@
         var metaPret = el('span', 'md-meta-pret', ' · ');   // „320 g · 59 lei”, sub nume (casete-foto în CSS)
         metaPret.appendChild(el('b', null, lei(p.lei)));
         meta.appendChild(metaPret);
+        var vezi = el('span', 'md-vezi', ' · ');   // „200 g · Detalii”: toată caseta deschide detaliile, deci aici e doar scris
+        vezi.appendChild(el('u', null, T.btnDetalii));
+        meta.appendChild(vezi);
         if (EN) meta.appendChild(el('span', 'md-meta-eur', eur(p.eur)));   // euro pe casetă: doar la engleză
         body.appendChild(meta);
         var textEticheta = CATEGORII[p.cat].eticheta;
@@ -1523,7 +1526,20 @@
             }
             grid.appendChild(caseta(p));
         });
+        ultimeleRanduri();
         aprinde(sectiuniPagina[0], false);
+    }
+    // linia fină dintre rânduri nu se pune sub ultimul rând al unei categorii (ur2 = cu 2 pe rând, ur3 = cu 3 pe rând)
+    function ultimeleRanduri() {
+        var sir = [];
+        function gata() {
+            sir.forEach(function (c, i) {
+                [2, 3].forEach(function (n) { if (Math.floor(i / n) === Math.floor((sir.length - 1) / n)) c.classList.add('ur' + n); });
+            });
+            sir = [];
+        }
+        [].forEach.call(grid.children, function (e) { if (e.classList.contains('md-card')) sir.push(e); else gata(); });
+        gata();
     }
     // cât acoperă sus meniul site-ului + bara cu categorii (lipită sub el)
     function inaltimeSus() { return (parseFloat(getComputedStyle(bara).top) || 0) + bara.offsetHeight; }
@@ -1682,6 +1698,72 @@
         [T.nutri[3], 'glucide'], [T.nutri[4], 'zaharuri', true],
         [T.nutri[5], 'fibre'], [T.nutri[6], 'proteine'], [T.nutri[7], 'sare']
     ];
+    // ---- fereastra produsului (23.12.2026): poza sus cu × peste ea, apoi categoria · gramajul, numele și prețul pe un rând,
+    // Ingrediente, Alergeni, valorile nutriționale care se desfac la apăsare și jos bara cu − 1 + și „Adaugă”.
+    // Piesele vin din pagină (aceleași pe toate paginile); aici sunt doar așezate în ordinea nouă, o singură dată.
+    var dCant = 1, dNutriWrap = null, dNutriBtn = null, dCantNr = null, dMinus = null;
+    function deseneazaCantitatea() {
+        var p = dupaId[produsDetaliu], b = document.getElementById('md-detail-add');
+        if (!p || !b) return;
+        dCantNr.textContent = dCant;
+        dMinus.disabled = dCant <= 1;
+        b.textContent = T.btnAdauga + ' · ' + lei(p.lei * dCant);
+    }
+    function desfaNutri(da) {
+        dNutriWrap.classList.toggle('deschis', da);
+        dNutriBtn.setAttribute('aria-expanded', da ? 'true' : 'false');
+    }
+    function asazaFereastra() {
+        var pad = detail.querySelector('.md-sheet-pad'), titlu = document.getElementById('md-detail-title'),
+            meta = document.getElementById('md-detail-meta'), tabel = detail.querySelector('.md-nutri'),
+            fara = document.getElementById('md-detail-nutri-none'), alerg = document.getElementById('md-detail-alerg');
+        // sus: categoria · gramajul, apoi numele în stânga și prețul în dreapta
+        var cat = el('p', 'md-d-cat');
+        cat.id = 'md-detail-cat';
+        var sus = el('div', 'md-d-sus');
+        pad.insertBefore(cat, meta);
+        pad.insertBefore(sus, meta);
+        sus.appendChild(titlu);
+        sus.appendChild(meta);
+        // Alergeni: semnul (i) lângă titlu
+        alerg.previousElementSibling.insertAdjacentHTML('beforeend', '<svg class="md-d-info" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.4v.1"/></svg>');
+        // Valori nutriționale: titlul devine buton care desface tabelul
+        var eticheta = tabel.previousElementSibling, text = eticheta.textContent, taie = text.search(/ (\/|per) 100/);
+        dNutriWrap = document.getElementById('md-detail-nutri-wrap');
+        if (!dNutriWrap) {
+            dNutriWrap = el('div');
+            dNutriWrap.id = 'md-detail-nutri-wrap';
+            eticheta.parentNode.insertBefore(dNutriWrap, eticheta);
+        }
+        dNutriWrap.classList.add('md-d-nutri');
+        dNutriBtn = el('button', 'md-d-desfa');
+        dNutriBtn.type = 'button';
+        var tx = el('span');
+        tx.appendChild(el('b', null, taie > 0 ? text.slice(0, taie) : text));
+        if (taie > 0) tx.appendChild(document.createTextNode(text.slice(taie)));
+        dNutriBtn.appendChild(tx);
+        dNutriBtn.insertAdjacentHTML('beforeend', '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>');
+        eticheta.parentNode.removeChild(eticheta);
+        [dNutriBtn, tabel, fara].forEach(function (e) { if (e) dNutriWrap.appendChild(e); });
+        dNutriBtn.addEventListener('click', function () { desfaNutri(!dNutriWrap.classList.contains('deschis')); });
+        // jos, mereu la vedere: − 1 + și „Adaugă · prețul”
+        var bara = el('div', 'md-d-bara'), cant = el('div', 'md-d-cant');
+        dMinus = el('button', null, '−');
+        dCantNr = el('span', null, '1');
+        dCantNr.setAttribute('aria-live', 'polite');
+        var plus = el('button', null, '+');
+        dMinus.type = plus.type = 'button';
+        dMinus.setAttribute('aria-label', EN ? 'One less' : 'Mai puțin');
+        plus.setAttribute('aria-label', EN ? 'One more' : 'Mai mult');
+        dMinus.addEventListener('click', function () { if (dCant > 1) { dCant--; deseneazaCantitatea(); } });
+        plus.addEventListener('click', function () { if (dCant < 99) { dCant++; deseneazaCantitatea(); } });
+        [dMinus, dCantNr, plus].forEach(function (e) { cant.appendChild(e); });
+        bara.appendChild(cant);
+        bara.appendChild(document.getElementById('md-detail-add'));
+        detail.appendChild(bara);
+    }
+    if (detail) asazaFereastra();
+
     function deschideDetalii(id) {
         var p = dupaId[id];
         produsDetaliu = id;
@@ -1703,22 +1785,20 @@
         metaD.textContent = '';
         metaD.appendChild(el('b', 'md-pret-lei', lei(p.lei)));
         if (EN) metaD.appendChild(el('span', 'md-pret-eur', eur(p.eur)));   // euro: doar pe paginile în engleză (23.12.2026)
-        if (p.gramaj) metaD.appendChild(el('span', 'md-pret-gramaj', p.gramaj));
-        // la fiecare produs deschis: mențiunea că prețul conține TVA
-        var tvaEl = document.getElementById('md-detail-tva');
-        if (!tvaEl) {
-            tvaEl = el('p', 'md-detail-tva', T.tva);
-            tvaEl.id = 'md-detail-tva';
-            var metaEl = document.getElementById('md-detail-meta');
-            metaEl.parentNode.insertBefore(tvaEl, metaEl.nextSibling);
-        }
+        metaD.appendChild(el('span', 'md-detail-tva', T.tvaTotal));   // la fiecare produs deschis: mențiunea că prețul conține TVA
+        document.getElementById('md-detail-cat').textContent = '';
+        document.getElementById('md-detail-cat').appendChild(el('span', null, CATEGORII[p.cat].nume));
+        if (p.gramaj) document.getElementById('md-detail-cat').appendChild(document.createTextNode(' · ' + p.gramaj));
+        detail.classList.toggle('fara-foto', !!p.randScris);
+        dCant = 1;
+        deseneazaCantitatea();
         var ingr = document.getElementById('md-detail-ingr');
         ingr.textContent = p.ingrediente || '';
         // fără ingrediente trecute: nu rămâne titlul „Ingrediente” singur
         [ingr, ingr.previousElementSibling].forEach(function (e) { if (e) e.style.display = p.ingrediente ? '' : 'none'; });
         document.getElementById('md-detail-alerg').textContent = p.alergeni || CATEGORII[p.cat].alergeni || T.alergeni;
-        var nutriWrap = document.getElementById('md-detail-nutri-wrap');
-        if (nutriWrap) nutriWrap.style.display = CATEGORII[p.cat].faraNutri ? 'none' : '';
+        desfaNutri(!p.nutri);   // fără valori trecute: „Detalii la personal” se vede direct
+        dNutriWrap.style.display = CATEGORII[p.cat].faraNutri ? 'none' : '';
         var adWrap = document.getElementById('md-detail-aditivi-wrap');
         if (adWrap) {
             adWrap.style.display = p.aditivi ? '' : 'none';
@@ -1741,7 +1821,7 @@
     }
     var btnDetaliuAdauga = document.getElementById('md-detail-add');
     if (btnDetaliuAdauga) btnDetaliuAdauga.addEventListener('click', function () {
-        if (produsDetaliu) schimba(produsDetaliu, 1);
+        if (produsDetaliu) schimba(produsDetaliu, dCant);
         inchide();
     });
 
