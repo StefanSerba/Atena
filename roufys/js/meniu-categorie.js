@@ -987,7 +987,6 @@
         toate: 'All', sectiuni: 'Sections', detalii: ' – details', scoate: 'Remove one ', adauga: 'Add ', inLista: ' to your list',
         inclus: ' · included · ', lista: 'My order · ', produs: ' item', produse: ' items',
         alergeni: 'Contains allergens – please ask our staff',
-        tabNutri: 'Nutrition',
         tva: 'Price in lei (RON), VAT included · the euro amount is approximate.',
         tvaTotal: 'VAT included',
         grBauturi: 'Drinks', grMancare: 'Food', inclusScurt: ' · included', tvaNota: 'Prices include VAT · the euro amount is approximate.',
@@ -997,7 +996,6 @@
         toate: 'Toate', sectiuni: 'Secțiuni', detalii: ' – detalii', scoate: 'Scoate un ', adauga: 'Adaugă ', inLista: ' în listă',
         inclus: ' · inclus · ', lista: 'Comanda mea · ', produs: ' produs', produse: ' produse',
         alergeni: ALERGENI_IMPLICIT,
-        tabNutri: 'Nutriție',
         tva: 'Preț în lei (RON), TVA inclus · valoarea în euro este orientativă.',
         tvaTotal: 'TVA inclus',
         grBauturi: 'Băuturi', grMancare: 'Mâncare', inclusScurt: ' · inclus', tvaNota: 'Prețurile includ TVA · valoarea în euro este orientativă.',
@@ -1531,80 +1529,7 @@
     var detail = document.getElementById('md-detail');
     var listPanel = document.getElementById('md-list');
 
-    // Fereastra produsului: taburi Ingrediente / Alergeni / Nutriție (varianta D).
-    // Se construiesc aici, o dată, din titlurile existente, ca să nu schimbăm HTML-ul paginilor.
-    // Aditivii (dacă există) apar în tabul Alergeni, cu titlul lor.
-    var taburi = [];   // { btn, el: [elementele afișate în tab], tip: 'ingr' | 'alerg' | 'nutri' }
-    var baraTaburi = null;
-    if (detail) {
-        var padD = detail.querySelector('.md-sheet-pad');
-        var tabDupaTip = {};
-        [].slice.call(padD.querySelectorAll('.md-label')).forEach(function (lab) {
-            // elementul de pe primul nivel care conține secțiunea (wrapper-ul ei sau chiar titlul)
-            var bloc = lab.parentNode === padD ? lab : lab.parentNode;
-            var elemente = [bloc];
-            if (bloc === lab) {
-                var x = lab.nextElementSibling;
-                while (x && !x.classList.contains('md-label') && !x.classList.contains('md-cta') && !(x.querySelector && x.querySelector('.md-label'))) { elemente.push(x); x = x.nextElementSibling; }
-            }
-            var tip = bloc.querySelector && (bloc.id === 'md-detail-aditivi-wrap' || bloc.querySelector('#md-detail-aditivi')) ? 'aditivi'
-                    : elemente.some(function (e) { return e.id === 'md-detail-ingr' || (e.querySelector && e.querySelector('#md-detail-ingr')); }) ? 'ingr'
-                    : elemente.some(function (e) { return e.id === 'md-detail-alerg' || (e.querySelector && e.querySelector('#md-detail-alerg')); }) ? 'alerg'
-                    : 'nutri';
-            if (tip === 'aditivi') { if (tabDupaTip.alerg) tabDupaTip.alerg.el = tabDupaTip.alerg.el.concat(elemente); return; }
-            // titlul secțiunii e acum chiar tabul; la Nutriție îl lăsăm vizibil, ca să se vadă „/ 100 g”
-            if (tip !== 'nutri') lab.classList.add('md-label-tab');
-            var text = tip === 'nutri' ? T.tabNutri : lab.textContent;
-            var btn = el('button', 'md-tab', text);
-            btn.type = 'button';
-            btn.setAttribute('role', 'tab');
-            var t = { btn: btn, el: elemente, tip: tip };
-            btn.addEventListener('click', function () { alegeTab(t); });
-            tabDupaTip[tip] = t;
-            taburi.push(t);
-        });
-        if (taburi.length) {
-            baraTaburi = el('div', 'md-tabs');
-            baraTaburi.setAttribute('role', 'tablist');
-            taburi.forEach(function (t) { baraTaburi.appendChild(t.btn); });
-            padD.insertBefore(baraTaburi, taburi[0].el[0]);
-        }
-    }
-    function alegeTab(ales) {
-        taburi.forEach(function (t) {
-            var on = t === ales;
-            t.btn.classList.toggle('on', on);
-            t.btn.setAttribute('aria-selected', on ? 'true' : 'false');
-            t.el.forEach(function (e) { e.classList.toggle('md-tab-off', !on); });
-        });
-        detail.setAttribute('data-tab', ales.tip);   // pentru spațiul de jos la Ingrediente / Alergeni (vezi CSS)
-        potrivesteDetaliu();
-    }
-    // Fereastra produsului trebuie să încapă cu tot textul pe orice ecran:
-    // dacă nu încape, micșorăm poza (cel mult până la 80 px înălțime), nu tăiem textul.
-    function potrivesteDetaliu() {
-        if (!detail || !detail.classList.contains('show')) return;
-        var img = document.getElementById('md-detail-img');
-        if (!img) return;
-        img.style.height = '';
-        if (img.style.display === 'none') return;
-        var surplus = detail.scrollHeight - detail.clientHeight;
-        if (surplus > 0) img.style.height = Math.max(80, img.offsetHeight - surplus) + 'px';
-    }
-    window.addEventListener('resize', potrivesteDetaliu);
-    // la fiecare produs deschis: se ascund taburile fără conținut și se alege primul tab
-    function reseteazaTaburi(p) {
-        var primul = null, cate = 0;
-        taburi.forEach(function (t) {
-            var are = t.tip === 'ingr' ? !!p.ingrediente : t.tip === 'nutri' ? !CATEGORII[p.cat].faraNutri : true;
-            t.btn.style.display = are ? '' : 'none';
-            if (are) { cate++; if (!primul) primul = t; }
-        });
-        if (primul) alegeTab(primul);
-        // un singur tab (ex. băuturi doar cu alergeni): fără bara de taburi, cu titlul secțiunii afișat normal
-        if (baraTaburi) baraTaburi.style.display = cate > 1 ? '' : 'none';
-        detail.classList.toggle('md-un-tab', cate <= 1);
-    }
+    // Fereastra produsului: Ingrediente, Alergeni, Aditivi și Valori nutriționale stau una sub alta, fără taburi (se derulează).
     var deschis = null, focusInapoi = null, produsDetaliu = null;
     // Butonul „înapoi” al telefonului: când se deschide o fereastră, adăugăm un pas în istoric,
     // ca „înapoi” să închidă fereastra în loc să plece de pe pagină.
@@ -1700,9 +1625,10 @@
             var metaEl = document.getElementById('md-detail-meta');
             metaEl.parentNode.insertBefore(tvaEl, metaEl.nextSibling);
         }
-        document.getElementById('md-detail-ingr').textContent = p.ingrediente;
-        var ingrWrap = document.getElementById('md-detail-ingr-wrap');
-        if (ingrWrap) ingrWrap.style.display = p.ingrediente ? '' : 'none';
+        var ingr = document.getElementById('md-detail-ingr');
+        ingr.textContent = p.ingrediente || '';
+        // fără ingrediente trecute: nu rămâne titlul „Ingrediente” singur
+        [ingr, ingr.previousElementSibling].forEach(function (e) { if (e) e.style.display = p.ingrediente ? '' : 'none'; });
         document.getElementById('md-detail-alerg').textContent = p.alergeni || CATEGORII[p.cat].alergeni || T.alergeni;
         var nutriWrap = document.getElementById('md-detail-nutri-wrap');
         if (nutriWrap) nutriWrap.style.display = CATEGORII[p.cat].faraNutri ? 'none' : '';
@@ -1725,7 +1651,6 @@
         tb.parentNode.style.display = p.nutri ? '' : 'none';
         if (none) none.style.display = p.nutri ? 'none' : '';
         deschide(detail);
-        reseteazaTaburi(p);
     }
     var btnDetaliuAdauga = document.getElementById('md-detail-add');
     if (btnDetaliuAdauga) btnDetaliuAdauga.addEventListener('click', function () {

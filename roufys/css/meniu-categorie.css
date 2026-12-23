@@ -170,34 +170,27 @@ body.md-has-list .md-page { padding-bottom: 110px; }
 .md-bar .md-bar-total { font-size: 16px; }
 @media (min-width: 768px) { .md-bar { right: 24px; bottom: 24px; min-width: 0; } }
 
-/* ===== Fereastra produsului – varianta D (20.12.2026): preț mare auriu, taburi Ingrediente / Alergeni / Nutriție ===== */
+/* ===== Fereastra produsului – varianta D (20.12.2026): preț mare auriu, apoi Ingrediente / Alergeni / Aditivi / Valori nutriționale una sub alta ===== */
 #md-detail-meta { display: flex; align-items: baseline; gap: 10px; font-size: 14px; }
 #md-detail-meta .md-pret-lei { color: #d9b98a; font-size: 24px; font-weight: 400; }
 #md-detail-meta .md-pret-eur { color: rgba(255,255,255,0.45); font-size: 13px; }
 #md-detail-meta .md-pret-gramaj { margin-left: auto; color: rgba(255,255,255,0.5); }
 #md-detail .md-detail-tva { font-size: 12px; line-height: 1.5em; color: rgba(255,255,255,0.45); margin: 2px 0 0; }
-.md-tabs { display: flex; gap: 8px; margin: 18px 0 10px; }
-.md-tab { flex: 1; padding: 9px 4px; border: 1px solid rgba(255,255,255,0.2); border-radius: 30px; background: transparent; font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 13px; line-height: 1.2em; color: rgba(255,255,255,0.75); cursor: pointer; }
-.md-tab.on { background: #aa8453; border-color: #aa8453; color: #fff; }
-.md-tab-off { display: none !important; }
-#md-detail .md-label.md-label-tab { display: none; }
 #md-detail #md-detail-ingr, #md-detail #md-detail-alerg { font-size: 16px; }
 #md-detail #md-detail-add { display: none; }   /* fără „Adaugă în listă” în fereastră: produsele se adaugă din butonul + de pe căsuță */
 #md-detail { max-height: 92vh; max-height: 92dvh; }            /* fereastra poate fi puțin mai înaltă, ca să încapă tot textul */
 #md-detail .md-nutri td { padding: 5px 0; }
-#md-detail.md-un-tab .md-label.md-label-tab { display: block; }
 /* ecrane scurte (telefoane mici): fereastra produsului mai compactă, ca să încapă tot textul */
 @media (max-height: 700px) {
     #md-detail { max-height: 96vh; max-height: 96dvh; }
     #md-detail .md-sheet-head { padding: 10px 18px; }
     #md-detail .md-sheet-pad { padding-top: 12px; }
-    #md-detail .md-tabs { margin: 12px 0 8px; }
-    #md-detail .md-tab { padding: 7px 4px; }
     #md-detail .md-nutri { font-size: 13px; }
     #md-detail .md-nutri td { padding: 3px 0; }
 }
-/* Ingrediente / Alergeni au text puțin: spațiu liber jos, egal la ambele, ca textul să nu stea lipit de marginea ecranului (nu și la Nutriție) */
-#md-detail[data-tab="ingr"] .md-sheet-pad, #md-detail[data-tab="alerg"] .md-sheet-pad { padding-bottom: 40px; }
+#md-detail .md-sheet-pad { padding-bottom: 24px; }
+#md-detail #md-detail-img { height: auto; aspect-ratio: auto; }   /* poza se vede întreagă, netăiată; textul e sub ea, la derulare */
+#md-detail .md-label { margin-top: 20px; font-size: 14px; }
 
 /* ===== Comanda mea (fostă „Lista mea”) – varianta 4 (20.12.2026): carduri cu poză, Băuturi / Mâncare, fără total; jos „Golește lista” ===== */
 #md-list { padding-bottom: 0; }
