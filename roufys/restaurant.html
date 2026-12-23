@@ -181,10 +181,10 @@
             if (document.querySelector('link[href^="css/meniu-categorie.css"]')) arata();
             else {
                 var l = document.createElement('link');
-                l.rel = 'stylesheet'; l.href = "css/meniu-categorie.css?v=110"; l.onload = arata;
+                l.rel = 'stylesheet'; l.href = "css/meniu-categorie.css?v=111"; l.onload = arata;
                 document.head.appendChild(l);
             }
-            ["js/meniu-categorie.js?v=110"].forEach(function (src) {
+            ["js/meniu-categorie.js?v=111"].forEach(function (src) {
                 var j = document.createElement('script');
                 j.src = src; j.async = false;   // în ordine
                 document.body.appendChild(j);
@@ -198,7 +198,7 @@
         window.addEventListener('load', function () {
             if (!/^https?:$/.test(location.protocol) || !window.fetch || (navigator.connection && navigator.connection.saveData)) return;
             setTimeout(function () {
-                ["css/meniu-categorie.css?v=110", "js/meniu-categorie.js?v=110", "img/menu/fara-poza.jpg"].forEach(function (u) { fetch(u).catch(function () {}); });
+                ["css/meniu-categorie.css?v=111", "js/meniu-categorie.js?v=111", "img/menu/fara-poza.jpg"].forEach(function (u) { fetch(u).catch(function () {}); });
             }, 300);
         });
     })();
