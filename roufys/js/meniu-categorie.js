@@ -1333,10 +1333,10 @@
         'asian-pickles': [0, 1.8, 85.3],
         'mille-feuille': [6, 0, 90]
     };
-    function centreaza(img, id, colt) {
+    function centreaza(img, id) {
         if (!CADRU.hasOwnProperty(id)) return;
         var x = CADRU[id][0], y = CADRU[id][1], l = CADRU[id][2];
-        img.style.clipPath = 'inset(' + y + '% ' + (100 - x - l) + '% ' + (100 - y - l) + '% ' + x + '%' + (colt ? ' round ' + (colt * l / 100) + 'px' : '') + ')';
+        img.style.clipPath = 'inset(' + y + '% ' + (100 - x - l) + '% ' + (100 - y - l) + '% ' + x + '%' + ')';
         img.style.transformOrigin = '0 0';
         img.style.transform = 'scale(' + 100 / l + ') translate(' + -x + '%, ' + -y + '%)';
     }
@@ -1350,7 +1350,7 @@
         if (pozePrioritare > 0) { pozePrioritare--; img.loading = 'eager'; img.setAttribute('fetchpriority', 'high'); }
         else img.loading = 'lazy';
         img.width = 800; img.height = 600;
-        centreaza(img, p.id, 5);   // 5 = colțurile rotunjite ale pozei, ca în css (.md-open img)
+        centreaza(img, p.id);
         pozeLista[p.id] = img;
         if (pozeImediate > 0 || !pozeInAsteptare) { pozeImediate--; punePozaMica(img, p); }
         else pozeInAsteptare.push(function () { punePozaMica(img, p); });
@@ -1519,20 +1519,7 @@
             }
             grid.appendChild(caseta(p));
         });
-        ultimeleRanduri();
         aprinde(sectiuniPagina[0], false);
-    }
-    // linia fină dintre rânduri nu se pune sub ultimul rând al unei categorii (ur2 = cu 2 pe rând, ur3 = cu 3 pe rând)
-    function ultimeleRanduri() {
-        var sir = [];
-        function gata() {
-            sir.forEach(function (c, i) {
-                [2, 3].forEach(function (n) { if (Math.floor(i / n) === Math.floor((sir.length - 1) / n)) c.classList.add('ur' + n); });
-            });
-            sir = [];
-        }
-        [].forEach.call(grid.children, function (e) { if (e.classList.contains('md-card')) sir.push(e); else gata(); });
-        gata();
     }
     // cât acoperă sus meniul site-ului + bara cu categorii (lipită sub el)
     function inaltimeSus() { return (parseFloat(getComputedStyle(bara).top) || 0) + bara.offsetHeight; }
@@ -1630,9 +1617,16 @@
     // Butonul „înapoi” al telefonului: când se deschide o fereastră, adăugăm un pas în istoric,
     // ca „înapoi” să închidă fereastra în loc să plece de pe pagină.
     var inIstoric = false;
+    // Căutarea (lupa din antet): produsul deschis din rezultate are pasul lui în istoric, ca „înapoi” și × să ducă iar la rezultate
+    var cautaPanel = null, dinCautare = false, pasExistent = false;
 
     function deschide(panel) {
-        focusInapoi = document.activeElement;
+        var pesteCautare = panel === detail && !!deschis && deschis === cautaPanel;
+        if (!deschis) focusInapoi = document.activeElement;
+        if (pesteCautare) {
+            dinCautare = true;
+            if (!pasExistent) try { history.replaceState(stareCautare(), ''); } catch (e) {}
+        }
         if (deschis) deschis.classList.remove('show');
         deschis = panel;
         panel.classList.add('show');
@@ -1641,14 +1635,16 @@
         panel.scrollTop = 0;
         var c = panel.querySelector('.md-close');
         if (c) c.focus();
-        if (!inIstoric) {
+        if (!inIstoric || (pesteCautare && !pasExistent)) {
             // ținem minte ce fereastră e deschisă, ca după refresh să se redeschidă aceeași
-            var st = panel === detail ? { mdPanou: 'detalii', id: produsDetaliu } : { mdPanou: 'lista' };
+            var st = panel === detail ? { mdPanou: 'detalii', id: produsDetaliu, dinCautare: dinCautare } : panel === listPanel ? { mdPanou: 'lista' } : stareCautare();
             try { history.pushState(st, ''); inIstoric = true; } catch (e) {}
         }
     }
     function inchide() {
         if (!deschis) return;
+        if (deschis === detail && dinCautare && inIstoric) { history.back(); return; }   // înapoi la rezultatele căutării (vezi popstate)
+        dinCautare = false;
         deschis.classList.remove('show');
         backdrop.classList.remove('show');
         document.body.style.overflow = '';
@@ -1659,6 +1655,20 @@
     }
     // închisă cu „înapoi”: pasul din istoric a fost deja scos de browser
     window.addEventListener('popstate', function (e) {
+        var st = e.state || {};
+        if (inIstoric && cautaPanel) {
+            if (deschis === detail && st.mdPanou === 'cauta') {   // din produs, înapoi la rezultate
+                dinCautare = false;
+                deschideCautarea(st.q, true);
+                return;
+            }
+            if (deschis === cautaPanel && st.mdPanou === 'detalii' && dupaId[st.id]) {   // „înainte”, din rezultate la produs
+                pasExistent = true;
+                deschideDetalii(st.id);
+                pasExistent = false;
+                return;
+            }
+        }
         if (inIstoric) { inIstoric = false; inchide(); return; }
         restaureaza(e.state); // „înainte” (swipe din dreapta pe iPhone) pe un pas cu fereastră: o redeschidem
     });
@@ -1668,7 +1678,13 @@
         if (!st || !st.mdPanou) return;
         if (st.mdPanou === 'detalii' && dupaId[st.id] && detail) {
             inIstoric = true;
+            dinCautare = !!st.dinCautare && !!cautaPanel;
             deschideDetalii(st.id);
+            return;
+        }
+        if (st.mdPanou === 'cauta' && cautaPanel) {
+            inIstoric = true;
+            deschideCautarea(st.q, true);
             return;
         }
         if (st.mdPanou === 'lista') {
@@ -1833,7 +1849,7 @@
     // grupa produsului (ex. „Signature”, „Vinuri albe”), doar dacă nu e chiar numele categoriei
     function subtitlu(p) { return p.grup && p.grup !== CATEGORII[p.cat].nume ? p.grup : ''; }
     var listPad = listPanel ? listPanel.querySelector('.md-sheet-pad') : null;
-    var listCnt = null;
+    var listCnt = null, listFoot = null;
     if (listPanel && listPad) {
         // fără „Comanda nu a fost trimisă” și fără rândul „Total”
         var avert = listPad.querySelector('.md-warn');
@@ -1841,7 +1857,7 @@
         var randTotal = listPad.querySelector('.md-total');
         if (randTotal) randTotal.parentNode.removeChild(randTotal);
         // jos, fix: „Prețurile includ TVA” + butonul „Golește lista”
-        var listFoot = el('div', 'md-list-foot');
+        listFoot = el('div', 'md-list-foot');
         listCnt = el('div', 'md-list-cnt', T.tvaNota);   // „Prețurile includ TVA.”, fără numărul de produse
         listFoot.appendChild(listCnt);
         var btnGol = document.getElementById('md-clear');
@@ -1886,7 +1902,217 @@
             card.appendChild(step);
             rows.appendChild(card);
         });
+        var goala = !rows.firstChild;
+        if (goala) rows.appendChild(el('p', 'md-lista-goala', EN ? 'Your order is empty. Add dishes and drinks with the + button.' : 'Nu ai adăugat nimic încă. Adaugă preparate și băuturi din butonul +.'));
+        if (listFoot) listFoot.style.display = goala ? 'none' : '';
     }
+
+    // ---- Lupa și coșul din antet + căutarea (23.12.2026) ----
+    // Apar pe paginile cu produse (Mâncare, Băuturi). Căutarea merge în toată mâncarea și toate băuturile, după nume, categorie și ingrediente;
+    // nu contează diacriticele sau literele mari, iar dacă nu găsește nimic exact, încearcă și cu mici greșeli de scriere.
+    var CT = EN ? { cauta: 'Search the menu', loc: 'Dish, drink or ingredient', inchide: 'Close', sterge: 'Clear', nimic: 'Nothing found for ', aproape: 'No exact match. Did you mean:',
+        unul: ' result', multe: ' results', are: 'Contains: ', incearca: 'Try:', idei: ['chicken', 'burger', 'pasta', 'salad', 'coffee', 'wine'] }
+        : { cauta: 'Caută în meniu', loc: 'Preparat, băutură sau ingredient', inchide: 'Închide', sterge: 'Șterge', nimic: 'Nu am găsit nimic pentru ', aproape: 'Nu am găsit exact asta. Poate cauți:',
+        unul: ' rezultat', multe: ' rezultate', are: 'Conține: ', incearca: 'Încearcă:', idei: ['pui', 'burger', 'paste', 'salată', 'cafea', 'vin'] };
+    var cosNr = null, cautaCamp = null, cautaRez = null, cautaStare = null, cautaSterge = null, cautaControale = {}, cautaIndex = null, cautaPozitie = 0, cautaUltim = null;
+
+    function stareCautare() { return { mdPanou: 'cauta', q: cautaCamp ? cautaCamp.value : '' }; }
+    function simplu(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+    function cuvinte(t) { return (t || '').split(/[^0-9A-Za-z\u00c0-\u024f]+/).filter(Boolean).map(function (c) { return { s: simplu(c), t: c }; }); }
+    function faIndex() {
+        if (cautaIndex) return;
+        cautaIndex = [];
+        TOATA_MANCAREA.concat(Object.keys(MENIURI_BAUTURI)).forEach(function (k) {
+            if (CATEGORII[k]) CATEGORII[k].produse.forEach(function (p) {
+                cautaIndex.push({ p: p, nume: cuvinte(p.nume), cat: cuvinte(CATEGORII[k].nume + ' ' + (p.grup || '') + ' ' + (p.sectiune || '')), ingr: cuvinte((p.ingrediente || '') + ' ' + (p.descriere || '')) });
+            });
+        });
+    }
+    // cuvinte care înseamnă același lucru: oricare ai scrie, le găsește pe toate (multe preparate au numele în engleză și pe pagina în română)
+    var LA_FEL = ['pui chicken', 'vita beef', 'porc pork', 'peste fish', 'somon salmon', 'ton tuna', 'creveti shrimp shrimps prawn prawns', 'cartofi cartof fries potato potatoes', 'salata salate salad salads',
+        'supa supe ciorba soup soups', 'paste pasta', 'oua ou egg eggs', 'omleta omelet omelette', 'burger burgeri burgers hamburger', 'branza cheese', 'ciuperci mushroom mushrooms', 'aripioare wings', 'limonada limonade lemonade',
+        'cafea coffee', 'ceai tea', 'bere beer', 'vin vinuri wine wines', 'apa water', 'suc juice', 'portocale orange', 'lapte milk', 'ciocolata chocolate', 'inghetata icecream', 'mar mere apple', 'mango', 'capsuni strawberry',
+        'prajitura prajituri desert deserturi dessert desserts cake', 'copii kids', 'garnitura garnituri side sides', 'picant spicy', 'orez rice', 'rosu red', 'alb white', 'rece iced'].map(function (g) { return g.split(' '); });
+    // câte litere trebuie schimbate, scoase sau puse ca a să devină b (sau începutul lui b)
+    function greseli(a, b) {
+        b = b.slice(0, a.length + 2);
+        var rand = [], i, j;
+        for (j = 0; j <= b.length; j++) rand[j] = j;
+        for (i = 1; i <= a.length; i++) {
+            var colt = rand[0];
+            rand[0] = i;
+            for (j = 1; j <= b.length; j++) {
+                var sus = rand[j];
+                rand[j] = Math.min(sus + 1, rand[j - 1] + 1, colt + (a[i - 1] === b[j - 1] ? 0 : 1));
+                colt = sus;
+            }
+        }
+        return Math.min.apply(null, rand.slice(1));
+    }
+    function primul(lista, test) { for (var i = 0; i < lista.length; i++) if (test(lista[i].s)) return lista[i]; return null; }
+    // cât de bine se potrivește un cuvânt scris cu un produs: { n: puncte, nota: cuvântul găsit în ingrediente } sau null
+    function potriveste(x, c, aproximativ) {
+        function egal(s) { return s === c; }
+        function incepe(s) { return s.indexOf(c) === 0; }
+        function are(s) { return c.length > 4 && s.indexOf(c) > 0; }
+        var voie = c.length < 7 ? 1 : 2, m;
+        function seamana(s) { return c.length > 3 && s.length > 3 && s[0] === c[0] && greseli(c, s) <= voie; }
+        if (primul(x.nume, egal)) return { n: 120 };
+        if (primul(x.cat, egal)) return { n: 110 };
+        if (primul(x.nume, incepe)) return { n: 100 };
+        if (primul(x.cat, incepe)) return { n: 70 };
+        if (primul(x.nume, are)) return { n: 60 };
+        if ((m = primul(x.ingr, egal) || primul(x.ingr, incepe) || primul(x.ingr, are))) return { n: 10, nota: m.t };
+        if (!aproximativ) return null;
+        if (primul(x.nume, seamana)) return { n: 50 };
+        if (primul(x.cat, seamana)) return { n: 40 };
+        if ((m = primul(x.ingr, seamana))) return { n: 5, nota: m.t };
+        return null;
+    }
+    function gaseste(q, aproximativ) {
+        var cerute = cuvinte(q).map(function (c) {
+            var g = LA_FEL.filter(function (l) { return l.indexOf(c.s) >= 0; })[0] || [];
+            return [c.s].concat(g.filter(function (a) { return a !== c.s; }));
+        }), rez = [];
+        if (!cerute.length) return rez;
+        faIndex();
+        cautaIndex.forEach(function (x, i) {
+            var puncte = 0, note = [];
+            var toate = cerute.every(function (variante) {
+                var bun = null;
+                variante.forEach(function (c) { var r = potriveste(x, c, aproximativ); if (r && (!bun || r.n > bun.n)) bun = r; });
+                if (!bun) return false;
+                puncte += bun.n;
+                if (bun.nota && note.indexOf(bun.nota) < 0) note.push(bun.nota);
+                return true;
+            });
+            if (toate) rez.push({ p: x.p, puncte: puncte, i: i, note: note });
+        });
+        return rez.sort(function (a, b) { return b.puncte - a.puncte || a.i - b.i; });
+    }
+    function cantitatiCautare() {
+        Object.keys(cautaControale).forEach(function (id) {
+            var c = cautaControale[id], n = lista[id] || 0;
+            if (!n && document.activeElement === c.minus) c.plus.focus();
+            c.minus.hidden = c.nr.hidden = !n;
+            c.nr.textContent = n || '';
+        });
+    }
+    function randCautare(r) {
+        var p = r.p, card = el('div', 'md-lcard'), open = el('button', 'md-c-open');
+        open.type = 'button';
+        var img = el('img', 'md-lcard-img');
+        img.alt = ''; img.loading = 'lazy'; img.width = 58; img.height = 58;
+        punePozaMica(img, p);
+        open.appendChild(img);
+        var info = el('span', 'md-lcard-info');
+        info.appendChild(el('span', 'md-row-name', p.nume));
+        info.appendChild(el('span', 'md-row-price', CATEGORII[p.cat].nume.replace(/\s*\(.*\)$/, '') + (p.gramaj ? ' · ' + p.gramaj : '')));
+        if (r.note.length) info.appendChild(el('span', 'md-row-price', CT.are + r.note.join(', ').toLowerCase()));
+        info.appendChild(el('span', 'md-lpret', lei(p.lei)));
+        if (EN) info.lastChild.appendChild(el('span', 'md-leur', eur(p.eur)));
+        open.appendChild(info);
+        open.addEventListener('click', function () { cautaUltim = p.id; cautaPozitie = cautaRez.scrollTop; deschideDetalii(p.id); });
+        card.appendChild(open);
+        var pas = el('div', 'md-step'), c = { minus: el('button', null, '−'), nr: el('span'), plus: el('button', null, '+'), open: open };
+        c.minus.type = c.plus.type = 'button';
+        c.minus.setAttribute('aria-label', T.scoate + p.nume);
+        c.plus.setAttribute('aria-label', T.adauga + p.nume + T.inLista);
+        c.minus.addEventListener('click', function () { schimba(p.id, -1); });
+        c.plus.addEventListener('click', function () { schimba(p.id, 1); });
+        [c.minus, c.nr, c.plus].forEach(function (e) { pas.appendChild(e); });
+        card.appendChild(pas);
+        cautaControale[p.id] = c;
+        return card;
+    }
+    function cauta() {
+        var q = cautaCamp.value.trim(), rez = gaseste(q, false), aproape = false;
+        if (!rez.length && q) { rez = gaseste(q, true); aproape = rez.length > 0; }
+        cautaSterge.hidden = !cautaCamp.value;
+        cautaRez.textContent = '';
+        cautaRez.scrollTop = 0;
+        cautaControale = {};
+        if (!cuvinte(q).length || !rez.length) {
+            cautaStare.textContent = cuvinte(q).length ? CT.nimic + '„' + q + '”.' : '';
+            var idei = el('div', 'md-c-idei');
+            idei.appendChild(el('span', null, CT.incearca));
+            CT.idei.forEach(function (t) {
+                var b = el('button', null, t);
+                b.type = 'button';
+                b.addEventListener('click', function () { cautaCamp.value = t; cauta(); });
+                idei.appendChild(b);
+            });
+            cautaRez.appendChild(idei);
+            return;
+        }
+        cautaStare.textContent = aproape ? CT.aproape : rez.length + (rez.length === 1 ? CT.unul : CT.multe);
+        rez.forEach(function (r) { cautaRez.appendChild(randCautare(r)); });
+        cantitatiCautare();
+    }
+    // revenire = înapoi din produs sau după refresh: aceeași căutare, la același loc, fără să se deschidă tastatura
+    function deschideCautarea(q, revenire) {
+        var aceeasi = revenire && cautaRez.firstChild && cautaCamp.value === (q || '');
+        if (!aceeasi) { cautaCamp.value = q || ''; cauta(); }
+        deschide(cautaPanel);
+        cantitatiCautare();
+        if (!revenire) { cautaCamp.focus(); return; }
+        if (!aceeasi) return;
+        cautaRez.scrollTop = cautaPozitie;
+        if (cautaControale[cautaUltim]) cautaControale[cautaUltim].open.focus({ preventScroll: true });
+    }
+    function faAntetul() {
+        var toggler = document.querySelector('.navbar .navbar-toggler');
+        if (!toggler) return;
+        var LUPA = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/></svg>';
+        var sus = el('div', 'md-sus'), bLupa = el('button', 'md-sus-b'), bCos = el('button', 'md-sus-b');
+        bLupa.type = bCos.type = 'button';
+        bLupa.setAttribute('aria-label', CT.cauta);
+        bLupa.setAttribute('aria-haspopup', 'dialog');
+        bCos.setAttribute('aria-haspopup', 'dialog');
+        bLupa.innerHTML = LUPA;
+        bCos.innerHTML = barIc.querySelector('svg').outerHTML;
+        cosNr = el('i', 'md-sus-nr');
+        bCos.appendChild(cosNr);
+        bLupa.addEventListener('click', function () { deschideCautarea('', false); });
+        bCos.addEventListener('click', function () { citesteLista(); deseneazaLista(); deschide(listPanel); });
+        sus.appendChild(bLupa);
+        sus.appendChild(bCos);
+        toggler.parentNode.insertBefore(sus, toggler);
+
+        cautaPanel = el('div', 'md-sheet');
+        cautaPanel.id = 'md-cauta';
+        cautaPanel.setAttribute('role', 'dialog');
+        cautaPanel.setAttribute('aria-modal', 'true');
+        cautaPanel.setAttribute('aria-label', CT.cauta);
+        var cap = el('div', 'md-c-cap'), camp = el('label', 'md-c-camp');
+        camp.innerHTML = LUPA;
+        cautaCamp = el('input');
+        cautaCamp.type = 'search';
+        cautaCamp.placeholder = CT.loc;
+        cautaCamp.setAttribute('aria-label', CT.cauta);
+        cautaCamp.setAttribute('enterkeyhint', 'search');
+        cautaCamp.autocomplete = 'off';
+        cautaCamp.spellcheck = false;
+        cautaSterge = el('button', 'md-c-sterge', '×');
+        cautaSterge.type = 'button';
+        cautaSterge.setAttribute('aria-label', CT.sterge);
+        camp.appendChild(cautaCamp);
+        camp.appendChild(cautaSterge);
+        var gata = el('button', 'md-c-inchide', CT.inchide);
+        gata.type = 'button';
+        cap.appendChild(camp);
+        cap.appendChild(gata);
+        cautaStare = el('p', 'md-c-stare');
+        cautaStare.setAttribute('role', 'status');
+        cautaRez = el('div', 'md-c-rez');
+        [cap, cautaStare, cautaRez].forEach(function (e) { cautaPanel.appendChild(e); });
+        listPanel.parentNode.insertBefore(cautaPanel, listPanel);
+        cautaCamp.addEventListener('input', cauta);
+        cautaCamp.addEventListener('keydown', function (e) { if (e.key === 'Enter') cautaCamp.blur(); });   // ascunde tastatura, ca să se vadă rezultatele
+        cautaSterge.addEventListener('click', function () { cautaCamp.value = ''; cauta(); cautaCamp.focus(); });
+        gata.addEventListener('click', inchide);
+    }
+    if (!doarLista && listPanel) faAntetul();
 
     function actualizeaza() {
         catCurenta.produse.forEach(function (p) {
@@ -1902,6 +2128,11 @@
         document.getElementById('md-bar-count').textContent = T.lista + t.buc + (t.buc === 1 ? T.produs : T.produse);
         document.getElementById('md-bar-total').textContent = titluLista;   // pe pastilă: „Comanda mea”, nu totalul
         barNr.textContent = String(t.buc);
+        if (cosNr) {   // coșul din antet
+            cosNr.textContent = areLista ? String(t.buc) : '';
+            cosNr.parentNode.setAttribute('aria-label', titluLista + (areLista ? ' · ' + t.buc + (t.buc === 1 ? T.produs : T.produse) : ''));
+        }
+        if (deschis === cautaPanel) cantitatiCautare();
         if (deschis === listPanel) {
             if (areLista) deseneazaLista(); else inchide();
         }

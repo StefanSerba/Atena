@@ -455,31 +455,71 @@ html:root .casete-foto.mo-pagina .md-group .md-group-nota { color: #fff; font-si
 /* cu produse în listă, loc sub subsol ca „Comanda mea” să nu acopere textul de la capăt */
 @media (max-width: 991px) { .md-bar.show ~ .footer { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }
 
-/* ===== Casetele produselor (23.12.2026): fără chenar, poza cu colțuri puțin rotunjite, „200 g · Detalii” sub nume, prețul jos în stânga,
-   butonul + gri deschis în dreapta și o linie fină între rânduri. Mărimea casetei și a pozei e aceeași ca înainte ===== */
-html:root .pagina-produse .casete-foto.mo-pagina .md-card { --jos: 10px; background: none; box-shadow: none; }
-.casete-foto.mo-pagina .md-grid { row-gap: 20px; }
-html:root .casete-foto.mo-pagina .md-open img { border-radius: 5px !important; }
-html:root .casete-foto.mo-pagina .md-body { padding-left: 0; padding-right: 0; }
+/* ===== Casetele produselor (23.12.2026): contur fin gri cu colțuri puțin rotunjite, „200 g · Detalii” sub nume, prețul jos în stânga
+   și butonul + gri deschis în dreapta. Mărimea casetei și a pozei e aceeași ca înainte ===== */
+html:root .pagina-produse .casete-foto.mo-pagina .md-card { --jos: 10px; border-radius: 5px !important; background: #fff; box-shadow: 0 0 0 1px #dedede; }
+html:root .casete-foto.mo-pagina .md-open { border-radius: 5px !important; }
+html:root .casete-foto.mo-pagina .md-body { padding-left: 10px; padding-right: 10px; }
 .md-vezi { display: none; }
 .casete-foto.mo-pagina .md-vezi { display: inline; white-space: nowrap; }
 .md-vezi u { text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .casete-foto.mo-pagina .md-meta .md-meta-pret, .casete-foto.mo-pagina .md-meta .md-meta-eur, .casete-foto.mo-pagina .md-jos .md-detalii, .casete-foto.mo-pagina .md-jos .md-gramaj { display: none; }
-html:root .casete-foto.mo-pagina .md-jos { left: 0; right: 0; }
+html:root .casete-foto.mo-pagina .md-jos { left: 10px; right: 8px; }
 html:root .casete-foto.mo-pagina .md-jos .md-pret { display: block; order: -1; margin: 0; padding: 0; text-align: left; pointer-events: none; }
 html:root .casete-foto.mo-pagina .md-jos .md-suma { display: block; margin: 0; }
 html:root .casete-foto.mo-pagina .md-jos .md-suma b { display: block; margin: 0; color: #1b1b1b; font-family: var(--text); font-size: 18px; font-weight: 600; line-height: 1.15; white-space: nowrap; }
 html:root .casete-foto.mo-pagina .md-jos .md-eur { display: block; margin: 0; color: #595959; font-size: 12.5px; line-height: 1.2; white-space: nowrap; }
 html:root .casete-foto.mo-pagina .md-add { background: #ececec; }
 html:root .casete-foto.mo-pagina .md-add button, html:root .casete-foto.mo-pagina .md-add .md-qty { color: #1b1b1b; }
-.casete-foto.mo-pagina .md-card::after { content: ''; position: absolute; left: -7px; right: -7px; bottom: -5px; height: 1px; background: #e2e2e2; }
-@media (max-width: 374px) { .casete-foto.mo-pagina .md-grid { row-gap: 20px; } .casete-foto.mo-pagina .md-card::after { left: -5px; right: -5px; } html:root .casete-foto.mo-pagina .md-jos .md-suma b { font-size: 17px; } }
-@media (max-width: 767px) { .casete-foto.mo-pagina .md-card.ur2::after { display: none; } }
+@media (max-width: 374px) { html:root .casete-foto.mo-pagina .md-body { padding-left: 8px; padding-right: 8px; } html:root .casete-foto.mo-pagina .md-jos { left: 8px; right: 6px; } html:root .casete-foto.mo-pagina .md-jos .md-suma b { font-size: 17px; } }
 @media (min-width: 768px) {
-    .casete-foto.mo-pagina .md-grid { row-gap: 34px; }
-    .casete-foto.mo-pagina .md-card::after { left: -10px; right: -10px; bottom: -12px; }
-    .casete-foto.mo-pagina .md-card.ur3::after { display: none; }
+    html:root .casete-foto.mo-pagina .md-body { padding-left: 14px; padding-right: 14px; }
+    html:root .casete-foto.mo-pagina .md-jos { left: 14px; right: 12px; }
     html:root .casete-foto.mo-pagina .md-jos .md-suma b { font-size: 20px; }
 }
-@media (min-width: 992px) { .casete-foto.mo-pagina .md-card::after { left: -12px; right: -12px; } }
+@media (hover: hover) { html:root .pagina-produse .casete-foto.mo-pagina .md-card:hover { box-shadow: 0 0 0 1px #a8a8a8; } }
 @media (hover: hover) { html:root .casete-foto.mo-pagina .md-add:not(.has-qty):hover { background: #dedede; } }
+
+/* ===== Lupa și coșul din antet + fereastra de căutare (23.12.2026) ===== */
+.md-sus { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+html:root .navbar .md-sus-b { position: relative; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; margin: 0; padding: 0; border: 0; background: none; color: #fff !important; cursor: pointer; }
+.md-sus-b svg { width: 25px; height: 25px; }
+html:root .md-sus-nr { position: absolute; top: 3px; right: 2px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px !important; background: #fff; color: #1b1b1b; font: 600 11px/18px var(--text); text-align: center; }
+.md-sus-nr:empty { display: none; }
+@media (min-width: 992px) { .md-sus { order: 3; margin-left: 18px; } }
+@media (hover: hover) { html:root .navbar .md-sus-b:hover { color: #cfcfcf !important; } }
+.md-sus-b:focus-visible, #md-cauta button:focus-visible { outline: 2px solid #8a8a8a !important; outline-offset: -2px; }
+html:root .navbar .md-sus-b:focus-visible { outline-color: #fff !important; }
+
+#md-cauta { top: 0; bottom: 0; max-height: none; padding: 0; overflow: hidden; border-radius: 0 !important; }
+#md-cauta.show { display: flex; flex-direction: column; }
+.md-c-cap { flex: none; display: flex; align-items: center; gap: 6px; padding: 14px 8px 10px 16px; }
+html:root .md-c-camp { flex: 1; min-width: 0; display: flex; align-items: center; height: 48px; margin: 0; padding-left: 13px; border-radius: 5px !important; background: #f1f1f1; color: #595959; }
+.md-c-camp svg { flex: none; width: 20px; height: 20px; }
+html:root .md-c-camp input { flex: 1; min-width: 0; width: auto; height: 48px; margin: 0; padding: 0 4px 0 10px; border: 0; outline: 0; box-shadow: none; background: none; color: #1b1b1b; font: 400 17px/1.2 var(--text); -webkit-appearance: none; appearance: none; }
+.md-c-camp input::placeholder { color: #595959; opacity: 1; }
+.md-c-camp input::-webkit-search-cancel-button { display: none; }
+.md-c-camp:focus-within { box-shadow: inset 0 0 0 1px #1b1b1b; }
+#md-cauta .md-c-sterge { flex: none; width: 44px; height: 48px; padding: 0; border: 0; background: none; color: #595959; font-size: 22px; line-height: 1; cursor: pointer; }
+#md-cauta [hidden] { display: none; }
+#md-cauta .md-c-inchide { flex: none; height: 48px; padding: 0 10px; border: 0; background: none; color: #1b1b1b; font: 500 16px/1 var(--text); cursor: pointer; }
+html:root #md-cauta .md-c-stare { flex: none; margin: 0; padding: 0 16px 8px; color: #595959; font-size: 14px; line-height: 1.4; }
+.md-c-stare:empty { display: none; }
+.md-c-rez { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 1px 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
+html:root #md-cauta .md-lcard { gap: 8px; margin: 0; padding: 0; background: none; box-shadow: none; border-bottom: 1px solid #e2e2e2; }
+#md-cauta .md-c-open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 0; border: 0; background: none; text-align: left; cursor: pointer; }
+html:root #md-cauta .md-lcard-img { flex: none; width: 76px; height: 60px; aspect-ratio: auto; object-fit: cover; border-radius: 5px !important; background: #f1f1f1; }
+html:root #md-cauta .md-lcard-img[src*="fara-poza"] { filter: invert(1); }
+#md-cauta .md-lcard-info > * { display: block; }
+#md-cauta .md-row-name { font-size: 17px; line-height: 1.25; }
+#md-cauta .md-row-price { margin-top: 2px; font-size: 13px; line-height: 1.35; }
+html:root #md-cauta .md-lpret { margin-top: 3px; color: #1b1b1b; font: 600 16px/1.3 var(--text); }
+html:root #md-cauta .md-lpret .md-leur { font-weight: 400; }
+html:root #md-cauta .md-step { gap: 0; border-radius: 20px !important; background: #ececec; }
+html:root #md-cauta .md-step button { width: 40px; height: 40px; border: 0; color: #1b1b1b; font-size: 18px; }
+#md-cauta .md-step span { min-width: 16px; font-size: 16px; font-weight: 500; }
+.md-c-idei { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 6px; }
+.md-c-idei span { width: 100%; color: #595959; font-size: 14px; }
+html:root .md-c-idei button { height: 40px; padding: 0 16px; border: 0; border-radius: var(--colt) !important; background: #f1f1f1; color: #1b1b1b; font: 500 15px/1 var(--text); cursor: pointer; }
+html:root #md-list .md-lista-goala { padding: 18px 0 26px; font-size: 16px; }
+@media (min-width: 768px) { #md-cauta { top: 50%; bottom: auto; width: 620px; height: min(680px, 86vh); border-radius: 5px !important; } .md-c-cap { padding: 18px 12px 12px 22px; } html:root #md-cauta .md-c-stare { padding: 0 22px 8px; } .md-c-rez { padding-left: 22px; padding-right: 22px; } }
