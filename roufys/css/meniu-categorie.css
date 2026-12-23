@@ -420,7 +420,7 @@ html[lang="en"] .mo-pagina .md-eur { margin-left: 2px; }
 /* ===== Bara de categorii pe telefon (23.12.2026): toate categoriile se văd deodată, pe mai multe rânduri, fără tras în lateral =====
    Ca să revii la un singur rând tras cu degetul, șterge blocul ăsta. */
 @media (max-width: 767px) {
-    .mo-pagina .md-chips { flex-wrap: wrap; overflow: visible; gap: 6px; padding-top: 10px; padding-bottom: 10px; }
+    .mo-pagina .md-chips { flex-wrap: wrap; justify-content: center; overflow: visible; gap: 6px; padding-top: 10px; padding-bottom: 10px; }
     .mo-pagina .md-chips button { padding: 0 11px; height: 36px; font-size: 14px; }
 }
 @media (max-width: 374px) { .mo-pagina .md-chips { gap: 5px; } .mo-pagina .md-chips button { padding: 0 9px; font-size: 13.5px; } }
