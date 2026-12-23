@@ -1472,16 +1472,16 @@
         CATEGORII[k].produse.forEach(function (p) { if (p.grup) g[p.grup] = true; });
         return Object.keys(g).length > 1;
     }
-    // Poza lată din spatele numelui categoriei (23.12.2026): img/menu/titluri/<codul categoriei>-lat.jpg + .avif, 2320 x 400 px, cu farfuria întreagă la mijloc.
+    // Poza lată din spatele numelui categoriei (23.12.2026): img/menu/titluri/<codul categoriei>-mare.jpg + .avif, 960 x 394 px, cu mâncarea la mijloc.
     // Categoriile care nu sunt aici (nu au încă poze) primesc o bandă neagră. Când ai poza: pui fișierele în folder și adaugi codul în listă.
     var POZE_TITLU = ['mic-dejun', 'mancare-antreuri', 'mancare-supe-salate', 'burgeri', 'mancare-carne', 'mancare-peste', 'mancare-paste-wok', 'mancare-garnituri',
         'mancare-platouri', 'mancare-kids', 'desert', 'bauturi-bere', 'bauturi-vin', 'bauturi-cocktailuri', 'bauturi-racoritoare', 'bauturi-fresh'];
     function punePozaTitlu(h, cat) {
         if (POZE_TITLU.indexOf(cat) < 0) return;
-        var img = el('img', 'md-group-poza'), adresa = 'img/menu/titluri/' + cat + '-lat';
+        var img = el('img', 'md-group-poza'), adresa = 'img/menu/titluri/' + cat + '-mare';
         img.alt = '';
-        img.width = 2320;
-        img.height = 400;
+        img.width = 960;
+        img.height = 394;
         img.decoding = 'async';
         img.loading = sectiuniPagina.length ? 'lazy' : 'eager';   // prima se vede imediat, restul când derulezi spre ele
         incearcaPoze(img, [adresa + '.avif', adresa + '.jpg']);

@@ -424,13 +424,13 @@ html[lang="en"] .mo-pagina .md-eur { margin-left: 2px; }
     .mo-pagina .md-chips button { padding: 0 10px; height: 32px; font-size: 13px; }
 }
 @media (max-width: 374px) { .mo-pagina .md-chips { gap: 5px; } .mo-pagina .md-chips button { padding: 0 8px; } }
-/* ===== Titlurile categoriilor (23.12.2026): numele alb peste o poză din categorie, cu farfuria întreagă la mijloc, topită în negru pe margini; fără poză = bandă neagră =====
+/* ===== Titlurile categoriilor (23.12.2026): numele alb peste o poză mare din categorie, cu mâncarea la mijloc; fără poză = bandă neagră =====
    Pozele: img/menu/titluri/ (lista lor e în js/meniu-categorie.js, la POZE_TITLU). Pe telefon banda merge din margine în margine. */
 .casete-foto.mo-pagina .md-group { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 3px; min-height: 76px; margin: 22px -12px 4px; padding: 16px 20px; overflow: hidden; border: 0; border-radius: 0 !important; background: #1b1b1b; color: #fff; font-size: 31px; line-height: 1.15; isolation: isolate; }
 .casete-foto.mo-pagina .md-group:first-child { margin-top: 0; }
 .casete-foto.mo-pagina .md-group.cu-poza { min-height: 160px; background: #0d0d0f; }
-.casete-foto.mo-pagina .md-group-poza { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }   /* înălțimea se vede toată, deci farfuria nu e tăiată */
-.casete-foto.mo-pagina .md-group.cu-poza::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(0,0,0,.8) 0, rgba(0,0,0,.5) 38%, rgba(0,0,0,0) 72%); }
+.casete-foto.mo-pagina .md-group-poza { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.casete-foto.mo-pagina .md-group.cu-poza::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(0,0,0,.84) 0, rgba(0,0,0,.6) 40%, rgba(0,0,0,0) 76%); }
 html:root .casete-foto.mo-pagina .md-group .md-group-nota { color: #fff; font-size: 14px; white-space: normal; }
 .casete-foto.mo-pagina .md-subgrup { font-size: 20px; }
 @media (min-width: 375px) and (max-width: 767px) { .casete-foto.mo-pagina .md-group { margin-left: -20px; margin-right: -20px; } }
@@ -439,6 +439,13 @@ html:root .casete-foto.mo-pagina .md-group .md-group-nota { color: #fff; font-si
     .casete-foto.mo-pagina .md-group.cu-poza { min-height: 230px; }
 }
 @media (min-width: 768px) and (max-width: 991px) { .casete-foto.mo-pagina .md-group.cu-poza { justify-content: flex-end; } }
-@media (min-width: 992px) { .casete-foto.mo-pagina .md-group.cu-poza::before { content: none; } }   /* loc destul: numele stă în stânga pozei, nu peste ea */
+@media (min-width: 560px) and (max-width: 767px) { .casete-foto.mo-pagina .md-group.cu-poza { min-height: 230px; } }
+@media (min-width: 768px) {   /* ecran lat: poza stă la mijloc, cât e de mare fără să se vadă neclar, și se topește în negru pe margini */
+    .casete-foto.mo-pagina .md-group-poza { inset: 0 auto 0 50%; width: auto; aspect-ratio: 390 / 160; transform: translateX(-50%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); }
+}
+@media (min-width: 992px) { .casete-foto.mo-pagina .md-group.cu-poza::before { background: linear-gradient(90deg, #0d0d0f 24%, rgba(13,13,15,0) 42%); } }
 /* poza mărită din casetă (js: CADRU) nu are voie să lățească pagina */
 .casete-foto.mo-pagina .md-open { overflow: hidden; }
+/* ===== Bara de categorii stă de la început lipită sub antet, exact ca atunci când derulezi (fără golul de 40px) ===== */
+.casete-foto.mo-pagina.md-page { padding-top: 90px; }
+.casete-foto.mo-pagina .md-chips { margin-bottom: 6px; }

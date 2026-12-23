@@ -2,11 +2,12 @@
    Fișierul se încarcă ultimul și schimbă doar culori. Ca să revii la negru cu auriu, scoate din pagini linkul către el.
    Culorile se schimbă doar aici, sus. */
 :root {
-    --fundal: #fff;         /* fundalul paginilor */
+    --fundal: #ececec;      /* fundalul paginilor: alb închis puțin spre gri, ca să iasă în față căsuțele albe */
+    --buton: #fff;          /* butoanele nealese (categorii, limbă) */
     --negru: #1b1b1b;       /* antetul, butoanele, titlurile */
     --scris: #595959;       /* textele obișnuite */
-    --gri: #f1f1f1;         /* butoanele nealese, titlul de categorie */
-    --linie: #dcdcdc;       /* chenare și linii */
+    --gri: #f1f1f1;         /* etichete și avertizări, pe căsuțele albe */
+    --linie: #d4d4d4;       /* chenare și linii */
 }
 
 /* ----- pagina ----- */
@@ -33,7 +34,7 @@ html:root .butn-light a::after { background-color: var(--negru); }
 html:root .header .butn-light a { color: #fff; border-color: #fff; }
 
 /* ----- pagina Meniu și pagina Băuturi ----- */
-html:root #menu .limbi .butn-light a { background: var(--gri); border-color: var(--gri); color: var(--negru); }
+html:root #menu .limbi .butn-light a { background: var(--buton); border-color: var(--buton); color: var(--negru); }
 html:root #menu .limbi .butn-light a.activ { background: var(--negru); border-color: var(--negru); color: #fff; }
 html:root :is(.mc-nume, .pr-t, .pr-s, .meniu-casete .item .con h5, .meniu-casete .item .con h5 a) { color: #fff; }
 html:root :is(.mc-buton, .mc:hover .mc-buton, .pr-tag, .meniu-sageata) { background: var(--negru); color: #fff; }
@@ -60,11 +61,11 @@ html:root .footer .footer-contact-mail::before, html:root .footer .footer-explor
 html:root .md-page, html:root .md-chips { background-color: var(--fundal); }
 html:root .md-back, html:root .md-back::first-letter, html:root .md-back:hover { color: var(--negru); }
 html:root .md-foot { color: var(--scris); }
-html:root .mo-pagina .md-chips button { background: var(--gri); border-color: var(--gri); color: var(--negru); }
+html:root .mo-pagina .md-chips button { background: var(--buton); border-color: var(--buton); color: var(--negru); }
 html:root .mo-pagina .md-chips button.activ { background: var(--negru); border-color: var(--negru); color: #fff; }
 @media (hover: hover) { html:root .mo-pagina .md-chips button:not(.activ):hover { border-color: var(--negru); color: var(--negru); } }
 /* pe telefon, categoria apăsată ultima rămâne „sub deget”: arată la fel ca celelalte, fără auriu */
-@media (hover: none) { html:root .mo-pagina .md-chips button:not(.activ):hover { background: var(--gri); border-color: var(--gri); color: var(--negru); } }
+@media (hover: none) { html:root .mo-pagina .md-chips button:not(.activ):hover { background: var(--buton); border-color: var(--buton); color: var(--negru); } }
 html:root .md-chips button { -webkit-tap-highlight-color: transparent; }
 html:root .mo-pagina .md-chips { border-bottom: 2px solid var(--negru); }   /* linia dintre categorii și meniu */
 html:root .md-group { background: linear-gradient(90deg, var(--gri), #fff 80%); border-left-color: var(--negru); color: var(--negru); }
