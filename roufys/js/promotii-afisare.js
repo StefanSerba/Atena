@@ -17,8 +17,8 @@
         '.pr-ban::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.66) 0%,rgba(0,0,0,.36) 55%,rgba(0,0,0,0) 100%)}' +
         'a.pr-ban:hover{color:#fff}' +
         '.pr-in{position:relative;padding:30px 20px;text-shadow:0 1px 8px rgba(0,0,0,.75)}' +
-        '.pr-tag{display:inline-block;font-family:"Inter",sans-serif;font-weight:500;font-size:11px;line-height:1.4em;background:#aa8453;color:#fff;padding:3px 11px;border-radius:12px;margin-bottom:8px}' +
-        '.pr-t{font-family:"Outfit","Inter",sans-serif;font-weight:500;letter-spacing:-.01em;font-size:22px;line-height:1.2em;margin:0 0 4px;color:#fff}' +
+        '.pr-tag{display:inline-block;font-family:var(--text);font-weight:500;font-size:11px;line-height:1.4em;background:#aa8453;color:#fff;padding:3px 11px;border-radius:12px;margin-bottom:8px}' +
+        '.pr-t{font-family:var(--titlu);font-weight:500;letter-spacing:0;font-size:22px;line-height:1.2em;margin:0 0 4px;color:#fff}' +
         '.pr-s{font-size:14px;line-height:1.4em;color:rgba(255,255,255,.95);margin:0}' +
         '.pr-go{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:#aa8453;font-size:30px;line-height:1}' +
         '@media(min-width:768px){#promotii{margin-bottom:24px}.pr-in{padding:37px 32px}.pr-t{font-size:26px}}';

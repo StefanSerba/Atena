@@ -61,7 +61,7 @@ body {
     word-wrap: break-word;
 }
 body {
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     font-size: 15px;
     font-weight: 400;
     line-height: 1.75em;
@@ -70,7 +70,7 @@ body {
     background: #222;
 }
 p {
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     font-size: 15px;
     font-weight: 400;
     line-height: 1.75em;
@@ -83,7 +83,7 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em;;
+    font-family: var(--titlu); letter-spacing: 0;;
     font-weight: 500;
     line-height: 1.25em;
     margin: 0 0 20px 0;
@@ -138,7 +138,7 @@ textarea {
     display: block;
     width: 100%;
     line-height: 1.5em;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     font-size: 15px;
     font-weight: 400;
     color: rgba(255,255,255,0.5);
@@ -191,7 +191,7 @@ input[type="checkbox"] {
 }
 input[type="submit"] {
     font-weight: 500;
-    font-family: 'Outfit', 'Inter', sans-serif;;
+    font-family: var(--titlu);;
     text-transform: none;
     background: #aa8453;
     color: #fff;
@@ -199,7 +199,7 @@ input[type="submit"] {
     margin: 0;
     position: relative;
     font-size: 15px;
-    letter-spacing: -.01em;
+    letter-spacing: 0;
 }
 .alert-success {
     background: transparent;
@@ -352,7 +352,7 @@ blockquote cite:before {
     font-weight: 600;
 }
 .count {
-    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em; font-weight: 500;;
+    font-family: var(--titlu); letter-spacing: 0; font-weight: 500;;
 }
 .valign {
     display: -webkit-box;
@@ -797,7 +797,7 @@ color: #aa8453;
 }
 .section-subtitle {
     font-size: 14px;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     font-weight: 500;
     color: #aa8453;
     text-transform: none;
@@ -810,7 +810,7 @@ color: #aa8453;
 }
 .section-title {
     font-size: 46px;
-    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em;
+    font-family: var(--titlu); letter-spacing: 0;
     font-weight: 500;
     color: #fff;
     position: relative;
@@ -844,7 +844,7 @@ color: #aa8453;
     color: #FFF;
 }
 .navbar .navbar-nav .nav-link {
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     font-size: 14px;
     font-weight: 500;
     color: #fff;
@@ -906,7 +906,7 @@ color: #aa8453;
     margin-bottom: 0px;
 }
 .nav-scroll .logo-wrapper .logo h2 {
-    font-family: 'Outfit', 'Inter', sans-serif;
+    font-family: var(--titlu);
     font-size: 27px;
     font-weight: 500;
     display: block;
@@ -915,12 +915,12 @@ color: #aa8453;
     color: #aa8453;
     margin-bottom: 0;
     padding: 20px 0;
-    letter-spacing: -.01em;
+    letter-spacing: 0;
     text-align: center;
 }
 .nav-scroll .logo-wrapper .logo span {
     display: block;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     font-size: 10px;
     color: #222;
     font-weight: 500;
@@ -936,7 +936,7 @@ color: #aa8453;
     float: left;
 }
 .logo-wrapper .logo h2 {
-    font-family: 'Outfit', 'Inter', sans-serif;
+    font-family: var(--titlu);
     font-size: 27px;
     font-weight: 500;
     display: block;
@@ -945,7 +945,7 @@ color: #aa8453;
     color: #aa8453;
     margin-bottom: 0;
     padding: 20px 0;
-    letter-spacing: -.01em;
+    letter-spacing: 0;
     text-align: center;
 }
 .logo-wrapper .logo h2 a i {
@@ -955,7 +955,7 @@ color: #aa8453;
 }
 .logo-wrapper .logo span {
     display: block;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     font-size: 10px;
     color: #fff;
     font-weight: 500;
@@ -988,7 +988,7 @@ color: #aa8453;
 }
 .navbar .dropdown-menu .dropdown-item {
     padding: 5px 0;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     font-size: 15px;
     font-weight: 400;
     color: #fff;
@@ -1203,7 +1203,7 @@ color: #aa8453;
 }
 
 .header .caption h4 {
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;;
+    font-family: var(--text);;
     font-size: 14px;
     font-weight: 500;
     text-transform: none;
@@ -1217,7 +1217,7 @@ color: #aa8453;
 .header .caption h1 {
     position: relative;
     margin-bottom: 20px;
-    font-family: 'Outfit', 'Inter', sans-serif;;
+    font-family: var(--titlu);;
     font-size: 55px;
     text-transform: none;
     line-height: 1.35em;
@@ -1225,13 +1225,13 @@ color: #aa8453;
     animation-delay: .6s;
     color: #fff;
     font-weight: 500;
-    letter-spacing: -.01em;
+    letter-spacing: 0;
 }
 
 .header .caption h3 {
     position: relative;
     margin-bottom: 20px;
-    font-family: 'Outfit', 'Inter', sans-serif;;
+    font-family: var(--titlu);;
     font-size: 48px;
     text-transform: none;
     line-height: 1.35em;
@@ -1239,7 +1239,7 @@ color: #aa8453;
     animation-delay: .6s;
     color: #fff;
     font-weight: 500;
-    letter-spacing: -.01em;
+    letter-spacing: 0;
 }
 .header .caption p {
     font-size: 18px;
@@ -1403,7 +1403,7 @@ hr {
 .header div.reservation .call {
     color: #fff;
     text-transform: none;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     font-weight: 500;
     letter-spacing: 0;
     font-size: 12px;
@@ -1412,10 +1412,10 @@ hr {
 } 
 
 .header div.reservation .call span {
-       font-family: 'Outfit', 'Inter', sans-serif; font-weight: 500;
+       font-family: var(--titlu); font-weight: 500;
     font-size: 24px;
     color: #aa8453;
-    letter-spacing: -.01em;
+    letter-spacing: 0;
 } 
 
 .header div.reservation .icon {
@@ -1553,7 +1553,7 @@ hr {
     position: relative;
 }
 .kenburns-inner .caption h4 {
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     font-size: 14px;
     font-weight: 500;
     text-transform: none;
@@ -1567,7 +1567,7 @@ hr {
 .kenburns-inner .caption h1 {
     position: relative;
     margin-bottom: 20px;
-    font-family: 'Outfit', 'Inter', sans-serif;
+    font-family: var(--titlu);
     font-size: 55px;
     text-transform: none;
     line-height: 1.35em;
@@ -1575,13 +1575,13 @@ hr {
     animation-delay: .6s;
     color: #fff;
     font-weight: 500;
-    letter-spacing: -.01em;
+    letter-spacing: 0;
 }
 
 .kenburns-inner .caption h3 {
     position: relative;
     margin-bottom: 20px;
-    font-family: 'Outfit', 'Inter', sans-serif;
+    font-family: var(--titlu);
     font-size: 48px;
     text-transform: none;
     line-height: 1.35em;
@@ -1589,7 +1589,7 @@ hr {
     animation-delay: .6s;
     color: #fff;
     font-weight: 500;
-    letter-spacing: -.01em;
+    letter-spacing: 0;
 }
 #kenburnsSliderContainer .vegas-overlay {}
 @media screen and (max-width: 767px) {
@@ -1633,7 +1633,7 @@ hr {
 .kenburns-section div.reservation .call {
     color: #fff;
     text-transform: none;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     font-weight: 500;
     letter-spacing: 0;
     font-size: 12px;
@@ -1641,10 +1641,10 @@ hr {
     margin-top: 15px;
 } 
 .kenburns-section div.reservation .call span {
-       font-family: 'Outfit', 'Inter', sans-serif; font-weight: 500;
+       font-family: var(--titlu); font-weight: 500;
     font-size: 24px;
     color: #aa8453;
-    letter-spacing: -.01em;
+    letter-spacing: 0;
 } 
 .kenburns-section div.reservation .icon {
     position: absolute;
@@ -1804,7 +1804,7 @@ hr {
     letter-spacing: 0;
     background: transparent;
     border: 1px solid rgba(255,255,255,0.5);
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     padding: 10px 3px;
     line-height: 1.5em;
 }
@@ -1824,7 +1824,7 @@ hr {
     letter-spacing: 0;
     text-transform: none;
     font-size: 14px;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     display: inline;
 
         
@@ -1837,10 +1837,10 @@ hr {
 }
 .slider-grid-bg .title {
     display: block;
-    font-family: 'Outfit', 'Inter', sans-serif; font-weight: 500;
+    font-family: var(--titlu); font-weight: 500;
     font-size: 27px;
     line-height: 1.25em;
-    letter-spacing: -.01em;
+    letter-spacing: 0;
     color: #fff;
     margin-top: 5px;
     margin-bottom: 0px;
@@ -1916,7 +1916,7 @@ hr {
     background-position: center;
 }
 .banner-header.full-height h4 {
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     font-size: 14px;
     font-weight: 500;
     text-transform: none;
@@ -1928,13 +1928,13 @@ hr {
 .banner-header.full-height h1 {
     position: relative;
     margin-bottom: 20px;
-    font-family: 'Outfit', 'Inter', sans-serif;
+    font-family: var(--titlu);
     font-size: 55px;
     text-transform: none;
     line-height: 1.35em;
     color: #fff;
     font-weight: 500;
-    letter-spacing: -.01em;
+    letter-spacing: 0;
 }
 .banner-header h1 {
     font-size: 60px;
@@ -1945,13 +1945,13 @@ hr {
 .banner-header.full-height h3 {
     position: relative;
     margin-bottom: 20px;
-    font-family: 'Outfit', 'Inter', sans-serif;
+    font-family: var(--titlu);
     font-size: 48px;
     text-transform: none;
     line-height: 1.35em;
     color: #fff;
     font-weight: 500;
-    letter-spacing: -.01em;
+    letter-spacing: 0;
 }
 
 .banner-header .caption {
@@ -1961,7 +1961,7 @@ hr {
 .banner-header h5 {
     color: #fff;
     font-size: 14px;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 500;
+    font-family: var(--text); font-weight: 500;
     text-transform: none;
     letter-spacing: 0;
     margin-bottom: 10px;
@@ -2086,7 +2086,7 @@ hr {
 }
 .video-fullscreen-wrap h3 {
     position: relative;
-    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em;
+    font-family: var(--titlu); letter-spacing: 0;
     font-size: 60px;
     line-height: 1em;
     color: #fff;
@@ -2250,7 +2250,7 @@ hr {
     letter-spacing: 0;
     background: transparent;
     border: 1px solid rgba(255,255,255,0.5);
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     padding: 10px 3px;
     line-height: 1.5em;
 }
@@ -2281,7 +2281,7 @@ hr {
     position: relative;
     color: #fff;
     font-size: 14px;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 500;
+    font-family: var(--text); font-weight: 500;
     display: inline;
     letter-spacing: 0;
     text-transform: none;
@@ -2356,7 +2356,7 @@ hr {
 }
 /* permalink */
 .rooms1 .item .con .permalink {
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 500;
+    font-family: var(--text); font-weight: 500;
     font-size: 14px;
     letter-spacing: 0;
     text-transform: none;
@@ -2451,12 +2451,12 @@ color: #aa8453;
 .rooms2 .caption h3 span {
     font-size: 15px;
     color: rgba(255,255,255,0.5);
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
 }
 .rooms2 .caption h6 {
     display: inline-block;
     color: rgba(255,255,255,0.5);
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     font-weight: 400;
     font-size: 10px;
     margin-bottom: 10px;
@@ -2494,7 +2494,7 @@ color: #aa8453;
 }
 .rooms2 .caption .info-wrapper .date {
     color: #222;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 500;
+    font-family: var(--text); font-weight: 500;
     font-size: 14px;
     background: transparent;
     border: 1px solid #aa8453;
@@ -2540,7 +2540,7 @@ hr.border-2 {
     display: inline-block;
     position: relative;
     text-transform: none;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     font-size: 14px;
     font-weight: 500;
     letter-spacing: 0;
@@ -2592,7 +2592,7 @@ hr.border-2 {
 .reservations .text a {
     font-size: 24px;
     color: #aa8453;
-    letter-spacing: -1px;
+    letter-spacing: 0;
 }
 .reservations .text a.color-1 {
     color: #fff;
@@ -2662,7 +2662,7 @@ hr.border-2 {
     letter-spacing: 0;
     background: transparent;
     border: 1px solid rgba(255,255,255,0.5);
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     padding: 10px 3px;
     line-height: 1.5em;
 }
@@ -2684,7 +2684,7 @@ hr.border-2 {
     color: #fff;
     font-size: 14px;
     font-weight: 500;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     letter-spacing: 0;
     text-transform: none;
     margin-bottom: 10px;
@@ -2738,7 +2738,7 @@ hr.border-2 {
     color: #aa8453;
     font-size: 14px;
     font-weight: 500;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     letter-spacing: 0;
     text-transform: none;
     margin-bottom: 10px;
@@ -2841,7 +2841,7 @@ hr.border-2 {
 /* ======= Rooms Page style ======= */
 .rooms-page h6 {
     position: relative;
-    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em; font-weight: 500;
+    font-family: var(--titlu); letter-spacing: 0; font-weight: 500;
     font-size: 24px;
     color: #fff;
 }
@@ -3033,7 +3033,7 @@ hr {
     color: rgba(255,255,255,0.5);
     letter-spacing: 0;
     font-size: 10px;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     text-transform: none;
     font-weight: 400;
 }
@@ -3073,7 +3073,7 @@ hr {
     font-size: 14px;
     letter-spacing: 0;
     color: #aa8453;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 500;
+    font-family: var(--text); font-weight: 500;
     text-transform: none;
     margin-bottom: 5px;
 }
@@ -3467,7 +3467,7 @@ button.mfp-arrow {
     margin-bottom: 90px;
 }
 .testimonials-box .head-box h6 {
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 500;
+    font-family: var(--text); font-weight: 500;
     color: #fff;
     font-size: 12px;
     text-transform: none;
@@ -3533,7 +3533,7 @@ button.mfp-arrow {
     margin-bottom: 0px;
     padding-top: 0px;
     font-weight: 500;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     color: #fff;
     line-height: 1em;
     text-transform: none;
@@ -3677,7 +3677,7 @@ button.mfp-arrow {
     width: 100%;
     background: #aa8453;
     color: #fff;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 500;
+    font-family: var(--text); font-weight: 500;
     font-size: 14px;
     text-decoration: none;
     line-height: 62px;
@@ -3887,7 +3887,7 @@ button.mfp-arrow {
 }
 .booking-box .head-box h6 {
     font-size: 14px;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     font-weight: 500;
     color: #aa8453;
     text-transform: none;
@@ -3896,7 +3896,7 @@ button.mfp-arrow {
     margin-bottom: 10px;
 }
 .booking-box .head-box h4 {
-    font-family: 'Outfit', 'Inter', sans-serif;
+    font-family: var(--titlu);
     font-size: 27px;
     font-weight: 500;
     color: #fff;
@@ -3928,7 +3928,7 @@ button.mfp-arrow {
 .pricing-card .name {
     line-height: 1;
     margin: 0;
-    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em; font-weight: 500;
+    font-family: var(--titlu); letter-spacing: 0; font-weight: 500;
     font-size: 24px;
     color: #fff;
     margin-bottom: 20px;
@@ -3945,13 +3945,13 @@ button.mfp-arrow {
 .pricing-card .amount {
   margin: 0;
   line-height: 1;
- font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em; font-weight: 500;
+ font-family: var(--titlu); letter-spacing: 0; font-weight: 500;
   font-size: 40px;
   margin-bottom: 20px;
     color: #aa8453;
 }
 .pricing-card .amount span {
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     font-size: 15px;
     color: rgba(255,255,255,0.5);
 }
@@ -4016,7 +4016,7 @@ button.mfp-arrow {
     height: 100%
 }
 .position-title {
-    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em;
+    font-family: var(--titlu); letter-spacing: 0;
     font-size: 24px;
     font-weight: 500;
     position: relative;
@@ -4028,7 +4028,7 @@ button.mfp-arrow {
     color: #fff;
 }
 .position-title span {
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     color: rgba(255,255,255,0.5);
     font-size: 15px;
     display: block;
@@ -4036,7 +4036,7 @@ button.mfp-arrow {
     letter-spacing: 0;
 }
 .position-location {
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     font-size: 15px;
     -webkit-transition: color .3s;
     transition: color .3s;
@@ -4046,7 +4046,7 @@ button.mfp-arrow {
     color: rgba(255,255,255,0.5);
 }
 .position-location span {
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     font-size: 15px;
     color: #fff;
     display: block;
@@ -4060,7 +4060,7 @@ button.mfp-arrow {
     color: #fff;
 }
 .position-time span {
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     color: rgba(255,255,255,0.5);
     display: block;
     text-transform: none;
@@ -4155,7 +4155,7 @@ button.mfp-arrow {
     padding-right: 60px;
     color: #fff;
     transition: all 500ms ease;
-    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em;;
+    font-family: var(--titlu); letter-spacing: 0;;
 }
 .accordion-box .block .acc-btn .count {
   color: #aa8453;
@@ -4241,7 +4241,7 @@ button.mfp-arrow {
     text-align: center;
 }
 .news .item .date span {
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 500;
+    font-family: var(--text); font-weight: 500;
     display: block;
     font-size: 12px;
     text-transform: none;
@@ -4249,7 +4249,7 @@ button.mfp-arrow {
     color: #fff;
 }
 .news .item .date i {
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 500;
+    font-family: var(--text); font-weight: 500;
     display: block;
     font-size: 24px;
     font-style: normal;
@@ -4268,7 +4268,7 @@ button.mfp-arrow {
     position: relative;
 }
 .news .item .con .category {
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     text-transform: none;
     font-size: 12px;
     font-weight: 400;
@@ -4293,7 +4293,7 @@ button.mfp-arrow {
 .news .item .con h5 a {
     color: #fff;
     font-size: 24px;
-    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em;;
+    font-family: var(--titlu); letter-spacing: 0;;
     font-weight: 500;
     margin-bottom: 0px;
 }
@@ -4350,7 +4350,7 @@ button.mfp-arrow {
     text-align: center;
 }
 .news2 .post-img .date span {
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 500;
+    font-family: var(--text); font-weight: 500;
     display: block;
     font-size: 12px;
     text-transform: none;
@@ -4358,7 +4358,7 @@ button.mfp-arrow {
     color: #fff;
 }
 .news2 .post-img .date i {
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 500;
+    font-family: var(--text); font-weight: 500;
     display: block;
     font-size: 24px;
     font-style: normal;
@@ -4374,7 +4374,7 @@ button.mfp-arrow {
 	font-size: 12px;
     letter-spacing: 0;
     color: #aa8453;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     text-transform: none;
 	margin-bottom: 5px;
 }
@@ -4388,7 +4388,7 @@ button.mfp-arrow {
     color: #fff;
 }
 .news2 .post-cont .date {
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     margin-top: 0px;
     font-size: 12px;
     text-align: right;
@@ -4518,7 +4518,7 @@ button.mfp-arrow {
     color: rgba(255,255,255,0.5);
     font-weight: 400;
     border: 1px solid rgba(102,102,102,0.1);
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     font-size: 16px;
     border-radius: 100%;
 }
@@ -4556,11 +4556,11 @@ button.mfp-arrow {
 .post-comment-section h3 {
     font-size: 20px;
     color: #fff;
-    font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em; font-weight: 500;
+    font-family: var(--titlu); letter-spacing: 0; font-weight: 500;
     margin-bottom: 15px;
 }
 .post-comment-section h3 span {
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     font-size: 12px;
     color: rgba(255,255,255,0.5);
     margin-left: 15px;
@@ -4612,7 +4612,7 @@ button.mfp-arrow {
 }
 .butn-dark a {
     font-weight: 500;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     text-transform: none;
     background: #aa8453;
     color: #fff;
@@ -4655,7 +4655,7 @@ button.mfp-arrow {
 }
 .butn-light a {
     font-weight: 500;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     text-transform: none;
     background: transparent;
     color: #fff;
@@ -4698,7 +4698,7 @@ button.mfp-arrow {
     position: relative;
     line-height: 1.2em;
     font-weight: 500;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     text-transform: none;
     background: #ab8a62;
     color: #fff;
@@ -4739,7 +4739,7 @@ button.mfp-arrow {
     position: relative;
     line-height: 1.2em;
     font-weight: 500;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     text-transform: none;
     background: transparent;
     color: #fff;
@@ -4803,7 +4803,7 @@ button.mfp-arrow {
 .comming h6 {
     color: #fff;
     font-size: 14px;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     font-weight: 500;
     text-transform: none;
     margin-bottom: 30px;
@@ -4866,7 +4866,7 @@ button.mfp-arrow {
     top: 4px;
     right: 4px;
     cursor: pointer;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--text);
     font-size: 14px;
     letter-spacing: 0;
     text-transform: none;
@@ -4885,7 +4885,7 @@ button.mfp-arrow {
 .go-back a {
 	color: #fff;
 	display: inline-block;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 500;
+    font-family: var(--text); font-weight: 500;
 	font-size: 14px;
     text-transform: none;
 	letter-spacing: 0;
@@ -4927,7 +4927,7 @@ button.mfp-arrow {
   padding: 20px 60px 20px 30px;
   height: 70px;
   display: block;
- font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+ font-family: var(--text);
   font-size: 15px;
   background: #f4f4f4;
   color: rgba(255,255,255,0.5);
@@ -5445,10 +5445,10 @@ select {
   object-fit: contain;   /* pictograma SAL la 250 × 50 px (Ordinul ANPC 449/2022, modificat 2026) */
 }
 
-/* ====== Varianta „roufys”: greutatea titlurilor; margini fine la litere, ca la ei ====== */
+/* ====== Greutatea titlurilor; margini fine la litere ====== */
 body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-h1, h2, h3, h4, h5, h6, .section-title, .section-title span, .footer-title { font-weight: 500; letter-spacing: -.01em; }
-.services h4, .item .con h5, .item .con h5 a { font-weight: 500 !important; letter-spacing: -.01em; }
+h1, h2, h3, h4, h5, h6, .section-title, .section-title span, .footer-title { font-weight: 400; letter-spacing: 0; }
+.services h4, .item .con h5, .item .con h5 a { font-weight: 400 !important; letter-spacing: 0; }
 @media (max-width: 767px) { .section-title { font-size: 34px; } }
 
 /* ===== Fundalul site-ului, pe toate paginile (23.12.2026). Culoarea se schimbă doar aici, la --fundal ===== */
@@ -5465,7 +5465,7 @@ html, body, .bg-darkblack, .footer .footer-top, .navbar.nav-scroll { background-
 .mc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
 .mc::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.6), rgba(0,0,0,.28) 45%, rgba(0,0,0,0) 75%); }
 .mc-text { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 18px; display: flex; flex-direction: column; align-items: center; }
-.mc-nume { margin-bottom: 13px; text-shadow: 0 1px 10px rgba(0,0,0,.8); font-family: 'Outfit', 'Inter', sans-serif; font-size: 27px; line-height: 1.2; font-weight: 450; letter-spacing: -.01em; }
+.mc-nume { margin-bottom: 13px; text-shadow: 0 1px 10px rgba(0,0,0,.8); font-family: var(--titlu); font-size: 27px; line-height: 1.2; font-weight: 450; letter-spacing: 0; }
 .mc-buton { display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 20px; background: #aa8453; color: #fff; font-size: 14px; font-weight: 500; }
 @media (hover: hover) { .mc:hover img { transform: scale(1.04); } .mc:hover .mc-buton { background: #bb9360; } }
 @media (max-width: 767px) { #menu > .container:has(> .mc-lista) { padding-left: 20px; padding-right: 20px; } #menu .limbi { margin-bottom: 26px !important; } }
@@ -5475,7 +5475,5 @@ html, body, .bg-darkblack, .footer .footer-top, .navbar.nav-scroll { background-
 #menu .limbi .butn-light a.activ { background: #aa8453; border-color: #aa8453; color: #fff; }
 #menu .limbi .butn-light a::before, #menu .limbi .butn-light a::after { display: none; }
 
-/* ===== Casetele de pe pagina Meniu și de pe pagina Băuturi: colțuri drepte și numele cu fontul casetelor (23.12.2026).
-   Fontul numelor se schimbă doar aici, la --nume, pentru toate casetele ===== */
-:root { --nume: 'Gilda Display', 'Outfit', serif; }
-.mc-nume, .meniu-casete .item .con h5, .meniu-casete .item .con h5 a, .pr-ban .pr-t { font-family: var(--nume) !important; font-weight: 400 !important; letter-spacing: 0 !important; }
+/* ===== Casetele de pe pagina Meniu și de pe pagina Băuturi: colțuri drepte și numele fără îngroșare (23.12.2026) ===== */
+.mc-nume, .meniu-casete .item .con h5, .meniu-casete .item .con h5 a, .pr-ban .pr-t { font-family: var(--titlu) !important; font-weight: 400 !important; letter-spacing: 0 !important; }

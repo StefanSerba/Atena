@@ -9,11 +9,11 @@
     <meta name="author" content="Black by Doncafe">
     <meta name="robots" content="index, follow">
     <link rel="icon" href="img/brand/Black-By-doncafe-Logo.png" type="image/png" sizes="32x32">
-    <link rel="stylesheet" href="css/fonts.css?v=3">
+    <link rel="stylesheet" href="css/fonts.css?v=4">
     <link rel="stylesheet" href="css/plugins/bootstrap.min.css">
     <link rel="stylesheet" href="css/plugins/themify-icons.css">
     <link rel="stylesheet" href="css/plugins/flaticon.css">
-    <link rel="stylesheet" href="css/style.css?v=9" />
+    <link rel="stylesheet" href="css/style.css?v=10" />
     <link rel="stylesheet" href="css/colturi.css?v=3" />
     <style>
         /* săgeata aurie din colțul casetelor „Meniu băuturi” / „Meniu mâncare”: arată că se poate apăsa */
@@ -51,7 +51,7 @@
             <!-- Bannere promoții (se schimbă din js/promotii.js) -->
             <div id="promotii"></div>
             <script src="js/promotii.js?v=5"></script>
-            <script src="js/promotii-afisare.js?v=4"></script>
+            <script src="js/promotii-afisare.js?v=5"></script>
             <!-- Meniurile: poză mare, cu numele și butonul în mijloc -->
             <div class="meniu-casete mc-lista">
                 <a class="mc" href="bauturi.html">
@@ -167,7 +167,7 @@
             if (document.querySelector('link[href^="css/meniu-categorie.css"]')) arata();
             else {
                 var l = document.createElement('link');
-                l.rel = 'stylesheet'; l.href = "css/meniu-categorie.css?v=78"; l.onload = arata;
+                l.rel = 'stylesheet'; l.href = "css/meniu-categorie.css?v=79"; l.onload = arata;
                 document.head.appendChild(l);
             }
             ["js/meniu-categorie.js?v=77"].forEach(function (src) {
@@ -186,7 +186,7 @@
             // aceeași variantă de poză pe care a ales-o telefonul pentru casetele de mai sus
             var avif = /\.avif/.test((document.querySelector('.meniu-casete img') || {}).currentSrc || '');
             setTimeout(function () {
-                ["css/meniu-categorie.css?v=78", "js/meniu-categorie.js?v=77", "img/menu/fara-poza.jpg", "img/menu/categories/bauturi-fresh." + (avif ? "avif" : "jpg")].forEach(function (u) { fetch(u).catch(function () {}); });
+                ["css/meniu-categorie.css?v=79", "js/meniu-categorie.js?v=77", "img/menu/fara-poza.jpg", "img/menu/categories/bauturi-fresh." + (avif ? "avif" : "jpg")].forEach(function (u) { fetch(u).catch(function () {}); });
             }, 300);
         });
     })();
