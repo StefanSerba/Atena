@@ -5450,3 +5450,26 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 h1, h2, h3, h4, h5, h6, .section-title, .section-title span, .footer-title { font-weight: 500; letter-spacing: -.01em; }
 .services h4, .item .con h5, .item .con h5 a { font-weight: 500 !important; letter-spacing: -.01em; }
 @media (max-width: 767px) { .section-title { font-size: 34px; } }
+
+/* ===== Fundal negru pe tot site-ul (23.12.2026). Pentru griul dinainte: #222 (jos, în footer: #1b1b1b) ===== */
+html, body, .bg-darkblack, .footer .footer-top, .navbar.nav-scroll { background-color: #000; }
+.footer .footer-bottom { background-color: #000; border-top: 1px solid rgba(255,255,255,0.1); }
+@media (max-width: 991px) { .navbar .navbar-collapse { background-color: #000; } }
+
+/* ===== Pagina Meniu: casete mari cu poză, numele și butonul în mijloc (23.12.2026) ===== */
+.mc-lista { display: grid; gap: 14px; }
+.mc { position: relative; display: block; height: 214px; overflow: hidden; border-radius: 18px; background: #2f2f2f; color: #fff; text-align: center; }
+.mc:hover, .mc:focus { color: #fff; }
+.mc:focus-visible { outline: 2px solid #d9b98a; outline-offset: 3px; }
+.mc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.mc::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.6), rgba(0,0,0,.28) 45%, rgba(0,0,0,0) 75%); }
+.mc-text { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 18px; display: flex; flex-direction: column; align-items: center; }
+.mc-nume { margin-bottom: 13px; text-shadow: 0 1px 10px rgba(0,0,0,.8); font-family: 'Outfit', 'Inter', sans-serif; font-size: 27px; line-height: 1.2; font-weight: 450; letter-spacing: -.01em; }
+.mc-buton { display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 20px; background: #aa8453; color: #fff; font-size: 14px; font-weight: 500; }
+@media (hover: hover) { .mc:hover img { transform: scale(1.04); } .mc:hover .mc-buton { background: #bb9360; } }
+@media (max-width: 767px) { #menu > .container:has(> .mc-lista) { padding-left: 20px; padding-right: 20px; } #menu .limbi { margin-bottom: 26px !important; } }
+@media (min-width: 768px) { .mc-lista { grid-template-columns: 1fr 1fr; gap: 24px; } .mc { height: 340px; } .mc-text { bottom: 30px; } .mc-nume { font-size: 34px; } }
+/* butoanele Română / English, rotunde ca butoanele de categorii */
+#menu .limbi .butn-light a { padding: 10px 20px; border: 1px solid #2f2f2f; border-radius: 26px; background: #2f2f2f; color: #d9b98a; }
+#menu .limbi .butn-light a.activ { background: #aa8453; border-color: #aa8453; color: #fff; }
+#menu .limbi .butn-light a::before, #menu .limbi .butn-light a::after { display: none; }
