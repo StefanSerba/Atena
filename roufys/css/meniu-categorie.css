@@ -314,11 +314,11 @@ html[lang="en"] .mo-pagina .md-eur { margin-left: 2px; }
 /* ===== Ce este felul, într-o propoziție, deasupra prețului din fereastra produsului (textele: DESPRE din js/meniu-categorie.js) ===== */
 #md-detail .md-detail-despre { margin: 0 0 12px; font-size: 17px; line-height: 1.45; color: #fff; }
 
-/* ===== Caseta scundă: poză, nume, „Detalii” și „Adaugă +”, prețul în dreapta jos (23.12.2026) ===== */
+/* ===== Caseta: poză, nume, „Detalii” și „Adaugă +”, prețul în dreapta jos (23.12.2026) ===== */
 .mo-pagina .md-card { --poza: 104px; }
 .mo-pagina .md-open { align-items: stretch; gap: 12px; }
-.mo-pagina .md-open img { flex: 0 0 var(--poza); width: var(--poza); height: auto; min-height: 114px; aspect-ratio: auto; }
-.mo-pagina .md-body { min-height: 114px; padding: 6px 4px 44px 0; }
+.mo-pagina .md-open img { flex: 0 0 var(--poza); width: var(--poza); height: auto; min-height: 104px; aspect-ratio: auto; }
+.mo-pagina .md-body { min-height: 104px; padding: 3px 4px 42px 0; }
 .mo-pagina .md-name { margin: 0; }
 .mo-pagina .md-meta { order: 3; margin-top: 0; padding: 3px 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: 3px 8px; line-height: 20px; }
 .mo-pagina .md-meta .md-gramaj { margin: 0; color: rgba(255,255,255,0.72); }
@@ -346,10 +346,10 @@ html[lang="en"] .mo-pagina .md-eur { margin-left: 2px; }
 }
 /* telefon: gramajul în stânga prețului */
 @media (max-width: 767px) {
-    .mo-pagina .md-card { --poza: 84px; padding: 6px; border-radius: 16px; }
+    .mo-pagina .md-card { --poza: 84px; padding: 6px; border-radius: 18px; }
     .mo-pagina .md-open { gap: 11px; }
-    .mo-pagina .md-open img { min-height: 99px; border-radius: 11px; }
-    .mo-pagina .md-body { min-height: 99px; padding: 7px 4px 42px 0; }
+    .mo-pagina .md-open img { min-height: 106px; border-radius: 12px; }
+    .mo-pagina .md-body { min-height: 106px; padding: 8px 4px 44px 0; }
     .mo-pagina .md-meta .md-gramaj, .mo-pagina .md-meta:not(.are-eticheta) { display: none; }
     .mo-pagina .md-pret .md-gramaj { display: block; margin: 0; font-size: 12px; letter-spacing: -.1px; word-spacing: -1px; color: rgba(255,255,255,0.72); }
     .mo-pagina .md-pret { column-gap: 5px; }
@@ -372,3 +372,4 @@ html[lang="en"] .mo-pagina .md-eur { margin-left: 2px; }
     .mo-pagina .md-pret .md-eur, .mo-pagina .in-lista .md-pret .md-eur { display: none; }
 }
 @media (max-width: 339px) { .mo-pagina .md-card { --poza: 64px; } .mo-pagina .md-pret b { font-size: 15px; } }
+@media (min-width: 412px) and (max-width: 767px) { .mo-pagina .md-card { --poza: 96px; } }   /* telefoane mai late: poza la lățimea dinainte */
