@@ -2,12 +2,12 @@
    Fișierul se încarcă ultimul și schimbă doar culori. Ca să revii la negru cu auriu, scoate din pagini linkul către el.
    Culorile se schimbă doar aici, sus. */
 :root {
-    --fundal: #ececec;      /* fundalul paginilor: alb închis puțin spre gri, ca să iasă în față căsuțele albe */
-    --buton: #fff;          /* butoanele nealese (categorii, limbă) */
+    --fundal: #fff;         /* fundalul paginilor */
+    --buton: #f1f1f1;       /* butoanele nealese (categorii, limbă) */
     --negru: #1b1b1b;       /* antetul, butoanele, titlurile */
     --scris: #595959;       /* textele obișnuite */
     --gri: #f1f1f1;         /* etichete și avertizări, pe căsuțele albe */
-    --linie: #d4d4d4;       /* chenare și linii */
+    --linie: #dcdcdc;       /* chenare și linii */
 }
 
 /* ----- pagina ----- */
