@@ -1561,6 +1561,14 @@
         }, { passive: true });
     }
 
+    // Butonul spre celălalt meniu: textul se strânge după ce derulezi puțin și revine când ajungi iar sus
+    var spre = document.getElementById('md-spre');
+    if (spre) {
+        var strangeSpre = function () { spre.classList.toggle('mic', window.pageYOffset > 60); };
+        window.addEventListener('scroll', strangeSpre, { passive: true });
+        strangeSpre();
+    }
+
     // Verifică ce poze există, fără să le descarce (cerere HEAD pe server; local, pe file://, încearcă imaginea).
     // Ce nu răspunde în 1,5 secunde rămâne rând scris.
     function verificaPoze(produse, gata) {
