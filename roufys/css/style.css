@@ -5477,3 +5477,7 @@ html, body, .bg-darkblack, .footer .footer-top, .navbar.nav-scroll { background-
 
 /* ===== Casetele de pe pagina Meniu și de pe pagina Băuturi: colțuri drepte și numele fără îngroșare (23.12.2026) ===== */
 .mc-nume, .meniu-casete .item .con h5, .meniu-casete .item .con h5 a, .pr-ban .pr-t { font-family: var(--titlu) !important; font-weight: 400 !important; letter-spacing: 0 !important; }
+
+/* ===== Antetul (logo + meniu) stă lipit sus tot timpul (23.12.2026) =====
+   Înainte se lipea abia după 100px de derulare: la „Mic dejun”, unde pagina coboară puțin, ieșea pe jumătate din ecran. */
+html .navbar, html .navbar.nav-scroll { position: fixed; top: 0; height: 90px; -webkit-transform: none; transform: none; -webkit-transition: none; transition: none; }
