@@ -452,29 +452,3 @@ html:root .casete-foto.mo-pagina .md-group .md-group-nota { color: #fff; font-si
 
 /* cu produse în listă, loc sub subsol ca „Comanda mea” să nu acopere textul de la capăt */
 @media (max-width: 991px) { .md-bar.show ~ .footer { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }
-
-/* ===== Categoriile pe un singur rând, doar scris, cu linie sub cea aleasă (23.12.2026) =====
-   Rândul se trage cu degetul; butonul cu pătrățele le arată pe toate. Dacă încap toate (calculator), butonul nu apare. HTML-ul lor e făcut în js/meniu-categorie.js (.md-cat) */
-.md-cat { position: -webkit-sticky; position: sticky; top: 90px; z-index: 50; display: flex; align-items: stretch; margin: 0 -12px 6px; background: #fff; border-bottom: 1px solid #dcdcdc; }
-html:root .mo-pagina .md-cat .md-chips { position: relative; top: auto; z-index: auto; flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; justify-content: flex-start; gap: 26px; margin: 0; padding: 0 28px 0 20px; overflow-x: auto; overflow-y: hidden; background: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
-html:root .mo-pagina .md-cat .md-chips button { position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; height: 52px; padding: 0; border: 0; background: none; color: #595959; font-size: 16px; font-weight: 450; line-height: 1; }
-/* locul pentru scrisul îngroșat e ținut dinainte, ca rândul să nu tresară când se schimbă categoria */
-.md-cat .md-chips button::before { content: attr(data-t); height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }
-html:root .mo-pagina .md-cat .md-chips button.activ { background: none; color: #1b1b1b; font-weight: 600; }
-.md-cat .md-chips button.activ::after { content: ''; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: #1b1b1b; }
-.md-cat-toate { flex: none; display: flex; align-items: center; justify-content: center; width: 56px; padding: 0; border: 0; background: none; color: #1b1b1b; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.md-cat-toate svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-.md-cat .inchis, .md-cat .deschis .patrate { display: none; }
-.md-cat .deschis .inchis { display: block; }
-.md-cat button:focus-visible { outline: 2px solid #1b1b1b; outline-offset: -3px; }
-/* lista cu toate categoriile, deschisă din butonul cu pătrățele */
-.md-cat-lista { position: absolute; top: 100%; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; padding: 8px 20px 16px; background: #fff; border-top: 1px solid #dcdcdc; box-shadow: 0 16px 24px rgba(0,0,0,.18); overflow-y: auto; }
-.md-cat-lista[hidden] { display: none; }
-.md-cat-lista button { min-height: 46px; padding: 0; border: 0; border-bottom: 1px solid #ececec; background: none; color: #1b1b1b; font-family: var(--text); font-size: 16px; font-weight: 450; line-height: 1.2; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.md-cat-lista button.activ { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-@media (min-width: 375px) and (max-width: 767px) { .md-cat { margin-left: -20px; margin-right: -20px; } }
-@media (min-width: 768px) { .md-cat { margin: 0 0 6px; } html:root .mo-pagina .md-cat .md-chips { padding-left: 0; } .md-cat-lista { grid-template-columns: repeat(3, 1fr); } }
-.md-title + .md-cat { margin-top: 0; }
-.md-cat.incap .md-cat-toate { display: none; }
-html:root .mo-pagina .md-cat.incap .md-chips { padding-right: 0; -webkit-mask-image: none; mask-image: none; }
-@media (hover: hover) { html:root .mo-pagina .md-cat .md-chips button:hover { color: #1b1b1b; } }

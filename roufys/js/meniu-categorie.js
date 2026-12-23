@@ -1240,7 +1240,6 @@
     // Secțiunea = butonul de sus (la mâncare e chiar grupa). Dacă o secțiune are mai multe grupe
     // (la băuturi: „Vin” → Vinuri albe, roze…), fiecare grupă primește propria bandă cu titlu.
     var nav = null, bara = null, grupaActiva = null;   // bara = ce rămâne lipit sus: categoriile
-    var toate = null, listaToate = null;   // butonul cu pătrățele și lista cu toate categoriile
     // butonul de sus al produsului: la meniurile de băuturi = tipul (Vinuri albe…), altfel secțiunea
     function sectiunea(p) { return catCurenta.butoaneDupaTip ? p.grup : (p.sectiune || p.grup); }
     var grupeInSectiune = {};
@@ -1257,7 +1256,6 @@
         nav.setAttribute('aria-label', T.sectiuni);
         grid.parentNode.insertBefore(nav, grid);
         bara = nav;
-        if (oPagina) faBaraCategorii();
         // săgeata înapoi: buton rotund fix în stânga jos (css: .md-back-fix), în dreapta jos e „Comanda mea”
         var inapoi = oPagina && document.querySelector('.md-back');
         if (inapoi) {
@@ -1267,39 +1265,6 @@
             inapoi.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>';
             inapoi.classList.add('md-back-fix');
         }
-    }
-    // Paginile cu toate categoriile: rândul de categorii + butonul cu pătrățele, care deschide lista cu toate (css: .md-cat)
-    function faBaraCategorii() {
-        bara = el('div', 'md-cat');
-        nav.parentNode.insertBefore(bara, nav);
-        bara.appendChild(nav);
-        toate = el('button', 'md-cat-toate');
-        toate.type = 'button';
-        toate.setAttribute('aria-label', EN ? 'All categories' : 'Toate categoriile');
-        toate.innerHTML = '<svg class="patrate" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>' +
-            '<svg class="inchis" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
-        listaToate = el('div', 'md-cat-lista');
-        bara.appendChild(toate);
-        bara.appendChild(listaToate);
-        arataToate(false);
-        toate.addEventListener('click', function () { arataToate(listaToate.hidden); });
-        document.addEventListener('click', function (e) { if (!bara.contains(e.target)) arataToate(false); });
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !listaToate.hidden) { arataToate(false); toate.focus(); } });
-        window.addEventListener('resize', potrivesteBara);
-        window.addEventListener('load', potrivesteBara);
-    }
-    function arataToate(da) {
-        listaToate.hidden = !da;
-        toate.classList.toggle('deschis', da);
-        toate.setAttribute('aria-expanded', da ? 'true' : 'false');
-        if (da) listaToate.style.maxHeight = Math.max(160, window.innerHeight - bara.getBoundingClientRect().bottom) + 'px';
-    }
-    // încap toate pe un rând (calculator)? atunci butonul cu pătrățele nu mai are rost
-    function potrivesteBara() {
-        bara.classList.add('incap');
-        var incap = nav.scrollWidth <= nav.clientWidth + 1;
-        bara.classList.toggle('incap', incap);
-        if (incap) arataToate(false);
     }
     function adaugaChip(text, grupa) {
         var chip = el('button', grupa === grupaActiva ? 'activ' : null, text);
@@ -1528,7 +1493,6 @@
     function deseneazaOPagina() {
         grid.textContent = '';
         nav.textContent = '';
-        listaToate.textContent = '';
         controale = {};
         sectiuniPagina = [];
         aprinsa = null;
@@ -1547,13 +1511,8 @@
                 grid.appendChild(h);
                 var chip = el('button', null, c.nume.replace(/\s*\(.*\)$/, ''));   // „Kids (evenimente 10+ copii)” → „Kids”
                 chip.type = 'button';
-                chip.setAttribute('data-t', chip.textContent);
                 nav.appendChild(chip);
-                var inLista = el('button', null, chip.textContent);   // aceeași categorie, în lista cu toate
-                inLista.type = 'button';
-                listaToate.appendChild(inLista);
-                var s = { h: h, chip: chip, inLista: inLista };
-                inLista.addEventListener('click', function () { arataToate(false); mergiLa(s); });
+                var s = { h: h, chip: chip };
                 chip.addEventListener('click', function () { mergiLa(s); });
                 sectiuniPagina.push(s);
             }
@@ -1565,14 +1524,13 @@
             grid.appendChild(caseta(p));
         });
         aprinde(sectiuniPagina[0], false);
-        potrivesteBara();
     }
     // cât acoperă sus meniul site-ului + bara cu categorii (lipită sub el)
     function inaltimeSus() { return (parseFloat(getComputedStyle(bara).top) || 0) + bara.offsetHeight; }
     function aprinde(s, deruleaza) {
         if (!s || s === aprinsa) return;
         aprinsa = s;
-        sectiuniPagina.forEach(function (x) { x.chip.classList.toggle('activ', x === s); x.inLista.classList.toggle('activ', x === s); });
+        sectiuniPagina.forEach(function (x) { x.chip.classList.toggle('activ', x === s); });
         if (!deruleaza) return;
         // butonul aprins vine la mijlocul barei, ca să se vadă și vecinii lui
         var st = s.chip.offsetLeft - (nav.clientWidth - s.chip.offsetWidth) / 2;
