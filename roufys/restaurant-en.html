@@ -34,6 +34,7 @@
 
         /* casetele: numele jos în stânga, săgeata în dreapta; poza se închide la culoare sub ele */
         .mq-casete { grid-template-columns: repeat(2, minmax(0, 392px)); justify-content: center; gap: 12px; }
+        .mq-titlu { grid-column: 1 / -1; margin: 0 7px 6px; font-size: 36px; line-height: 1.2; }
         .mq-casete .mc { height: auto; aspect-ratio: 392 / 534; border-radius: 8px !important; isolation: isolate; }
         .mq-casete .mc::after { background: linear-gradient(0deg, rgba(0,0,0,.45) 0, rgba(0,0,0,0) 26%); }   /* poza de la băuturi e deja închisă jos */
         .mq-casete .mc:has(picture)::after { background: linear-gradient(0deg, rgba(0,0,0,.88) 0, rgba(0,0,0,.66) 20%, rgba(0,0,0,0) 48%); }
@@ -47,6 +48,7 @@
             #menu { padding-bottom: 80px; }
             #promotii { margin-bottom: 44px; }
             .mq-casete { gap: 28px; }
+            .mq-titlu { margin: 0; font-size: 52px; }
             .mq-jos { left: 28px; right: 28px; bottom: 26px; }
             .mq-casete .mc-nume { font-size: 40px; }
             .mq-jos svg { width: 36px; height: 23px; }
@@ -84,6 +86,7 @@
         <div class="container">
             <!-- Meniurile: două casete cu poză -->
             <div class="meniu-casete mc-lista mq-casete">
+                <h1 class="mq-titlu">Menu</h1>
                 <a class="mc" href="mancare-en.html">
                     <picture><source type="image/avif" srcset="img/menu/mancare/carne/jerusalem-mixt.avif"><img src="img/menu/mancare/carne/jerusalem-mixt.jpg" width="800" height="600" style="object-position: 72% 50%" fetchpriority="high" alt=""></picture>
                     <span class="mq-jos"><span class="mc-nume">Food</span><svg viewBox="0 0 30 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 9.5h27.5M20.5 1.5l8 8-8 8"/></svg></span>
