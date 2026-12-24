@@ -24,28 +24,6 @@
     .md-body { padding: 14px 16px 64px; }
 }
 
-/* ===== Băuturi fără poză: rânduri scrise =====
-   Se activează din js/meniu-categorie.js (BAUTURI_AFISARE). */
-.md-lines { grid-column: 1 / -1; background: #222; display: grid; grid-template-columns: minmax(0, 1fr); }
-.md-line { display: flex; align-items: center; gap: 10px; padding: 12px 10px 12px 14px; border-top: 1px solid rgba(255,255,255,0.07); min-height: 64px; }
-.md-line:first-child { border-top: 0; }
-.md-line-open { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: 0; border: 0; background: none; text-align: left; color: inherit; cursor: pointer; }
-.md-line-name { font-family: var(--titlu); letter-spacing: 0; font-weight: 500; color: #fff; font-size: 16px; line-height: 1.25em; }
-.md-line-sub { margin-top: 3px; font-size: 13px; line-height: 1.4em; color: rgba(255,255,255,0.5); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.md-line-price { flex-shrink: 0; text-align: right; white-space: nowrap; color: #fff; font-size: 15px; line-height: 1.3em; }
-.md-line-price small { display: block; font-size: 11px; color: rgba(255,255,255,0.4); }
-.md-line .md-add { position: static; flex-shrink: 0; }
-.md-line .md-add button { width: 36px; height: 36px; font-size: 20px; }
-.md-line-open:hover .md-line-name { color: #aa8453; }
-@media (min-width: 768px) {
-    .md-lines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .md-line { padding: 14px 14px 14px 20px; }
-    .md-line:nth-child(2) { border-top: 0; }
-    .md-line:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.07); }
-    .md-line-name { font-size: 18px; }
-    .md-line-sub { font-size: 14px; }
-    .md-line-price { font-size: 16px; }
-}
 /* până se verifică ce poze există (max. 1,5 s) */
 .md-asteapta { visibility: hidden; min-height: 60vh; }
 
@@ -517,3 +495,36 @@ html:root .casete-foto.mo-pagina .md-jos { bottom: 34px; }
 html:root .casete-foto.mo-pagina .md-jos .md-suma b { font-size: 16px; font-weight: 400; }
 @media (min-width: 768px) { html:root .casete-foto.mo-pagina .md-body { padding-bottom: 15px; } html:root .casete-foto.mo-pagina .md-jos { bottom: 38px; } html:root .casete-foto.mo-pagina .md-jos .md-suma b { font-size: 18px; } }
 html:root .casete-foto.mo-pagina .md-name { font-weight: 560 !important; }   /* numele puțin mai gros: 400 = subțire, 700 = cel mai gros */
+
+/* ===== Băuturile ca listă scrisă (24.12.2026): fără poze și fără casete =====
+   Numele și prețul pe același rând, dedesubt cantitatea și ce conține, în dreapta butonul + (după adăugare: − 1 +).
+   Rândurile se fac în js/meniu-categorie.js, la „rand”; se activează din BAUTURI_AFISARE = 'scris', în același fișier.
+   --loc = locul ținut liber în dreapta pentru − 1 +, ca textul să nu se mute când adaugi. Până atunci, prețul stă lipit de +. */
+.md-lines { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); }
+.md-line { --loc: 92px; position: relative; display: flex; }
+.md-line + .md-line { border-top: 1px solid #e4e4e4; }
+.md-line-open { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 15px var(--loc) 15px 0; border: 0; background: none; text-align: left; color: inherit; cursor: pointer; }
+.md-line-cap { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.mo-pagina .md-line-name { font-size: 17px; line-height: 1.28; font-weight: 560 !important; color: #1b1b1b; }
+.md-line-price { flex: none; white-space: nowrap; font-size: 17px; line-height: 1.28; color: #1b1b1b; }
+.md-line-price, .md-line-eur { transform: translateX(calc(var(--loc) - 50px)); transition: transform .18s; }
+.md-line.in-lista :is(.md-line-price, .md-line-eur) { transform: none; }
+.md-line-sub { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #595959; }
+.md-line-eur { float: right; margin-left: 12px; font-size: 13px; line-height: inherit; white-space: nowrap; }
+.mo-pagina .md-line .md-add { top: 50%; right: 0; bottom: auto; transform: translateY(-50%); }
+.mo-pagina .md-line .md-add.has-qty button { width: 32px; }
+@media (hover: hover) { .md-line-open:hover .md-line-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } }
+/* rânduri de lungimi apropiate; nu și în engleză, unde prețul în euro ocupă capătul primului rând */
+@media (max-width: 991px) { [lang="ro"] .md-line-sub { text-wrap: balance; } }
+/* tabletă și calculator: două coloane */
+@media (min-width: 768px) {
+    .md-lines { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+    .md-line + .md-line { border-top: 0; }
+    .md-line:nth-child(n+3) { border-top: 1px solid #e4e4e4; }
+}
+@media (min-width: 992px) {
+    .md-line-open { padding-top: 18px; padding-bottom: 18px; }
+    .mo-pagina .md-line-name { font-size: 19px; }
+    .md-line-price { font-size: 18px; }
+    .md-line-sub { font-size: 15px; text-wrap: pretty; }
+}

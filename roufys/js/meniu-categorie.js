@@ -1062,6 +1062,7 @@
     Object.keys(CATEGORII).forEach(function (k) {
         CATEGORII[k].produse.forEach(function (p) {
             p.cat = k;
+            p.randScris = CATEGORII[k].afisare === 'scris';   // băuturile: rând scris, iar fereastra de detalii fără poză
             p.eur = Math.round(p.lei * LEU_IN_EUR);   // euro din lei, la cursul LEU_IN_EUR
             dupaId[p.id] = p;
             ordine.push(p.id);
@@ -1393,20 +1394,24 @@
         return card;
     }
 
-    // rândul scris (băuturi fără poză): nume, cantitate · descriere, preț, + / −
+    // rândul scris (băuturile, 24.12.2026), fără poză și fără casetă: numele și prețul pe același rând,
+    // dedesubt cantitatea · ce conține, în dreapta + (după adăugare: − 1 +). Apăsat pe rând, se deschid detaliile.
     function rand(p) {
         var row = el('div', 'md-line');
         var open = el('button', 'md-line-open');
         open.type = 'button';
-        open.setAttribute('aria-label', eticheta(p));
-        var nume = el('span', 'md-line-name', p.nume);
-        open.appendChild(nume);
-        open.appendChild(el('span', 'md-line-sub', p.gramaj + (p.descriere ? ' · ' + p.descriere : '')));
+        open.setAttribute('aria-label', p.nume + ', ' + lei(p.lei) + T.detalii);
+        var cap = el('span', 'md-line-cap');
+        cap.appendChild(el('span', 'md-line-name', p.nume));
+        cap.appendChild(el('span', 'md-line-price', lei(p.lei)));
+        open.appendChild(cap);
+        var sub = el('span', 'md-line-sub');
+        if (EN) sub.appendChild(el('span', 'md-line-eur', eur(p.eur)));   // prețul în euro: doar la engleză, ca pe casete
+        // spații care nu se rup: „250 ml” și „9% vol.” rămân întregi, iar un rând nu începe niciodată cu „·” sau „/”
+        sub.appendChild(document.createTextNode((p.gramaj + (p.descriere ? ' · ' + p.descriere : '')).replace(/ (ml|vol\.|·|\/)/g, '\u00a0$1')));
+        open.appendChild(sub);
         open.addEventListener('click', function () { deschideDetalii(p.id); });
-        var pret = el('div', 'md-line-price', lei(p.lei));
-        pret.appendChild(el('small', null, eur(p.eur)));
         row.appendChild(open);
-        row.appendChild(pret);
         row.appendChild(butoaneLista(p));
         return row;
     }
@@ -1472,7 +1477,7 @@
     // (tabletă și calculator, cel puțin 1200 x 344 px), fiecare .jpg + .avif, cu mâncarea la mijloc.
     // Categoriile care nu sunt aici (nu au încă poze) primesc o bandă neagră. Când ai poza: pui fișierele în folder și adaugi codul în listă.
     var POZE_TITLU = ['mic-dejun', 'mancare-antreuri', 'mancare-supe-salate', 'burgeri', 'mancare-carne', 'mancare-peste', 'mancare-paste-wok', 'mancare-garnituri',
-        'mancare-platouri', 'mancare-kids', 'desert', 'bauturi-bere', 'bauturi-vin', 'bauturi-cocktailuri', 'bauturi-racoritoare', 'bauturi-fresh'];
+        'mancare-platouri', 'mancare-kids', 'desert'];   // băuturile: fără poză și la titlul categoriei (24.12.2026)
     function punePozaTitlu(h, cat) {
         if (POZE_TITLU.indexOf(cat) < 0) return;
         var img = el('img', 'md-group-poza'), adresa = 'img/menu/titluri/' + cat + (peTelefon ? '-mare' : '-calculator'), v = POZE_NOI.hasOwnProperty(cat) ? '?v=' + POZE_NOI[cat] : '';
@@ -1491,12 +1496,13 @@
         controale = {};
         sectiuniPagina = [];
         aprinsa = null;
-        var catCur = null, grupCur = null;
+        var catCur = null, grupCur = null, linii = null;   // linii = lista scrisă a grupei (băuturi)
         catCurenta.produse.forEach(function (p) {
             var c = CATEGORII[p.cat];
             if (p.cat !== catCur) {
                 catCur = p.cat;
                 grupCur = null;
+                linii = null;
                 var parti = /^(.+?)\s*\((.+)\)$/.exec(c.nume);   // „Kids (evenimente 10+ copii)”: ce e în paranteză se scrie mic, sub nume
                 var h = el('h2', 'md-group', parti ? parti[1] : c.nume);
                 if (parti) h.appendChild(el('span', 'md-group-nota', parti[2]));
@@ -1515,9 +1521,15 @@
             // Platouri: două grupe în aceeași categorie → câte un titlu mic pentru fiecare
             if (p.grup && p.grup !== grupCur && areDouaGrupe(p.cat)) {
                 grupCur = p.grup;
+                linii = null;
                 grid.appendChild(el('h3', 'md-subgrup', p.grup));
             }
-            grid.appendChild(caseta(p));
+            if (!p.randScris) { grid.appendChild(caseta(p)); return; }
+            if (!linii) {
+                linii = el('div', 'md-lines');
+                grid.appendChild(linii);
+            }
+            linii.appendChild(rand(p));
         });
         aprinde(sectiuniPagina[0], false);
     }
@@ -1992,10 +2004,12 @@
     function randCautare(r) {
         var p = r.p, card = el('div', 'md-lcard'), open = el('button', 'md-c-open');
         open.type = 'button';
-        var img = el('img', 'md-lcard-img');
-        img.alt = ''; img.loading = 'lazy'; img.width = 58; img.height = 58;
-        punePozaMica(img, p);
-        open.appendChild(img);
+        if (!p.randScris) {   // băuturile: fără poză, ca în lista lor
+            var img = el('img', 'md-lcard-img');
+            img.alt = ''; img.loading = 'lazy'; img.width = 58; img.height = 58;
+            punePozaMica(img, p);
+            open.appendChild(img);
+        }
         var info = el('span', 'md-lcard-info');
         info.appendChild(el('span', 'md-row-name', p.nume));
         info.appendChild(el('span', 'md-row-price', CATEGORII[p.cat].nume.replace(/\s*\(.*\)$/, '') + (p.gramaj ? ' · ' + p.gramaj : '')));

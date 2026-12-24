@@ -1,5 +1,5 @@
-/* Afișează bannerele din js/promotii.js deasupra meniurilor (restaurant.html / restaurant-en.html).
-   Rulează imediat după <div id="promotii">, ca pagina să nu „sară”. */
+/* Afișează bannerele din js/promotii.js sus pe pagina Meniu (restaurant.html / restaurant-en.html), late cât ecranul, lipite de antet.
+   Rulează imediat după <div id="promotii">, ca pagina să nu „sară”. Fără niciun banner activ, <div>-ul rămâne gol. */
 (function () {
     var loc = document.getElementById('promotii');
     var lista = window.PROMOTII;
@@ -12,16 +12,20 @@
 
     var css = document.createElement('style');
     css.textContent =
-        '#promotii{display:flex;flex-direction:column;gap:14px;margin:0 0 14px}' +
-        '.pr-ban{position:relative;display:block;overflow:hidden;border-radius:18px;background:#222 center/cover no-repeat;color:#fff;text-decoration:none}' +
-        '.pr-ban::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.66) 0%,rgba(0,0,0,.36) 55%,rgba(0,0,0,0) 100%)}' +
-        'a.pr-ban:hover{color:#fff}' +
-        '.pr-in{position:relative;padding:30px 20px;text-shadow:0 1px 8px rgba(0,0,0,.75)}' +
-        '.pr-tag{display:inline-block;font-family:var(--text);font-weight:500;font-size:11px;line-height:1.4em;background:#aa8453;color:#fff;padding:3px 11px;border-radius:12px;margin-bottom:8px}' +
-        '.pr-t{font-family:var(--titlu);font-weight:500;letter-spacing:0;font-size:22px;line-height:1.2em;margin:0 0 4px;color:#fff}' +
-        '.pr-s{font-size:14px;line-height:1.4em;color:rgba(255,255,255,.95);margin:0}' +
-        '.pr-go{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:#aa8453;font-size:30px;line-height:1}' +
-        '@media(min-width:768px){#promotii{margin-bottom:24px}.pr-in{padding:37px 32px}.pr-t{font-size:26px}}';
+        '#promotii .pr-ban{display:flex;align-items:flex-end;min-height:248px;background:#222 center/cover no-repeat;color:#fff;text-decoration:none}' +
+        '#promotii .pr-ban+.pr-ban{margin-top:6px}' +
+        // sub text, poza se închide spre negru; la un text mai lung cresc și partea închisă, și bannerul
+        '.pr-in{--sus:107px;flex:1;min-width:0;padding:var(--sus) 0 18px;background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.66) calc(100% - var(--sus)),rgba(0,0,0,0))}' +
+        '.pr-rand{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:0 20px}' +
+        '.pr-sus,.pr-s{margin:0;font-family:var(--text);font-size:15px;line-height:1.4;color:#fff}' +
+        '.pr-t{margin:2px 0 4px;font-size:36px;line-height:1.14}' +
+        '.pr-go{font-size:36px;line-height:1}' +
+        '@media(min-width:768px){.pr-rand{padding:0 32px}}' +
+        // pe calculator textul începe de unde începe și logo-ul
+        '@media(min-width:992px){.pr-rand{max-width:960px;margin:0 auto;padding:0 12px}}' +
+        '@media(min-width:1200px){.pr-rand{max-width:1140px}}' +
+        // mărimile de tabletă și calculator; telefonul ținut culcat rămâne cu bannerul mic, ca să se vadă și meniurile
+        '@media(min-width:768px) and (min-height:501px){#promotii .pr-ban{min-height:380px}.pr-in{--sus:164px;padding-bottom:36px}.pr-sus,.pr-s{font-size:17px}.pr-t{font-size:60px}}';
     document.head.appendChild(css);
 
     lista.forEach(function (p) {
@@ -36,16 +40,18 @@
             if (/^https?:/i.test(link)) { b.target = '_blank'; b.rel = 'noopener noreferrer'; }
         }
         if (p.poza) b.style.backgroundImage = 'url("' + String(p.poza).replace(/"/g, '') + '")';
-        var inn = document.createElement('div');
-        inn.className = 'pr-in';
+        var inn = document.createElement('div'); inn.className = 'pr-in';
+        var rand = document.createElement('div'); rand.className = 'pr-rand';
+        var scris = document.createElement('div');
         var tag = (en && p.eticheta_en) || p.eticheta;
-        if (tag) { var t = document.createElement('span'); t.className = 'pr-tag'; t.textContent = tag; inn.appendChild(t); }
-        var h = document.createElement('div'); h.className = 'pr-t'; h.textContent = (en && p.titlu_en) || p.titlu; inn.appendChild(h);
+        if (tag) { var t = document.createElement('div'); t.className = 'pr-sus'; t.textContent = tag; scris.appendChild(t); }
+        var h = document.createElement('div'); h.className = 'pr-t'; h.textContent = (en && p.titlu_en) || p.titlu; scris.appendChild(h);
         var txt = (en && p.text_en) || p.text;
-        if (txt) { var s = document.createElement('p'); s.className = 'pr-s'; s.textContent = txt; inn.appendChild(s); }
+        if (txt) { var s = document.createElement('p'); s.className = 'pr-s'; s.textContent = txt; scris.appendChild(s); }
+        rand.appendChild(scris);
+        if (link) { var go = document.createElement('span'); go.className = 'pr-go'; go.setAttribute('aria-hidden', 'true'); go.textContent = '›'; rand.appendChild(go); }
+        inn.appendChild(rand);
         b.appendChild(inn);
-        if (link) { var go = document.createElement('span'); go.className = 'pr-go'; go.setAttribute('aria-hidden', 'true'); go.textContent = '›'; b.appendChild(go); }
         loc.appendChild(b);
     });
-    if (!loc.children.length) loc.style.display = 'none';
 })();
