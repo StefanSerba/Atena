@@ -17,26 +17,40 @@
     <link rel="stylesheet" href="css/colturi.css?v=3" />
     <link rel="stylesheet" href="css/alb-negru.css?v=7" />
     <style>
-        /* limba aleasă: gri deschis, nu negru, ca să nu concureze cu bannerul; cealaltă e doar scris */
-        html:root .limbi .butn-light a { background: none !important; border-color: transparent !important; }
-        html:root .limbi .butn-light a, html:root .limbi .butn-light a span { color: #595959 !important; }
-        html:root .limbi .butn-light a.activ { background: #ececec !important; }
-        html:root .limbi .butn-light a.activ, html:root .limbi .butn-light a.activ span, html:root .limbi .butn-light a:hover span { color: #1b1b1b !important; }
-        /* Bannerul de promoții: lat cât ecranul, lipit de antet (90px), apoi limba și meniurile (24.12.2026).
-           Când nu e niciun banner activ, #promotii e gol și rămâne doar spațiul de sub antet. */
-        #promotii { margin-bottom: 20px; }
-        #menu .limbi { margin-bottom: 6px !important; }
-        @media (min-width: 768px) { #promotii { margin-bottom: 28px; } #menu .limbi { margin-bottom: 10px !important; } }
-        #promotii:empty { margin-bottom: 40px; }
-        /* Meniurile ca două cercuri cu poză, cu numele scris pe poză (24.12.2026), ca bannerul de sus să iasă în evidență.
-           Cât de închisă e poza sub nume se schimbă din --umbra. */
-        .mc-cercuri { --umbra: rgba(0,0,0,.54); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 18px; }
-        .mc-cercuri .mc { width: 100%; max-width: 340px; height: auto; aspect-ratio: 1; margin: 0 auto; border-radius: 50% !important; isolation: isolate; }
-        .mc-cercuri .mc::after { background: var(--umbra); }
-        .mc-cercuri .mc-nume { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; margin: 0; text-shadow: 0 1px 10px rgba(0,0,0,.5); font-size: 29px; line-height: 1.15; }
-        .mc-cercuri .mc:focus-visible { outline-color: #1b1b1b; }
-        @media (max-width: 359px) { .mc-cercuri .mc-nume { font-size: 26px; } }
-        @media (min-width: 768px) { .mc-cercuri { max-width: 800px; margin: 0 auto; gap: 60px; padding-top: 32px; } .mc-cercuri .mc-nume { font-size: 48px; } }
+        /* ===== Pagina de QR (24.12.2026): banner și două casete înalte cu poză; limba e sus, în antet ===== */
+        /* limba în antet, lângă butonul de meniu; coșul (apare când ai produse) vine după ea */
+        .navbar .limba { display: flex; align-items: center; margin-left: auto; margin-right: 6px; color: #8f8f8f; font-size: 14px; line-height: 1; }
+        html:root .navbar .limba a { display: block; padding: 16px 9px; color: #b5b5b5; font: inherit; }
+        html:root .navbar .limba a.activ { color: #fff; }
+        html:root .navbar .limba a:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+        .navbar .limba ~ .md-sus { margin-left: 0; }
+        @media (hover: hover) { html:root .navbar .limba a:hover { color: #fff; } }
+        @media (min-width: 992px) { .navbar .limba { order: 2; margin: 0 -9px 0 26px; } .navbar .limba ~ .md-sus { margin-left: 14px; } }
+
+        /* bannerul e lipit de antet (90px); când nu e niciun banner activ, #promotii e gol */
+        #menu { padding-top: 90px; padding-bottom: 42px; }
+        #promotii { margin-bottom: 26px; }
+        #menu > .container { padding-left: 13px !important; padding-right: 13px !important; }
+
+        /* casetele: numele jos în stânga, săgeata în dreapta; poza se închide la culoare sub ele */
+        .mq-casete { grid-template-columns: repeat(2, minmax(0, 392px)); justify-content: center; gap: 12px; }
+        .mq-casete .mc { height: auto; aspect-ratio: 392 / 534; border-radius: 8px !important; isolation: isolate; }
+        .mq-casete .mc::after { background: linear-gradient(0deg, rgba(0,0,0,.45) 0, rgba(0,0,0,0) 26%); }   /* poza de la băuturi e deja închisă jos */
+        .mq-casete .mc:has(picture)::after { background: linear-gradient(0deg, rgba(0,0,0,.88) 0, rgba(0,0,0,.66) 20%, rgba(0,0,0,0) 48%); }
+        .mq-casete .mc:focus-visible { outline-color: #1b1b1b; }
+        .mq-jos { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 15px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+        .mq-casete .mc-nume { margin: 0; font-size: 24px; line-height: 1.2; text-shadow: none; }
+        .mq-jos svg { flex: none; width: 19px; height: 12px; transition: transform .3s; }
+        @media (max-width: 359px) { .mq-jos { left: 11px; right: 11px; } .mq-casete .mc-nume { font-size: 21px; } }
+        @media (hover: hover) { .mc:hover .mq-jos svg { transform: translateX(4px); } }
+        @media (min-width: 768px) {
+            #menu { padding-bottom: 80px; }
+            #promotii { margin-bottom: 44px; }
+            .mq-casete { gap: 28px; }
+            .mq-jos { left: 28px; right: 28px; bottom: 26px; }
+            .mq-casete .mc-nume { font-size: 40px; }
+            .mq-jos svg { width: 36px; height: 23px; }
+        }
     </style>
 </head>
 <body>
@@ -47,6 +61,8 @@
             <div class="logo-wrapper">
                 <a class="logo" href="index.html"> <img src="img/brand/Black-By-doncafe-Logo.png" class="logo-img" alt=""> </a>
             </div>
+            <!-- Limba -->
+            <div class="limba" role="group" aria-label="Limba"><a class="activ" aria-current="page" href="restaurant.html" aria-label="Română">RO</a><span aria-hidden="true">/</span><a href="restaurant-en.html" lang="en" aria-label="English">EN</a></div>
             <!-- Button -->
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"><i class="ti-menu"></i></span> </button>
             <!-- Menu -->
@@ -60,26 +76,21 @@
         </div>
     </nav>
     <!-- Restaurant Menu -->
-    <section id="menu" class="rooms1 section-padding bg-darkblack" style="padding-top: 90px;">
+    <section id="menu" class="rooms1 section-padding bg-darkblack">
         <!-- Bannere promoții, late cât ecranul (se schimbă din js/promotii.js) -->
         <div id="promotii"></div>
         <script src="js/promotii.js?v=6"></script>
         <script src="js/promotii-afisare.js?v=6"></script>
         <div class="container">
-            <!-- Butoane limba -->
-            <div class="d-flex justify-content-center gap-3 mb-60 limbi">
-                <div class="butn-light"> <a class="activ" aria-current="page" href="restaurant.html"><span>Română</span></a> </div>
-                <div class="butn-light"> <a href="restaurant-en.html"><span>English</span></a> </div>
-            </div>
-            <!-- Meniurile: două cercuri cu poză, cu numele pe poză -->
-            <div class="meniu-casete mc-lista mc-cercuri">
-                <a class="mc" href="bauturi.html">
-                    <picture><source type="image/avif" srcset="img/menu/categories/drinks.avif"><img src="img/menu/categories/drinks.jpg" width="740" height="504" fetchpriority="high" alt=""></picture>
-                    <span class="mc-nume">Băuturi</span>
-                </a>
+            <!-- Meniurile: două casete cu poză -->
+            <div class="meniu-casete mc-lista mq-casete">
                 <a class="mc" href="mancare.html">
-                    <picture><source type="image/avif" srcset="img/menu/mancare/carne/jerusalem-mixt.avif"><img src="img/menu/mancare/carne/jerusalem-mixt.jpg" width="800" height="600" style="object-position: 72% 50%" alt=""></picture>
-                    <span class="mc-nume">Mâncare</span>
+                    <picture><source type="image/avif" srcset="img/menu/mancare/carne/jerusalem-mixt.avif"><img src="img/menu/mancare/carne/jerusalem-mixt.jpg" width="800" height="600" style="object-position: 72% 50%" fetchpriority="high" alt=""></picture>
+                    <span class="mq-jos"><span class="mc-nume">Mâncare</span><svg viewBox="0 0 30 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 9.5h27.5M20.5 1.5l8 8-8 8"/></svg></span>
+                </a>
+                <a class="mc" href="bauturi.html">
+                    <img src="img/menu/categories/qr-bauturi.webp" width="784" height="1068" alt="">
+                    <span class="mq-jos"><span class="mc-nume">Băuturi</span><svg viewBox="0 0 30 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 9.5h27.5M20.5 1.5l8 8-8 8"/></svg></span>
                 </a>
             </div>
         </div>
