@@ -508,3 +508,12 @@ html:root #md-cauta .md-step button { width: 40px; height: 40px; border: 0; colo
 html:root .md-c-idei button { height: 40px; padding: 0 16px; border: 0; border-radius: var(--colt) !important; background: #f1f1f1; color: #1b1b1b; font: 500 15px/1 var(--text); cursor: pointer; }
 html:root #md-list .md-lista-goala { padding: 18px 0 26px; font-size: 16px; }
 @media (min-width: 768px) { #md-cauta { top: 50%; bottom: auto; width: 620px; height: min(680px, 86vh); border-radius: 5px !important; } .md-c-cap { padding: 18px 12px 12px 22px; } html:root #md-cauta .md-c-stare { padding: 0 22px 8px; } .md-c-rez { padding-left: 22px; padding-right: 22px; } }
+
+
+/* ===== Ordinea pe casetă (24.12.2026): numele, prețul (pe rând cu +), apoi „200 g · Detalii”. Prețul nu mai e îngroșat, ca numele să se vadă primul ===== */
+html:root .casete-foto.mo-pagina .md-body { padding-bottom: 12px; }
+html:root .casete-foto.mo-pagina .md-body .md-meta { padding-top: 44px; line-height: 20px; }   /* cei 44px sunt locul rândului cu prețul */
+html:root .casete-foto.mo-pagina .md-jos { bottom: 34px; }
+html:root .casete-foto.mo-pagina .md-jos .md-suma b { font-size: 16px; font-weight: 400; }
+@media (min-width: 768px) { html:root .casete-foto.mo-pagina .md-body { padding-bottom: 15px; } html:root .casete-foto.mo-pagina .md-jos { bottom: 38px; } html:root .casete-foto.mo-pagina .md-jos .md-suma b { font-size: 18px; } }
+html:root .casete-foto.mo-pagina .md-name { font-weight: 560 !important; }   /* numele puțin mai gros: 400 = subțire, 700 = cel mai gros */

@@ -5481,3 +5481,10 @@ html, body, .bg-darkblack, .footer .footer-top, .navbar.nav-scroll { background-
 /* ===== Antetul (logo + meniu) stă lipit sus tot timpul (23.12.2026) =====
    Înainte se lipea abia după 100px de derulare: la „Mic dejun”, unde pagina coboară puțin, ieșea pe jumătate din ecran. */
 html .navbar, html .navbar.nav-scroll { position: fixed; top: 0; height: 90px; -webkit-transform: none; transform: none; -webkit-transition: none; transition: none; }
+
+
+/* ===== Pagina nu se mai mișcă „elastic” la derularea pe telefon (24.12.2026) =====
+   1. fără saltul de la capătul de sus și de jos al paginii și al ferestrei cu produsul (iPhone: de la iOS 16)
+   2. pe prima pagină, pozele care intră din lateral lățeau pagina cât se mișcau, și ecranul fugea stânga-dreapta */
+html, body, .md-sheet { overscroll-behavior: none; }
+.services { overflow: hidden; }
