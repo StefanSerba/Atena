@@ -1,0 +1,17 @@
+/* ----------------------------------------------------------------
+			[ All Css Plugins & Helper Classes File ]
+-----------------------------------------------------------------*/
+
+/* == bootstrap == */
+@import url("plugins/bootstrap.min.css");
+
+/* == owl.carousel == */
+@import url("plugins/owl.carousel.min.css");
+@import url("plugins/owl.theme.default.min.css");
+
+/* == animate css == */
+@import url("plugins/animate.min.css");
+
+/* == themify and flaticon icons ==*/
+@import url("plugins/themify-icons.css");
+@import url("plugins/flaticon.css");

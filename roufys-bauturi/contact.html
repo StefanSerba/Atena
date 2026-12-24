@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact – Black by Doncafe</title>
+    <meta name="description" content="Contact Black by Doncafe – Shopping City, etajul 2, Șos. Ploiești 42D, București. Rezervări: 0733 444 777.">
+    <meta name="author" content="Black by Doncafe">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" href="img/brand/Black-By-doncafe-Logo.png" type="image/png" sizes="32x32">
+    <link rel="stylesheet" href="css/fonts.css?v=5">
+    <link rel="stylesheet" href="css/plugins.css" />
+    <link rel="stylesheet" href="css/style.css?v=14" />
+    <link rel="stylesheet" href="css/colturi.css?v=3" />
+    <link rel="stylesheet" href="css/alb-negru.css?v=7" />
+    <style>
+        /* Contact: poza locației (ca pe prima pagină) + caseta neagră cu detaliile; spațiu sus ca textul să nu intre sub logo */
+        .contact-loc { padding-top: 130px; }
+        .contact-loc .contact-bloc { margin: 0; }
+        .contact-loc .contact-poza img { display: block; width: 100%; height: 100%; min-height: 300px; object-fit: cover; }
+        .contact-loc .contact-detalii { padding: 40px 30px; display: flex; flex-direction: column; justify-content: center; }
+        .contact-firma { margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; line-height: 1.7em; color: rgba(255,255,255,0.6); }
+        .contact-firma p { margin: 0 0 6px; font-size: 12px; letter-spacing: 0; text-transform: none; color: #aa8453; }
+        @media (max-width: 767px) {
+            .contact-loc { padding-top: 110px; }
+            .contact-loc .contact-poza img { height: auto; min-height: 0; aspect-ratio: 5 / 4; }
+            .contact-loc .contact-detalii { padding: 30px 20px; }
+        }
+        /* emailul e lung: pe telefoanele înguste se micșorează odată cu ecranul, ca să nu iasă din căsuță */
+        @media (max-width: 400px) {
+            .contact-loc .contact-detalii a[href^="mailto:"] { font-size: 5.4vw; overflow-wrap: anywhere; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <!-- Logo -->
+            <div class="logo-wrapper">
+                <a class="logo" href="index.html"> <img src="img/brand/Black-By-doncafe-Logo.png" class="logo-img" alt="Black by Doncafe"> </a>
+            </div>
+            <!-- Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"><i class="ti-menu"></i></span> </button>
+            <!-- Menu -->
+            <div class="collapse navbar-collapse" id="navbar">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Acasă</a></li>
+                    <li class="nav-item"><a class="nav-link" href="restaurant.html">Meniu</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Contact -->
+    <section class="contact contact-loc section-padding">
+        <div class="container">
+            <div class="row contact-bloc">
+                <div class="col-md-6 p-0 contact-poza">
+                    <img src="img/home/locatie-2.jpg?v=20261220" width="1200" height="960" alt="Black by Doncafe – Shopping City Băneasa">
+                </div>
+                <div class="col-md-6 bg-darkblack contact-detalii">
+                    <h3>Black by Doncafe</h3>
+                    <div class="reservations mb-30">
+                        <div class="icon"><span class="flaticon-location-pin"></span></div>
+                        <div class="text">
+                            <p>Ne găsești în</p> Shopping City, etajul 2
+                            <br>Șos. Ploiești 42D, București
+                        </div>
+                    </div>
+                    <div class="reservations mb-30">
+                        <div class="icon"><span class="flaticon-clock"></span></div>
+                        <div class="text">
+                            <p>Program</p> Luni – Duminică: 10:00 – 22:00
+                        </div>
+                    </div>
+                    <div class="reservations mb-30">
+                        <div class="icon"><span class="flaticon-call"></span></div>
+                        <div class="text">
+                            <p>Rezervări</p> <a href="tel:+40733444777" aria-label="Sună la 0733 444 777">0733 444 777</a>
+                        </div>
+                    </div>
+                    <div class="reservations">
+                        <div class="icon"><span class="flaticon-envelope"></span></div>
+                        <div class="text">
+                            <p>Email</p> <a href="mailto:contact@blackbydoncafe.ro">contact@blackbydoncafe.ro</a>
+                        </div>
+                    </div>
+                    <div class="contact-firma">
+                        <p>Date firmă</p>
+                        YAIL SOLUTIONS S.R.L.<br>
+                        Sediu social: Jud. Ilfov, Oraș Voluntari, Bulevardul Pipera, Nr. 1/VII A, Corp A, Tronson A2, camera 1, Etaj 9, Ap. 49<br>
+                        Nr. Reg. Com.: J2012003440235 · CUI: 26956546
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="footer">
+            <div class="footer-top">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="footer-column footer-about">
+                                <h3 class="footer-title">Despre</h3>
+                                <p class="footer-about-text">Situat în inima Mall-ului Băneasa, restaurantul nostru te invită să te răsfeți cu preparate deosebite, pregătite cu pasiune din ingrediente premium.</p>
+                                
+                            </div>
+                        </div>
+                        <div class="col-md-3 offset-md-1">
+                            <div class="footer-column footer-explore clearfix">
+                                <h3 class="footer-title">Explorează</h3>
+                                <ul class="footer-explore-list list-unstyled">
+                                    <li><a href="index.html">Acasă</a></li>
+                                    <li><a href="restaurant.html">Meniu</a></li>
+                                    <li><a href="contact.html">Contact</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="footer-column footer-contact">
+                                <h3 class="footer-title">Contact</h3>
+                                <p class="footer-contact-text">Shopping City, etajul 2<br>Șos. Ploiești 42D, București</p>
+                                <div class="footer-contact-info">
+                                <p class="footer-contact-hours" style="margin-bottom: 10px;">Luni – Duminică: 10:00 – 22:00</p>
+                                        <p class="footer-contact-phone"><span class="flaticon-call"></span> <a href="tel:+40733444777">0733 444 777</a></p>
+                                        <p class="footer-contact-mail"><a href="mailto:contact@blackbydoncafe.ro">contact@blackbydoncafe.ro</a></p>
+                                </div>
+                                <div class="footer-about-social-list">
+                                    <a href="https://www.instagram.com/black.by.doncafe/" target="_blank" rel="noopener" aria-label="Instagram"><i class="ti-instagram"></i></a>
+                                    <a href="https://www.tiktok.com/@blackbydoncafebaneasa" target="_blank" rel="noopener" aria-label="TikTok"><svg class="icon-tiktok" viewBox="0 -448 448 512" width="14" height="16" aria-hidden="true" focusable="false" style="width: .875em; height: 1em; fill: currentColor; display: block;"><!-- TikTok icon: Font Awesome Free, CC BY 4.0 --><path transform="scale(1,-1)" d="M448 238Q380 238 325 277V99Q325 47 296 6Q268 -35 220 -54Q171 -71 123 -59Q75 -47 40 -8Q7 31 1 81Q-4 130 20 176Q45 221 89 244Q134 266 185 260V170Q161 177 139 169Q117 162 102 142Q88 122 88 98Q88 75 102 54Q117 35 140 28Q162 20 186 28Q209 36 223 55Q237 74 237 99V448H325Q325 437 327 426Q338 375 381 346Q412 326 448 325Z"/></svg></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="footer-bottom-inner">
+                                <div class="footer-anpc">
+                                    <a href="https://reclamatiisal.anpc.ro" target="_blank" rel="noopener noreferrer"><img src="img/brand/anpc-sal.png" alt="ANPC – Soluționarea Alternativă a Litigiilor (SAL)" width="250" height="50" loading="lazy"></a>
+                                </div>
+                                <p class="footer-bottom-copy-right footer-legal" style="margin-bottom: 8px;"><a href="termeni.html">Termeni și condiții</a> &nbsp;·&nbsp; <a href="confidentialitate.html">Confidențialitate și cookies</a></p>
+                                <p class="footer-bottom-copy-right footer-firma" style="margin-bottom: 8px;">YAIL SOLUTIONS S.R.L. · CUI 26956546 · Reg. Com. J2012003440235<br>Sediu: Bd. Pipera 1/VII A, Voluntari, Ilfov</p>
+                                <p class="footer-bottom-copy-right">© Copyright 2026 by <a href="index.html">Black by Doncafe</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </footer>
+    <!-- jQuery -->
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/custom.js?v=8"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meniu – Black by Doncafe</title>
+    <meta name="description" content="Meniu – Black by Doncafe, Shopping City, București: băuturi, mic dejun, burgeri, mâncare și desert.">
+    <meta name="author" content="Black by Doncafe">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" href="img/brand/Black-By-doncafe-Logo.png" type="image/png" sizes="32x32">
+    <link rel="stylesheet" href="css/fonts.css?v=5">
+    <link rel="stylesheet" href="css/plugins/bootstrap.min.css">
+    <link rel="stylesheet" href="css/plugins/themify-icons.css">
+    <link rel="stylesheet" href="css/plugins/flaticon.css">
+    <link rel="stylesheet" href="css/style.css?v=14" />
+    <link rel="stylesheet" href="css/colturi.css?v=3" />
+    <link rel="stylesheet" href="css/alb-negru.css?v=7" />
+    <style>
+        /* limba aleasă: gri deschis, nu negru, ca să nu concureze cu bannerul; cealaltă e doar scris */
+        html:root .limbi .butn-light a { background: none !important; border-color: transparent !important; }
+        html:root .limbi .butn-light a, html:root .limbi .butn-light a span { color: #595959 !important; }
+        html:root .limbi .butn-light a.activ { background: #ececec !important; }
+        html:root .limbi .butn-light a.activ, html:root .limbi .butn-light a.activ span, html:root .limbi .butn-light a:hover span { color: #1b1b1b !important; }
+        /* Bannerul de promoții: lat cât ecranul, lipit de antet (90px), apoi limba și meniurile (24.12.2026).
+           Când nu e niciun banner activ, #promotii e gol și rămâne doar spațiul de sub antet. */
+        #promotii { margin-bottom: 20px; }
+        #menu .limbi { margin-bottom: 6px !important; }
+        @media (min-width: 768px) { #promotii { margin-bottom: 28px; } #menu .limbi { margin-bottom: 10px !important; } }
+        #promotii:empty { margin-bottom: 40px; }
+        /* Meniurile ca două cercuri cu poză, cu numele scris pe poză (24.12.2026), ca bannerul de sus să iasă în evidență.
+           Cât de închisă e poza sub nume se schimbă din --umbra. */
+        .mc-cercuri { --umbra: rgba(0,0,0,.54); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 18px; }
+        .mc-cercuri .mc { width: 100%; max-width: 340px; height: auto; aspect-ratio: 1; margin: 0 auto; border-radius: 50% !important; isolation: isolate; }
+        .mc-cercuri .mc::after { background: var(--umbra); }
+        .mc-cercuri .mc-nume { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; margin: 0; text-shadow: 0 1px 10px rgba(0,0,0,.5); font-size: 29px; line-height: 1.15; }
+        .mc-cercuri .mc:focus-visible { outline-color: #1b1b1b; }
+        @media (max-width: 359px) { .mc-cercuri .mc-nume { font-size: 26px; } }
+        @media (min-width: 768px) { .mc-cercuri { max-width: 800px; margin: 0 auto; gap: 60px; padding-top: 32px; } .mc-cercuri .mc-nume { font-size: 48px; } }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <!-- Logo -->
+            <div class="logo-wrapper">
+                <a class="logo" href="index.html"> <img src="img/brand/Black-By-doncafe-Logo.png" class="logo-img" alt=""> </a>
+            </div>
+            <!-- Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"><i class="ti-menu"></i></span> </button>
+            <!-- Menu -->
+            <div class="collapse navbar-collapse" id="navbar">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Acasă</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="restaurant.html">Meniu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Restaurant Menu -->
+    <section id="menu" class="rooms1 section-padding bg-darkblack" style="padding-top: 90px;">
+        <!-- Bannere promoții, late cât ecranul (se schimbă din js/promotii.js) -->
+        <div id="promotii"></div>
+        <script src="js/promotii.js?v=6"></script>
+        <script src="js/promotii-afisare.js?v=6"></script>
+        <div class="container">
+            <!-- Butoane limba -->
+            <div class="d-flex justify-content-center gap-3 mb-60 limbi">
+                <div class="butn-light"> <a class="activ" aria-current="page" href="restaurant.html"><span>Română</span></a> </div>
+                <div class="butn-light"> <a href="restaurant-en.html"><span>English</span></a> </div>
+            </div>
+            <!-- Meniurile: două cercuri cu poză, cu numele pe poză -->
+            <div class="meniu-casete mc-lista mc-cercuri">
+                <a class="mc" href="bauturi.html">
+                    <picture><source type="image/avif" srcset="img/menu/categories/drinks.avif"><img src="img/menu/categories/drinks.jpg" width="740" height="504" fetchpriority="high" alt=""></picture>
+                    <span class="mc-nume">Băuturi</span>
+                </a>
+                <a class="mc" href="mancare.html">
+                    <picture><source type="image/avif" srcset="img/menu/mancare/carne/jerusalem-mixt.avif"><img src="img/menu/mancare/carne/jerusalem-mixt.jpg" width="800" height="600" style="object-position: 72% 50%" alt=""></picture>
+                    <span class="mc-nume">Mâncare</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Comanda mea: pastila din dreapta jos (apare doar când ai produse în listă) -->
+    <div id="md-comanda" hidden>
+        <div class="md-backdrop" id="md-backdrop"></div>
+        <div class="md-sheet" id="md-list" role="dialog" aria-modal="true" aria-labelledby="md-list-title">
+            <div class="md-sheet-head">
+                <h3 id="md-list-title">Comanda mea</h3>
+                <button type="button" class="md-close" data-close aria-label="Închide">×</button>
+            </div>
+            <div class="md-sheet-pad">
+                <div id="md-list-rows"></div>
+                <button type="button" class="md-cta ghost" id="md-clear">Golește lista</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+            <div class="footer-top">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="footer-column footer-about">
+                                <h3 class="footer-title">Despre</h3>
+                                <p class="footer-about-text">Situat în inima Mall-ului Băneasa, restaurantul nostru te invită să te răsfeți cu preparate deosebite, pregătite cu pasiune din ingrediente premium.</p>
+                                
+                            </div>
+                        </div>
+                        <div class="col-md-3 offset-md-1">
+                            <div class="footer-column footer-explore clearfix">
+                                <h3 class="footer-title">Explorează</h3>
+                                <ul class="footer-explore-list list-unstyled">
+                                    <li><a href="index.html">Acasă</a></li>
+                                    <li><a href="restaurant.html">Meniu</a></li>
+                                    <li><a href="contact.html">Contact</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="footer-column footer-contact">
+                                <h3 class="footer-title">Contact</h3>
+                                <p class="footer-contact-text">Shopping City, etajul 2<br>Șos. Ploiești 42D, București</p>
+                                <div class="footer-contact-info">
+                                <p class="footer-contact-hours" style="margin-bottom: 10px;">Luni – Duminică: 10:00 – 22:00</p>
+                                        <p class="footer-contact-phone"><span class="flaticon-call"></span> <a href="tel:+40733444777">0733 444 777</a></p>
+                                        <p class="footer-contact-mail"><a href="mailto:contact@blackbydoncafe.ro">contact@blackbydoncafe.ro</a></p>
+                                </div>
+                                <div class="footer-about-social-list">
+                                    <a href="https://www.instagram.com/black.by.doncafe/" target="_blank" rel="noopener" aria-label="Instagram"><i class="ti-instagram"></i></a>
+                                    <a href="https://www.tiktok.com/@blackbydoncafebaneasa" target="_blank" rel="noopener" aria-label="TikTok"><svg class="icon-tiktok" viewBox="0 -448 448 512" width="14" height="16" aria-hidden="true" focusable="false" style="width: .875em; height: 1em; fill: currentColor; display: block;"><!-- TikTok icon: Font Awesome Free, CC BY 4.0 --><path transform="scale(1,-1)" d="M448 238Q380 238 325 277V99Q325 47 296 6Q268 -35 220 -54Q171 -71 123 -59Q75 -47 40 -8Q7 31 1 81Q-4 130 20 176Q45 221 89 244Q134 266 185 260V170Q161 177 139 169Q117 162 102 142Q88 122 88 98Q88 75 102 54Q117 35 140 28Q162 20 186 28Q209 36 223 55Q237 74 237 99V448H325Q325 437 327 426Q338 375 381 346Q412 326 448 325Z"/></svg></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="footer-bottom-inner">
+                                <div class="footer-anpc">
+                                    <a href="https://reclamatiisal.anpc.ro" target="_blank" rel="noopener noreferrer"><img src="img/brand/anpc-sal.png" alt="ANPC – Soluționarea Alternativă a Litigiilor (SAL)" width="250" height="50" loading="lazy"></a>
+                                </div>
+                                <p class="footer-bottom-copy-right footer-legal" style="margin-bottom: 8px;"><a href="termeni.html">Termeni și condiții</a> &nbsp;·&nbsp; <a href="confidentialitate.html">Confidențialitate și cookies</a></p>
+                                <p class="footer-bottom-copy-right footer-firma" style="margin-bottom: 8px;">YAIL SOLUTIONS S.R.L. · CUI 26956546 · Reg. Com. J2012003440235<br>Sediu: Bd. Pipera 1/VII A, Voluntari, Ilfov</p>
+                                <p class="footer-bottom-copy-right">© Copyright 2026 by <a href="index.html">Black by Doncafe</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </footer>
+    <!-- jQuery -->
+    <script src="js/jquery-3.7.1.min.js" defer></script>
+    <script src="js/bootstrap.min.js" defer></script>
+    <script src="js/custom.js?v=8" defer></script>
+
+    <!-- „Comanda mea”: codul se încarcă doar dacă ai deja produse în listă, ca pagina să se deschidă repede la prima vizită (QR) -->
+    <script>
+    (function () {
+        var gata = false;
+        function incarca() {
+            if (gata) return;
+            try {
+                var s = JSON.parse(localStorage.getItem('black-lista-mea') || 'null');
+                if (!s || !s.lista || !Object.keys(s.lista).length) return;
+            } catch (e) { return; }
+            gata = true;
+            var arata = function () { document.getElementById('md-comanda').hidden = false; };
+            if (document.querySelector('link[href^="css/meniu-categorie.css"]')) arata();
+            else {
+                var l = document.createElement('link');
+                l.rel = 'stylesheet'; l.href = "css/meniu-categorie.css?v=114"; l.onload = arata;
+                document.head.appendChild(l);
+            }
+            ["js/meniu-categorie.js?v=113"].forEach(function (src) {
+                var j = document.createElement('script');
+                j.src = src; j.async = false;   // în ordine
+                document.body.appendChild(j);
+            });
+        }
+        incarca();
+        // revenit cu „înapoi” după ce ai adăugat produse: pagina vine din memoria browserului, verificăm din nou
+        window.addEventListener('pageshow', function (e) { if (e.persisted) incarca(); });
+        // după ce pagina e gata, aduce din timp fișierele paginilor cu produse, ca Mâncare și Băuturi să se deschidă repede la apăsare
+        // (aceleași adrese ca în paginile respective, cu tot cu ?v=…; nu se face dacă telefonul e pe „economisire date”)
+        window.addEventListener('load', function () {
+            if (!/^https?:$/.test(location.protocol) || !window.fetch || (navigator.connection && navigator.connection.saveData)) return;
+            setTimeout(function () {
+                ["css/meniu-categorie.css?v=114", "js/meniu-categorie.js?v=113", "img/menu/fara-poza.jpg"].forEach(function (u) { fetch(u).catch(function () {}); });
+            }, 300);
+        });
+    })();
+    </script>
+</body>
+</html>
