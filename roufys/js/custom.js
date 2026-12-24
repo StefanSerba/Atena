@@ -50,6 +50,18 @@ $(function () {
         }
     });
 
+    // Culoarea din spatele paginii, pe care o arată iPhone-ul când tragi de capătul ei (vezi „Derularea pe telefon” în css/style.css):
+    // neagră pe primul ecran și cât se vede subsolul, albă între ele. Clasa se schimbă doar când treci de prag, nu la fiecare mișcare.
+    var subsol = document.querySelector(".footer"), subsolVazut = false;
+    var laMijloc = function () {
+        document.documentElement.classList.toggle("la-mijloc", window.pageYOffset > window.innerHeight && !subsolVazut);
+    };
+    if (subsol && "IntersectionObserver" in window) {
+        new IntersectionObserver(function (e) { subsolVazut = e[e.length - 1].isIntersecting; laMijloc(); }).observe(subsol);
+        window.addEventListener("scroll", laMijloc, { passive: true });
+        laMijloc();
+    }
+
     // Sections background image from data background
     // (pe telefon se ia varianta mai mică din data-background-telefon, dacă există)
     var eTelefon = window.matchMedia && window.matchMedia("(max-width: 480px)").matches;

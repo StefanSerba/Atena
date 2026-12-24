@@ -5483,8 +5483,18 @@ html, body, .bg-darkblack, .footer .footer-top, .navbar.nav-scroll { background-
 html .navbar, html .navbar.nav-scroll { position: fixed; top: 0; height: 90px; -webkit-transform: none; transform: none; -webkit-transition: none; transition: none; }
 
 
-/* ===== Pagina nu se mai mișcă „elastic” la derularea pe telefon (24.12.2026) =====
-   1. fără saltul de la capătul de sus și de jos al paginii și al ferestrei cu produsul (iPhone: de la iOS 16)
-   2. pe prima pagină, pozele care intră din lateral lățeau pagina cât se mișcau, și ecranul fugea stânga-dreapta */
-html, body, .md-sheet { overscroll-behavior: none; }
+/* ===== Derularea pe telefon (24.12.2026) =====
+   Pe html și body NU se pune overscroll-behavior (none / contain): pe iPhone oprește întinderea de la capetele paginii, dar odată cu ea
+   și reîncărcarea prin tragere în jos. Regula e doar pe fereastra produsului, ca pagina din spate să nu se miște odată cu ea. */
+.md-sheet { overscroll-behavior: none; }
+/* prima pagină: pozele care intră din lateral lățeau pagina cât se mișcau, și ecranul fugea stânga-dreapta */
 .services { overflow: hidden; }
+/* Când tragi de capătul paginii, iPhone-ul arată culoarea din spatele ei. Antetul și subsolul sunt negre, deci lângă ele e neagră și ea;
+   cu alb apărea o fâșie albă și părea că antetul se desprinde. Pagina se vede tot albă: albul e pus ca imagine, iar iPhone-ul ia de aici
+   doar culoarea. Cât timp ești la mijlocul paginii (clasa „la-mijloc”, pusă de js/custom.js), rămâne albă și culoarea din spate. */
+@supports (-webkit-touch-callout: none) {   /* doar iPhone și iPad */
+    @media (orientation: portrait), (min-width: 1000px) {
+        html:not(.la-mijloc) { background: var(--negru, #1b1b1b) linear-gradient(var(--fundal), var(--fundal)); }
+        html:not(.la-mijloc) body { background-color: transparent; }
+    }
+}
