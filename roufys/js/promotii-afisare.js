@@ -12,20 +12,20 @@
 
     var css = document.createElement('style');
     css.textContent =
-        '#promotii .pr-ban{display:flex;align-items:flex-end;min-height:248px;background:#222 center/cover no-repeat;color:#fff;text-decoration:none}' +
+        '#promotii .pr-ban{display:flex;align-items:flex-end;min-height:179px;background:#222 center/cover no-repeat;color:#fff;text-decoration:none}' +
         '#promotii .pr-ban+.pr-ban{margin-top:6px}' +
         // sub text, poza se închide spre negru; la un text mai lung cresc și partea închisă, și bannerul
-        '.pr-in{--sus:107px;flex:1;min-width:0;padding:var(--sus) 0 18px;background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.66) calc(100% - var(--sus)),rgba(0,0,0,0))}' +
+        '.pr-in{--sus:83px;flex:1;min-width:0;padding:var(--sus) 0 14px;background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.66) calc(100% - var(--sus)),rgba(0,0,0,0))}' +
         '.pr-rand{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:0 20px}' +
         '.pr-sus,.pr-s{margin:0;font-family:var(--text);font-size:15px;line-height:1.4;color:#fff}' +
-        '.pr-t{margin:2px 0 4px;font-size:36px;line-height:1.14}' +
-        '.pr-go{font-size:36px;line-height:1}' +
+        '.pr-t{margin:2px 0 4px;font-size:30px;line-height:1.14}' +
+        '.pr-go{font-size:30px;line-height:1}' +
         '@media(min-width:768px){.pr-rand{padding:0 32px}}' +
         // pe calculator textul începe de unde începe și logo-ul
         '@media(min-width:992px){.pr-rand{max-width:960px;margin:0 auto;padding:0 12px}}' +
         '@media(min-width:1200px){.pr-rand{max-width:1140px}}' +
         // mărimile de tabletă și calculator; telefonul ținut culcat rămâne cu bannerul mic, ca să se vadă și meniurile
-        '@media(min-width:768px) and (min-height:501px){#promotii .pr-ban{min-height:380px}.pr-in{--sus:164px;padding-bottom:36px}.pr-sus,.pr-s{font-size:17px}.pr-t{font-size:60px}}';
+        '@media(min-width:768px) and (min-height:501px){#promotii .pr-ban{min-height:273px}.pr-in{--sus:145px;padding-bottom:24px}.pr-sus,.pr-s{font-size:17px}.pr-t{font-size:44px}}';
     document.head.appendChild(css);
 
     lista.forEach(function (p) {
